@@ -25,7 +25,7 @@
     // 2. мобільне меню: після «Святкові пропозиції» у списку сторінок
     [].slice.call(document.querySelectorAll('a')).forEach(function (x) {
       if (!/sviatkovi-propozytsii\/?$/.test(x.getAttribute('href') || '')) return;
-      var li = x.closest('li'); if (!li || li.closest('header .site-menu, footer, .productsMenu, .categories, .catalog') || li.parentNode.querySelector('.tlx-li')) return;
+      var li = x.closest('li'); if (!li || li.closest('header .site-menu, footer, .categories, .catalog, [class*="productsMenu"], [class*="catalog-nav"], [class*="--catalog"]') || li.parentNode.querySelector('.tlx-li')) return;
       if (li.querySelector('ul')) return;
       var prev = li;
       S.forEach(function (s) {
@@ -35,13 +35,14 @@
       });
     });
     // 3. підвал: «Наші магазини» під способами оплати
-    var col = document.querySelector('.footer__col--double .footer__col-wrap');
+    var col = document.querySelector('.footer__col--double .footer__col-wrap') || document.querySelector('.footer__base');
     if (col && !document.querySelector('.tlx-shops')) {
       var box = document.createElement('div'); box.className = 'footer__block tlx-shops';
       box.innerHTML = '<div class="tlx-shops__t">' + (RU ? 'Наши магазины' : 'Наші магазини') + '</div>';
       S.forEach(function (s) { box.appendChild(a(s, 'tlx-shop tlx-shop--' + s.cls, '<i></i><small>' + s.note + ' ↗</small>')); });
       var pay = col.querySelector('.footer__payment'); var ref = pay ? pay.closest('.footer__block') : null;
-      if (ref) ref.parentNode.insertBefore(box, ref.nextSibling); else col.appendChild(box);
+      var fl = col.querySelector('.footer-links');
+      if (ref) ref.parentNode.insertBefore(box, ref.nextSibling); else if (fl) fl.parentNode.insertBefore(box, fl.nextSibling); else col.appendChild(box);
     }
     // 4. підвал: «Весь каталог →»
     var menu = document.querySelector('.footer__columns > .footer__col:nth-child(2) .footer__menu');
@@ -53,6 +54,7 @@
     // 5. банери Techlight / WERA відкривати в новій вкладці
     [].slice.call(document.querySelectorAll('a[href^="https://techlight.com.ua"], a[href^="https://tl-shop.com.ua"]')).forEach(function (x) { x.target = '_blank'; x.rel = 'noopener'; });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  run();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
   setTimeout(run, 1500);
 })();
