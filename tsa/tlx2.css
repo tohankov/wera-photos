@@ -2,7 +2,7 @@
 .tlx-b{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;width:168px;height:46px;padding:0 7px 0 13px;border-radius:12px;text-decoration:none!important;transition:transform .15s,box-shadow .15s;box-sizing:border-box;flex:0 0 auto}
 .tlx-b:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
 .tlx-b .l{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
-.tlx-b .l i{display:block;height:18px;background:left center/contain no-repeat}
+.tlx-b .l i{display:block;height:18px;background-position:left center;background-size:contain;background-repeat:no-repeat}
 .tlx-b small{font:400 11px/1 "Roboto Condensed",Arial,sans-serif;white-space:nowrap;letter-spacing:.01em}
 .tlx-b .go{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:0 0 28px}
 .tlx-b .go svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
