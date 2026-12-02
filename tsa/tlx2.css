@@ -22,3 +22,12 @@
 .footer__base .tlx-duo{justify-content:center}
 .footer__base .tlx-duo .tlx-b{flex:1 1 0;width:auto;max-width:170px}
 .tlx-shops .tlx-b{width:200px;margin:0 0 10px}
+/* Підвал: колонки лівіше, карта більша (02.12.2026) */
+.footer__columns>.footer__col:nth-child(1){flex:1.25 0 0px!important}
+.footer__columns>.footer__col:nth-child(2){flex:1.2 0 0px!important}
+.footer__columns>.footer__col:nth-child(3){flex:1 0 0px!important}
+.footer__columns>.footer__col:nth-child(4){flex:2.7 0 0px!important}
+.footer__contacts--columns{display:grid!important;grid-template-columns:190px minmax(0,1fr);column-gap:24px;align-items:start}
+.footer__contacts--columns>.footer__contacts-group{width:auto!important;min-width:0;margin:0!important}
+.footer__contacts--columns>.footer__contacts-group:last-child{grid-column:2;grid-row:1 / span 2}
+.footer__address iframe{width:100%!important;height:300px!important;aspect-ratio:auto!important}
