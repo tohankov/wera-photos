@@ -1,0 +1,24 @@
+/* Кнопки Techlight / WERA (варіант 2 + підписи), 02.12.2026 */
+.tlx-b{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;width:168px;height:46px;padding:0 7px 0 13px;border-radius:12px;text-decoration:none!important;transition:transform .15s,box-shadow .15s;box-sizing:border-box;flex:0 0 auto}
+.tlx-b:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.tlx-b .l{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.tlx-b .l i{display:block;height:18px;background:left center/contain no-repeat}
+.tlx-b small{font:400 11px/1 "Roboto Condensed",Arial,sans-serif;white-space:nowrap;letter-spacing:.01em}
+.tlx-b .go{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:0 0 28px}
+.tlx-b .go svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tlx-b--tl{background:#6f8288}.tlx-b--tl i{width:59px;background-image:var(--tl-logo-w)}.tlx-b--tl small{color:rgba(255,255,255,.85)}.tlx-b--tl .go{background:rgba(255,255,255,.2)}
+.tlx-b--we{background:#141414}.tlx-b--we i{width:38px;background-image:var(--wera-logo)}.tlx-b--we small{color:#7fdcc0}.tlx-b--we .go{background:#00a884}
+.tlx-flag{display:inline-flex;flex-direction:column;width:24px;height:16px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.08);margin-right:9px;vertical-align:middle;flex:0 0 auto}
+.tlx-flag i{flex:1;display:block}.tlx-flag i:nth-child(1){background:#000}.tlx-flag i:nth-child(2){background:#d00}.tlx-flag i:nth-child(3){background:#ffce00}
+.tlx-top{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.tlx-top .header__slogan{display:flex;align-items:center;margin-left:8px;white-space:nowrap}
+.header__layout--middle>.header__column--left{flex:1 1 0px!important}
+.header__layout--middle>.header__column--right{flex:0 0 auto!important}
+.header__layout--middle>.header__column--center{flex:1 1 auto!important;display:flex;justify-content:center}
+@media (max-width:1180px){.tlx-top .header__slogan{display:none}}
+.tlx-duo{display:flex;gap:10px}
+.main-nav__item.tlx-li{padding:8px 16px 12px 56px!important}
+.main-nav__item.tlx-li .tlx-b{flex:1 1 0;width:auto;max-width:180px}
+.footer__base .tlx-duo{justify-content:center}
+.footer__base .tlx-duo .tlx-b{flex:1 1 0;width:auto;max-width:170px}
+.tlx-shops .tlx-b{width:200px;margin:0 0 10px}
