@@ -197,7 +197,7 @@
     var b = e.target.closest && e.target.closest('.j-remove-p');
     if (!b || b.__tlqOk) return;
     e.preventDefault(); e.stopImmediatePropagation();
-    var it = b.closest('.j-cart-product, .cart-item, tr'), tt = it && it.querySelector('.cart-item__title, .cart-item__link, a[href^="/"]');
+    var it = b.closest('.j-cart-product, .cart-item, tr'), tt = it && it.querySelector('.cart-title, .cart-item__title, .cart-item__link');
     ask(T.rmQ, tt ? tt.textContent.replace(/\s+/g, ' ').trim() : '', function () {
       var oc = window.confirm; window.confirm = function () { return true; };
       b.__tlqOk = 1; try { b.click(); } finally { b.__tlqOk = 0; setTimeout(function () { window.confirm = oc; }, 0); }
