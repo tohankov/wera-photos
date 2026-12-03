@@ -311,6 +311,7 @@
     [].slice.call(document.querySelectorAll('.popup.__cart .cart-content, #cart-drawer .cart__content, section.order')).forEach(function (ct) {
       var host = ct.matches('section.order') ? ct : ct;
       var bar = host.querySelector(':scope > .tls-bar');
+      if (!sum) { if (bar) bar.remove(); var cl0 = host.querySelector('.tls-clr'); if (cl0) cl0.remove(); var r0 = host.parentNode && host.parentNode.querySelector(':scope > .tls-rec'); if (r0) { r0.remove(); host.parentNode.classList.remove('tls-hasrec'); } return; }
       if (!bar || bar.getAttribute('data-s') !== String(sum)) {
         var w = document.createElement('div'); w.innerHTML = shipBar(sum); var nb = w.firstChild; nb.setAttribute('data-s', String(sum));
         if (bar) bar.replaceWith(nb); else { var hd = host.querySelector(':scope > .order-header'); if (hd) hd.after(nb); else host.insertBefore(nb, host.firstChild); }
