@@ -271,12 +271,12 @@
       g[1].some(function (x) { return take(x); });
       // 3. популярне з інших груп (без родин, що вже є в кошику)
       var pop = [], pk = {}, m;
-      for (m = 0; m < 6; m++) g[2].forEach(function (l) { var x = l[m]; if (x && !pk[x.d] && !fams[fam(x.t)]) { pk[x.d] = 1; pop.push(x); } });
+      for (m = 0; m < 6; m++) g[2].forEach(function (l) { var x = l[m]; if (x && !pk[x.d] && !fams[fam(x.t)] && !SPARE.test(x.t)) { pk[x.d] = 1; pop.push(x); } });
       var hits = g[3].filter(function (x) { return !fams[fam(x.t)] && !SPARE.test(x.t); });
       // підбір під суму: 3500–4999 → 2 товари з ціною від залишку
       if (fitMode) {
         var lo = gap, hi = gap * 1.5 + 300, fit = [];
-        [accAll, pop, hits].forEach(function (src, r) { src.forEach(function (x) { if (ok(x) && x.n >= lo && x.n <= hi && (r < 2 || !SPARE.test(x.t)) && fit.indexOf(x) < 0) { x.r = r; fit.push(x); } }); });
+        [accAll, pop, hits].forEach(function (src, r) { src.forEach(function (x) { if (ok(x) && x.n >= lo && x.n <= hi && (r === 0 || !SPARE.test(x.t)) && fit.indexOf(x) < 0) { x.r = r; fit.push(x); } }); });
         fit.sort(function (a, b) { return a.r - b.r || a.n - b.n; });
         fit.slice(0, 2).forEach(take);
       }
