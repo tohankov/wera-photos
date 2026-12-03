@@ -414,7 +414,7 @@
       if (cb) {
         var allSum = 0; a.forEach(function (x) { if (all.indexOf(x.d) >= 0) allSum += num(x.p); });
         if (cN && sel.length) h += '<div class="tlf-warn">' + T.alsoIn + ': ' + cN + ' · ' + fmt(cS) + '</div>';
-        h += '<button class="tlf-ord" type="button"' + (sel.length || cN ? '' : ' disabled') + '>' + T.ord + (sel.length ? ' (' + sel.length + (cN ? ' + ' + cN : '') + ') · ' + fmt(after) : cN ? ' (' + cN + ') · ' + fmt(cS) : '') + (after >= FREE ? '<small>🚚 ' + T.freeSub + '</small>' : '') + '</button>';
+        h += '<button class="tlf-ord" type="button"' + (sel.length || cN ? '' : ' disabled') + '>' + T.ord + (sel.length ? ' (' + (sel.length + cN) + ') · ' + fmt(after) : cN ? ' (' + cN + ') · ' + fmt(cS) : '') + (after >= FREE ? '<small>🚚 ' + T.freeSub + '</small>' : '') + '</button>';
         h += '<button class="tlf-all" type="button"' + (sel.length ? '' : ' disabled') + '>' + T.buySel + (sel.length ? ' (' + sel.length + ') · ' + fmt(selSum) : '') + '</button>';
         if (all.length > sel.length) h += '<button class="tlf-all2" type="button">' + T.buyAll + ' (' + all.length + ') · ' + fmt(allSum) + (cS + allSum >= FREE ? '<small>🚚 ' + T.freeSub + '</small>' : '') + '</button>';
         if (cN) {
