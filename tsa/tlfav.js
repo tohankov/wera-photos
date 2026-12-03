@@ -168,11 +168,11 @@
       box.innerHTML = '<div class="tls-sh">' + head + '</div><div class="tls-row">' + fit.map(function (x) {
         return '<div class="tls-c">' + (x.i ? '<img src="' + esc(x.i) + '" alt="" loading="lazy">' : '') + '<a href="' + link(x.u) + '">' + esc(x.t) + '</a><b>' + fmt(x.n) + '</b><button type="button" data-d="' + esc(x.d) + '">' + T.buy + '</button></div>';
       }).join('') + '</div>';
-      [].slice.call(box.querySelectorAll('button[data-d]')).forEach(function (b) { b.onclick = function () { b.disabled = true; b.textContent = '✓ ' + T.inCart; try { AjaxCart.openCartOnAdd = false; AjaxCart.getInstance().appendProduct({ type: 'product', quantity: 1, id: b.getAttribute('data-d') }, []); } catch (e) {} }; });
+      [].slice.call(box.querySelectorAll('button[data-d]')).forEach(function (b) { b.onclick = function () { b.disabled = true; b.textContent = '✓ ' + T.inCart; if (box.closest('.popup.__cart, #cart-drawer')) needReload = true; try { AjaxCart.openCartOnAdd = false; AjaxCart.getInstance().appendProduct({ type: 'product', quantity: 1, id: +b.getAttribute('data-d') }, []); } catch (e) {} }; });
     });
   }
   // кошик (попап на ПК, шторка на телефоні) і сторінка оформлення
-  var sgTimer, lastGap = -1;
+  var needReload = false;
   function cartInject() {
     if (!cartObj()) return;
     var sum = cartSum();
@@ -279,7 +279,7 @@
     });
   }
   function all() { head(); product(); cards(); sync(); cartInject();
-    try { AjaxCart.getInstance().attachEventHandler('onChange', function () { setTimeout(function () { cartInject(); if (pn && pn.classList.contains('tlf-o')) render(); }, 50); }); } catch (e) {}
+    try { AjaxCart.getInstance().attachEventHandler('onChange', function () { setTimeout(function () { if (needReload) { needReload = false; try { AjaxCart.getInstance().reloadHtml(); } catch (e) {} } cartInject(); if (pn && pn.classList.contains('tlf-o')) render(); }, 50); }); } catch (e) {}
   }
   var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
