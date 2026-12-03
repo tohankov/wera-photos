@@ -3,8 +3,8 @@
   'use strict';
   if (window.__tlFav) return; window.__tlFav = 1;
   var RU = /^\/ru(\/|$)/.test(location.pathname), KEY = 'tl_fav_v1';
-  var T = RU ? { add: 'В желания', added: 'В желаниях', list: 'Желания', empty: 'Пока пусто. Нажмите ♡ на товаре, чтобы сохранить его здесь.', del: 'Убрать', clear: 'Очистить список', buy: 'Купить', inCart: 'В корзине', total: 'Всего в желаниях', sel: 'Выбрано', buySel: 'Добавить выбранное в корзину', buyAll: 'Добавить всё в корзину', inCartNow: 'Сейчас в корзине', more: 'ещё', checkout: 'Оформить заказ', selAll: 'Выбрать все', na: 'Нет в наличии', toCart: 'Перейти в корзину', rmCart: 'Убрать из корзины', freeSub: 'с бесплатной доставкой', need: 'До бесплатной доставки Новой почтой не хватает', free: 'Бесплатная доставка Новой почтой', sgH: 'Добавьте товары — и доставка будет бесплатной', popH: 'Популярные товары', byC: 'по тарифам перевозчика', freeS: 'бесплатно', frP: 'Бесплатная доставка Новой почтой', frC: 'Бесплатная доставка', recH: 'Рекомендуем купить', clr: 'Очистить корзину', clrQ: 'Очистить корзину?', clrS: 'Все товары будут удалены из корзины', clrY: 'Да, очистить', rmQ: 'Удалить товар из корзины?', rmY: 'Да, удалить', rmN: 'Нет, оставить' }
-             : { add: 'В бажання', added: 'У бажаннях', list: 'Бажання', empty: 'Поки порожньо. Натисніть ♡ на товарі, щоб зберегти його тут.', del: 'Прибрати', clear: 'Очистити список', buy: 'Купити', inCart: 'У кошику', total: 'Усього в бажаннях', sel: 'Обрано', buySel: 'Додати обране в кошик', buyAll: 'Додати все в кошик', inCartNow: 'Зараз у кошику', more: 'ще', checkout: 'Оформити замовлення', selAll: 'Обрати всі', na: 'Немає в наявності', toCart: 'Перейти в кошик', rmCart: 'Прибрати з кошика', freeSub: 'з безкоштовною доставкою', need: 'До безкоштовної доставки Новою поштою не вистачає', free: 'Безкоштовна доставка Новою поштою', sgH: 'Додайте товари — і доставка буде безкоштовною', popH: 'Популярні товари', byC: 'за тарифами перевізника', freeS: 'безкоштовно', frP: 'Безкоштовна доставка Новою поштою', frC: 'Безкоштовна доставка', recH: 'Рекомендуємо придбати', clr: 'Очистити кошик', clrQ: 'Очистити кошик?', clrS: 'Усі товари буде видалено з кошика', clrY: 'Так, очистити', rmQ: 'Видалити товар з кошика?', rmY: 'Так, видалити', rmN: 'Ні, залишити' };
+  var T = RU ? { add: 'В желания', added: 'В желаниях', list: 'Желания', empty: 'Пока пусто. Нажмите ♡ на товаре, чтобы сохранить его здесь.', del: 'Убрать', clear: 'Очистить список', buy: 'Купить', inCart: 'В корзине', total: 'Всего в желаниях', sel: 'Выбрано', buySel: 'Добавить выбранное в корзину', buyAll: 'Добавить всё в корзину', inCartNow: 'Сейчас в корзине', more: 'ещё', checkout: 'Оформить заказ', selAll: 'Выбрать все', na: 'Нет в наличии', toCart: 'Перейти в корзину', rmCart: 'Убрать из корзины', freeSub: 'с бесплатной доставкой', need: 'До бесплатной доставки Новой почтой не хватает', free: 'Бесплатная доставка Новой почтой', sgH: 'Добавьте товары — и доставка будет бесплатной', popH: 'Популярные товары', byC: 'по тарифам перевозчика', freeS: 'бесплатно', frP: 'Бесплатная доставка Новой почтой', frC: 'Бесплатная доставка', ord: 'Оформить заказ', alsoIn: 'В заказ также войдут из корзины', recH: 'Рекомендуем купить', clr: 'Очистить корзину', clrQ: 'Очистить корзину?', clrS: 'Все товары будут удалены из корзины', clrY: 'Да, очистить', rmQ: 'Удалить товар из корзины?', rmY: 'Да, удалить', rmN: 'Нет, оставить' }
+             : { add: 'В бажання', added: 'У бажаннях', list: 'Бажання', empty: 'Поки порожньо. Натисніть ♡ на товарі, щоб зберегти його тут.', del: 'Прибрати', clear: 'Очистити список', buy: 'Купити', inCart: 'У кошику', total: 'Усього в бажаннях', sel: 'Обрано', buySel: 'Додати обране в кошик', buyAll: 'Додати все в кошик', inCartNow: 'Зараз у кошику', more: 'ще', checkout: 'Оформити замовлення', selAll: 'Обрати всі', na: 'Немає в наявності', toCart: 'Перейти в кошик', rmCart: 'Прибрати з кошика', freeSub: 'з безкоштовною доставкою', need: 'До безкоштовної доставки Новою поштою не вистачає', free: 'Безкоштовна доставка Новою поштою', sgH: 'Додайте товари — і доставка буде безкоштовною', popH: 'Популярні товари', byC: 'за тарифами перевізника', freeS: 'безкоштовно', frP: 'Безкоштовна доставка Новою поштою', frC: 'Безкоштовна доставка', ord: 'Оформити замовлення', alsoIn: 'До замовлення також увійдуть з кошика', recH: 'Рекомендуємо придбати', clr: 'Очистити кошик', clrQ: 'Очистити кошик?', clrS: 'Усі товари буде видалено з кошика', clrY: 'Так, очистити', rmQ: 'Видалити товар з кошика?', rmY: 'Так, видалити', rmN: 'Ні, залишити' };
   var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
   var CSS = '.tlf-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:fill .15s,stroke .15s,transform .15s}' +
     '.tlf-on .tlf-ic svg,.tlf-card.tlf-on svg{fill:#e30613;stroke:#e30613}' +
@@ -50,6 +50,7 @@
     '.tls-c b{font-size:14px;color:#e30613;margin-bottom:6px}' +
     '.tls-c button{margin-top:auto;background:#e30613;color:#fff;border:0;border-radius:6px;padding:7px 4px;font:600 13px/1 inherit;cursor:pointer}.tls-c button:hover{background:#c00510}.tls-c button[disabled]{background:#eef1f2;color:#3a4a50;cursor:default}' +
     '.tlf-all small{display:block;font-weight:400;font-size:12px;margin-top:4px;opacity:.95}.tlf-go{display:block;width:100%;padding:11px;border:0;border-radius:8px;background:#1a3c8e;color:#fff;font:700 15px/1 inherit;cursor:pointer;margin-bottom:10px}' +
+    '.tlf-ord{display:block;width:100%;padding:13px;border:0;border-radius:8px;background:#e30613;color:#fff;font:700 16px/1.1 inherit;cursor:pointer;margin-bottom:10px}.tlf-ord:hover{background:#c00510}.tlf-ord[disabled]{background:#ccc;cursor:default}.tlf-ord small{display:block;font-weight:400;font-size:12px;margin-top:4px}.tlf-warn{font-size:12px;color:#6b7280;margin:-2px 0 8px;text-align:center}.tlf-ft .tlf-all{background:#fff;color:#e30613;border:1.5px solid #e30613;font-size:15px;padding:11px}.tlf-ft .tlf-all:hover{background:#fdecee}.tlf-ft .tlf-all[disabled]{background:#fff;color:#bbb;border-color:#ddd}.tlf-ft .tlf-all2{border-color:#cfd6d9;color:#3a4a50;font-size:14px}' +
     '.tlf-all2 small{display:block;font-weight:400;font-size:12px;margin-top:4px}.tlf-cb{border:1px solid #e6eaec;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fafbfb}.tlf-cbh{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}.tlf-cb ul{list-style:none;margin:0 0 10px;padding:0}.tlf-cb li{display:flex;gap:8px;justify-content:space-between;font-size:12px;color:#555;padding:2px 0}.tlf-cb li span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tlf-cb li i{font-style:normal;white-space:nowrap}.tlf-cbm{color:#888}.tlf-cb .tlf-go{margin:0}' +
     '.tls-hf{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2bbf3c;color:#fff;margin-left:6px;vertical-align:middle;flex:0 0 24px}.tls-hf svg{width:15px;height:15px}.header__button--cart .tls-hf{position:absolute;left:4px;bottom:14px;width:18px;height:18px;margin:0;pointer-events:none}.header__button--cart .tls-hf svg{width:12px;height:12px}@media (max-width:767px){.tlf-head .tlf-n{top:14px}}' +
     '.tls-hasrec > .j-cart-additional{display:none!important}.tls-rec{margin-top:6px}.tls-clr{display:block;margin:-4px 0 10px auto;background:none;border:0;color:#7a868c;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:2px 0}.tls-clr:hover{color:#e30613}section.order .tls-rec.tls-co2{padding:12px 16px 4px;border-top:1px solid #eee;box-sizing:border-box}.tls-rec.tls-co2{width:0;min-width:100%;max-width:100%}' +
@@ -88,14 +89,15 @@
       }).catch(function () {});
     });
   }
-  function buy(ids) {
-    if (!canBuy() || !ids.length) return;
+  function buy(ids, done) {
+    if (!canBuy()) return;
+    if (!ids.length) { if (done) done(); return; }
     try {
       AjaxCart.openCartOnAdd = false;
       // по одному: масове додавання Хорошопа не оновлює кошик у шапці
       var q = ids.slice(), C = AjaxCart.getInstance().Cart;
       (function next() {
-        if (!q.length) return;
+        if (!q.length) { if (done) (function w() { if (C.ajaxProcessing) return setTimeout(w, 150); setTimeout(done, 200); })(); return; }
         if (C.ajaxProcessing) return setTimeout(next, 150);
         C.appendProduct({ type: 'product', quantity: 1, id: +q.shift() }, []);
         setTimeout(next, 250);
@@ -125,7 +127,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
   // ===== безкоштовна доставка від 5000 грн (Нова пошта) + підбір товарів =====
-  var FREE = 5000;
+  var FREE = 5000, FIT_FROM = 3500;
   function cartObj() { try { return AjaxCart.getInstance().Cart; } catch (e) { return null; } }
   function cartSum() { var c = cartObj(); return c && c.total ? +c.total.sum || 0 : 0; }
   function cartCount() { var c = cartObj(); return c ? Object.values(c.products).filter(function (e) { return !e.related_to; }).length : 0; }
@@ -221,27 +223,66 @@
       } catch (e) { res([]); }
     });
   }
-  function recommend(seeds, ids, box, exclude) {
-    var ex = {}; (exclude || []).forEach(function (i) { ex[i] = 1; });
-    var leaves = [], parents = [];
-    Promise.all([Promise.all(ids.slice(0, 4).map(accOf)), Promise.all(seeds.slice(0, 4).map(leafOf))]).then(function (rs) {
-      var acc = []; rs[0].forEach(function (l) { acc = acc.concat(l); });
+  // набори: склад → набори (артикул компонента → id наборів), id → [url, к-сть позицій]
+  var SETS = {"636":["/nabor-kabelnykh-nakonechnykov-dlia-opressovky-dlia-hylz-kontaktnykh-knipex-97-90-13/",2],"768":["/nabir-kabelnykh-nakonechnykiv-z-instrumentom-dlia-obpresuvannia-knipex-97-90-05/",1],"769":["/nabir-kabelnykh-nakonechnykiv-dlia-obpresuvannia-z-obtysknym-instrumentom-knipex-97-90-21/",1],"770":["/nabir-kabelnykh-nakonechnykiv-dlia-obpresuvannia-z-obtysknym-instrumentom-i-znimachem-izoliatsii-knipex-97-90-22/",2],"771":["/nabir-kabelnykh-nakonechnykiv-z-instrumentom-dlia-obpresuvannia-knipex-97-90-06/",1],"772":["/nabir-kabelnykh-nakonechnykiv-z-instrumentom-dlia-obpresuvannia-kintsevykh-hilz-knipex-97-90-09/",1],"773":["/nabir-kabelnykh-nakonechnykiv-z-instrumentom-dlia-obpresuvannia-kintsevykh-hilz-i-instrumentom-dlia-vydalennia-izoliatsii-knipex-97-90-10/",2],"775":["/nabir-kabelnykh-nakonechnykiv-z-instrumentom-dlia-obpresuvannia-kontaktnykh-hilz-knipex-97-90-23/",1],"776":["/nabir-kabelnykh-nakonechnykiv-dlia-obpresuvannia-z-klishchamy-dlia-obtysku-i-zniattia-izoliatsii-knipex-97-90-25/",1],"777":["/nabir-kabelnykh-nakonechnykiv-dlia-obpresuvannia-z-klishchamy-dlia-obtysku-i-zniattia-izoliatsii-knipex-97-90-26/",2],"889":["/nabir-perestavnykh-klishchiv-haikovykh-kl%D1%96uchiv-5-predmetiv-knipex-00-19-55-s4/",5],"890":["/nabir-cobra-5-predmetiv-knipex-00-19-55-s5/",5],"891":["/nabir-shchyptsiv-dlia-stopornykh-kilets-4-predmeta-knipex-00-19-56/",1],"892":["/nabir-shchyptsiv-dlia-stopornykh-kilets-4-predmeta-knipex-00-19-56-v01/",1],"893":["/nabir-pretsyziinykh-shchyptsiv-dlia-stopornykh-kilets-4-predmeta-knipex-00-19-57/",1],"894":["/nabir-shchyptsiv-dlia-stopornykh-kilets-4-predmeta-knipex-00-19-57-v01/",1],"895":["/nabir-shchyptsiv-dlia-stopornykh-kilets-8-predmetiv-knipex-00-19-58-v01/",1],"896":["/nabir-shchyptsiv-dlia-stopornykh-kilets-8-predmetiv-knipex-00-19-58-v02/",1],"897":["/nabir-dlia-podilu-kabelnykh-stiazhok-knipex-00-19-72-v01/",2],"900":["/nabir-klishchiv-basic-knipex-00-20-01-v15/",4],"901":["/nabir-instrumentiv-avtomobilnyi-knipex-00-20-01-v16/",4],"902":["/nabir-khromovanykh-instrumentiv-basic-chrom-knipex-00-20-01-v17/",4],"907":["/nabir-bestseller-knipex-00-20-09-v01/",3],"908":["/nabir-cobra-knipex-00-20-09-v02/",4],"909":["/nabir-alligator-knipex-00-20-09-v03/",3],"910":["/korobka-z-instrumentamy-osoblyvoi-potuzhnosti-knipex-00-20-10/",3],"911":["/nabir-montazhnyi-knipex-00-20-11/",3],"912":["/nabir-montazhnyi-knipex-00-20-11-v01/",3],"913":["/nabir-instrumentiv-elektroizolovani-knipex-00-20-12/",3],"914":["/paket-vykrutky-knipex-00-20-12-v01/",6],"915":["/nabir-vykrutok-po-normam-vde-priamyi-shlits-phillips-knipex-00-20-12-v02/",6],"916":["/nabir-vykrutok-po-normam-vde-phillips-pozidriv-knipex-00-20-12-v03/",6],"917":["/nabir-vykrutok-po-normam-vde-priamyi-shlits-phillips-pozidriv-knipex-00-20-12-v04/",6],"918":["/nabir-vykrutok-po-normam-vde-plusminus-priamyi-shlits-knipex-00-20-12-v05/",6],"919":["/nabir-instrumentiv-elektroizolovani-knipex-00-20-13/",2],"927":["/nabir-mini-klishchiv-v-poiasnii-sumtsi-dlia-instrumentiv-knipex-00-20-72-v01/",2],"928":["/nabir-mini-klishchiv-v-poiasnii-sumtsi-dlia-instrumentu-knipex-00-20-72-v02/",2],"929":["/nabir-mini-klishchiv-v-poiasnii-sumtsi-dlia-instrumentiv-knipex-00-20-72-v06/",2],"935":["/sumka-dlia-instrumentiv-elektro-knipex-00-21-02-el/",12],"940":["/nabir-klishchiv-knipex-00-31-20-v01/",2],"941":["/nabir-klishchiv-knipex-00-31-20-v02/",2],"942":["/nabir-klishchiv-knipex-00-31-20-v03/",2],"1694":["/nabor-kabelnykh-nakonechnykiv-dlia-obpresuvannia-zi-strypperom-ta-pres-klishchamy-knipex-97-90-14/",3],"1695":["/nabor-kabelnykh-nakonechnykiv-dlia-obpresuvannia-zi-strypperom-ta-pres-klishchamy-knipex-97-90-15/",3],"1696":["/nabor-kabelnykh-nakonechnykiv-dlia-obpresuvannia-zi-strypperom-ta-pres-klishchamy-knipex-97-90-16/",2],"1697":["/nabor-kabelnykh-nakonechnykiv-dlia-obpresuvannia-zi-strypperom-ta-pres-klishchamy-knipex-97-90-17/",2],"1752":["/nabir-dlia-elektromontazhu-knipex-00-31-30-bk-v01/",3],"1753":["/nabir-mini-klishchiv-u-poiasnii-sumtsi-dlia-instrumentiv-knipex-00-20-72-v04/",2],"1755":["/nabir-elektryka-v-sumtsi-compact-14-predmetiv-knipex-00-21-11/",11],"1757":["/nabir-mini-klishchiv-xs-v-poiasnii-sumtsi-knipex-00-20-72-v04-xs/",2],"1758":["/nabir-cobra-3-sektsiinyi-knipex-00-19-55-s8/",3],"1760":["/nabir-perestavnykh-klishchiv-haikovykh-kl%D1%96uchiv-3-sektsiinyi-knipex-00-19-55-s7/",6],"1761":["/nabir-perestavnykh-klishchiv-haikovykh-kl%D1%96uchiv-3-sektsiinyi-knipex-00-19-55-s6/",3],"1762":["/nabir-instrumentiv-electro-1-knipex-00-20-90-v01/",8],"1763":["/nabir-instrumentiv-electro-2-knipex-00-20-90-v02/",11],"1998":["/nabir-pretsyziinykh-pintsetiv-5-sht.-knipex-92-00-02/",5],"2000":["/nabir-universalnykh-pintsetiv-esd-5-predmetiv-knipex-92-00-01-esd/",5],"2001":["/nabir-pretsyziinykh-pintsetiv-smd-5-predmetiv-knipex-92-00-03/",5],"2002":["/nabir-izolovanykh-pintsetiv-5-predmetiv-knipex-92-00-04/",5],"2006":["/nabir-plastykovykh-pintsetiv-esd-5-predmetiv-knipex-92-00-05-esd/",5],"2103":["/nabir-klishchiv-z-3-kh-shtuk-knipex-twingrip-z-frontalnym-zakhoplenniam-knipex-00-19-61-v01/",3],"2104":["/nabir-klishchiv-knipex-z-2-shtuk-twingrip-z-frontalnym-zakhoplenniam-knipex-00-19-61-v02/",2],"2119":["/nabir-kabelnykh-nakonechnykiv-dlia-opresuvannia-dlia-kontaktnykh-hilz-13-teilig-knipex-97-90-27/",1],"2120":["/komplekt-dlia-montazhu-fotoelektrychnykh-system-z-ergostrip-pv-ta-knipex-preciforce-knipex-00-31-31-v01-sb/",2],"2164":["/nabir-klishchiv-vde-chrom-i-4-predmety-knipex-00-20-01-v20/",4],"2165":["/nabir-klishchiv-vde-chrom-ii-4-predmety-knipex-00-20-01-v21/",4],"2166":["/nabir-klishchiv-santekhnichnykh-cobra-4-predmety-knipex-00-20-01-v23/",4],"2167":["/nabir-klishchiv-haikovykh-kliuchiv-pliers-wrench-5-predmetiv-knipex-00-20-01-v24/",5],"2168":["/nabir-klishchiv-basic-ii-4-predmety-knipex-00-20-01-v25/",4],"2169":["/nabir-klishchiv-bestseller-3-predmety-knipex-00-20-01-v26/",3]}, SIDX = {"97 53 18":[636,1694],"16 97 53":[636,1694],"97 71 180":[768,771],"97 52 36":[769,770],"12 42 195":[770,1697],"97 53 04":[772,773,1755],"12 40 200":[773,1696,1755],"97 52 38":[775],"97 22 240":[776],"97 32 240":[777],"97 22 241":[777],"86 03 125":[889,1753,1761,2167],"86 03 150":[889,927,1760,2167],"86 03 180":[889,942,1761,2167],"86 03 250":[889,1760,1761,2167],"86 03 300":[889,1760],"87 01 125":[890,927,1753,1758,2166],"87 01 300":[890,908,1760,2166],"87 01 150":[890,908,928,929,1760],"87 01 180":[890,908,940,1758,1762,1763,2166],"87 01 250":[890,900,907,908,910,940,942,1755,1758,1760,2166,2168,2169],"00 19 58":[891,892,893,894,895,896],"79 02 125 S1":[897],"86 05 150":[897],"03 02 180":[900,907,911,2169],"26 12 200":[900,911],"74 02 180":[900],"08 21 145":[901],"28 71 280":[901],"28 81 280":[901],"74 01 180":[901],"03 05 180":[902,912],"26 15 200":[902,912],"74 05 180":[902,912],"87 05 250":[902],"70 02 160":[907,911,2168,2169],"88 01 180":[909,941],"88 01 250":[909,941],"88 01 300":[909],"02 01 180":[910],"74 01 160":[910,928],"03 06 180":[913,935,2164,2165],"26 16 200":[913,919,2164,2165],"70 06 160":[913,919,935,1752,1755,2164,2165],"98 20 30":[914,915],"98 20 40":[914],"98 20 55":[914],"98 20 65":[914],"98 24 01":[914],"98 24 02":[914],"98 20 40 SL":[915,917,918],"98 20 55 SL":[915,935],"98 20 65 SL":[915,935],"98 24 01 SL":[915,916,917,935],"98 24 02 SL":[915,916,917,935,1755],"98 24 00":[916],"98 25 00":[916],"98 25 01 SL":[916,917,1755],"98 25 02 SL":[916,917,1755],"98 20 25":[917,918,935],"98 24 01 SLS":[918],"98 24 02 SLS":[918],"98 25 01 SLS":[918,1762,1763],"98 25 02 SLS":[918,1762,1763],"08 22 145":[929],"11 06 160":[935],"16 20 165 SB":[935],"16 95 01 SB":[935,1752,1755,1763],"25 06 160":[935],"98 20 35 SL":[935,1755],"12 52 195":[1694,1695],"97 53 09":[1695,1696,1697],"16 12 52":[1695],"13 86 200":[1752,1755,2164],"78 06 125":[1755,1763],"87 00 100":[1757],"86 04 100":[1757,2167],"00 11 01":[1762,1763],"16 80 125 SB":[1762],"26 26 200":[1762,1763],"74 06 200":[1762,1763],"95 16 165":[1762,1763],"12 62 180":[1763],"97 78 180":[1763],"92 21 01":[1998],"92 21 02":[1998],"92 21 03":[1998],"92 31 01":[1998],"92 51 01":[1998],"92 28 69 ESD":[2000],"92 28 70 ESD":[2000],"92 28 71 ESD":[2000],"92 38 75 ESD":[2000],"92 58 74 ESD":[2000],"92 01 01":[2001],"92 01 02":[2001],"92 01 03":[2001],"92 01 04":[2001],"92 02 54":[2001],"92 27 61":[2002],"92 27 62":[2002],"92 37 64":[2002],"92 47 01":[2002],"92 67 63":[2002],"92 09 01 ESD":[2006],"92 09 02 ESD":[2006],"92 09 03 ESD":[2006],"92 09 04 ESD":[2006],"92 09 05 ESD":[2006],"82 01 150":[2103,2104],"82 01 200":[2103,2168],"82 01 250":[2103,2104],"12 72 190":[2119],"16 95 03 SB":[2120],"97 52 42":[2120],"87 26 250":[2165],"25 02 160":[2168]};
+  function setCard(id) {
+    var s = SETS[id]; if (!s) return Promise.resolve(null);
+    var c = cacheGet('N' + id + (RU ? 'r' : '')); if (c) return Promise.resolve(c.d ? c : null);
+    return html(link(s[0])).then(function (d) {
+      var b = d.querySelector('#j-buy-button-widget-' + id), h = d.querySelector('h1'), pm = d.querySelector('meta[itemprop=price]'), im = d.querySelector('meta[property="og:image"]');
+      var r = b && h && pm && +pm.content ? { d: String(id), u: norm(s[0]), t: h.textContent.replace(/\s+/g, ' ').trim(), i: im ? im.content.replace(/^https?:\/\/[^/]+/, '') : '', n: Math.round(+pm.content) } : {};
+      cacheSet('N' + id + (RU ? 'r' : ''), r); return r.d ? r : null;
+    }).catch(function () { return null; });
+  }
+  function bestSets(arts, inCart) {
+    var sc = {};
+    arts.forEach(function (a) { (SIDX[a] || []).forEach(function (id) { if (!inCart[id]) sc[id] = (sc[id] || 0) + 1; }); });
+    return Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a] || SETS[a][1] - SETS[b][1]; }).slice(0, 3);
+  }
+  function fam(t) { return (t || '').toLowerCase().replace(/[^a-zа-яіїєґё\s-]/g, ' ').trim().split(/\s+/)[0] || ''; }
+  // один розумний ряд: аксесуари (спільні першими) → набір → під суму до безкоштовної → популярне з інших груп → хіти
+  function recommend(seeds, cp, box, sum) {
+    var ids = cp.map(function (e) { return String(e.id); }), ex = {}, fams = {};
+    ids.forEach(function (i) { ex[i] = 1; });
+    cp.forEach(function (e) { var f = fam(e.title); if (f.length > 2) fams[f] = 1; });
+    var arts = cp.map(function (e) { return String(e.article || '').trim(); }).filter(Boolean);
+    var fitMode = sum >= FIT_FROM && sum < FREE, gap = FREE - sum, leaves = [], parents = [];
+    Promise.all([
+      Promise.all(ids.slice(0, 5).map(accOf)),
+      Promise.all(seeds.slice(0, 5).map(leafOf)),
+      Promise.all(bestSets(arts, ex).map(setCard))
+    ]).then(function (rs) {
       rs[1].forEach(function (l) { if (l[0] && leaves.indexOf(l[0]) < 0) leaves.push(l[0]); if (l[1] && parents.indexOf(l[1]) < 0) parents.push(l[1]); });
       var key = leaves.concat(parents).join(' ') + ' ' + seeds.join(' '), dirs = [];
       DIR.forEach(function (r) { if (r[0].test(key)) r[1].forEach(function (u) { if (dirs.indexOf(u) < 0 && leaves.indexOf(u) < 0) dirs.push(u); }); });
       if (!dirs.length) dirs = DEF_DIR.filter(function (u) { return leaves.indexOf(u) < 0; });
-      return Promise.all(parents.slice(0, 2).map(subcats)).then(function (subs) {
-        var sib = []; subs.forEach(function (l) { l.forEach(function (h) { if (leaves.indexOf(h) < 0 && sib.indexOf(h) < 0 && dirs.indexOf(h) < 0) sib.push(h); }); });
-        return Promise.all([Promise.all(sib.slice(0, 4).map(listing)), Promise.all(dirs.slice(0, 4).map(listing))]).then(function (ls) { return [acc, ls[0], ls[1]]; });
-      });
+      return Promise.all([Promise.all(dirs.slice(0, 5).map(listing)), listing(RU ? '/ru/' : '/')]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1]]; });
     }).then(function (g) {
-      var out = [];
-      function take(x) { if (x && !ex[x.d]) { ex[x.d] = 1; out.push(x); return 1; } return 0; }
-      g[0].slice(0, 8).forEach(take);
-      var simN = 0, k, m; for (k = 0; k < 3 && simN < 4; k++) g[1].forEach(function (l) { if (simN < 4 && take(l[k])) simN++; });
-      var dirN = 0; for (m = 0; m < 3 && dirN < 6; m++) g[2].forEach(function (l) { if (dirN < 6 && take(l[m])) dirN++; });
+      var out = [], used = {};
+      function ok(x) { return x && !ex[x.d] && !used[x.d]; }
+      function take(x) { if (ok(x)) { used[x.d] = 1; out.push(x); return 1; } return 0; }
+      // 1. аксесуари: ті, що підходять до кількох товарів кошика — першими
+      var cnt = {}, first = {}, accAll = [], k = 0;
+      g[0].forEach(function (l) { l.forEach(function (x) { if (!cnt[x.d]) { cnt[x.d] = 0; first[x.d] = k++; accAll.push(x); } cnt[x.d]++; }); });
+      accAll.sort(function (a, b) { return cnt[b.d] - cnt[a.d] || first[a.d] - first[b.d]; });
+      var accN = 0; accAll.forEach(function (x) { if (accN < 5 && take(x)) accN++; });
+      // 2. один оптимальний набір із товаром кошика
+      g[1].some(function (x) { return take(x); });
+      // 3. популярне з інших груп (без родин, що вже є в кошику)
+      var pop = [], pk = {}, m;
+      for (m = 0; m < 6; m++) g[2].forEach(function (l) { var x = l[m]; if (x && !pk[x.d] && !fams[fam(x.t)]) { pk[x.d] = 1; pop.push(x); } });
+      var hits = g[3].filter(function (x) { return !fams[fam(x.t)]; });
+      // підбір під суму: 3500–4999 → 2 товари з ціною від залишку
+      if (fitMode) {
+        var pool = accAll.concat(pop, hits).filter(ok), lo = gap, hi = gap * 1.5 + 300;
+        var fit = pool.filter(function (x) { return x.n >= lo && x.n <= hi; }).sort(function (a, b) { return a.n - b.n; });
+        fit.slice(0, 2).forEach(take);
+      }
+      var popN = 0; pop.forEach(function (x) { if (popN < 6 && take(x)) popN++; });
+      // 4. хіти / новинки — коли безкоштовна доставка вже є або мало що показати
+      var hitN = 0; hits.forEach(function (x) { if ((sum >= FREE ? hitN < 6 : out.length < 8) && take(x)) hitN++; });
       if (!out.length || !box.isConnected) { box.innerHTML = ''; if (box.parentNode) box.parentNode.classList.remove('tls-hasrec'); return; }
-      drawRow(box, T.recH, out.slice(0, 16));
+      drawRow(box, fitMode ? T.sgH : T.recH, out.slice(0, 18));
       if (box.parentNode) box.parentNode.classList.add('tls-hasrec');
     }).catch(function () {});
   }
@@ -253,12 +294,12 @@
   function recFill(box, scope) {
     var seeds = [].slice.call(scope.querySelectorAll('a[href^="/"]')).map(function (a) { return norm(a.getAttribute('href')); }).filter(function (h, i, arr) { return h && !/checkout/.test(h) && arr.indexOf(h) === i; });
     var cp = []; try { cp = Object.values(cartObj().products).filter(function (e) { return !e.related_to; }); } catch (e) {}
-    var ids = cp.map(function (e) { return String(e.id); }), key = ids.join(',') + '|' + seeds.length;
-    if (!ids.length || !seeds.length) return;
+    var sum = cartSum(), mode = sum >= FREE ? 'F' : sum >= FIT_FROM ? 'G' + Math.round((FREE - sum) / 250) : 'L';
+    var key = cp.map(function (e) { return e.id; }).join(',') + '|' + seeds.length + '|' + mode;
+    if (!cp.length || !seeds.length) return;
     if (box.dataset.key === key) return; box.dataset.key = key;
-    recommend(seeds, ids, box, ids);
+    recommend(seeds, cp, box, sum);
   }
-  // гарне підтвердження видалення з кошика замість системного вікна
   function ask(title, sub, yes, yesLabel) {
     var ov = document.createElement('div'); ov.className = 'tlq-ov';
     ov.innerHTML = '<div class="tlq" role="dialog" aria-modal="true"><div class="tlq-i">🗑</div><div class="tlq-t">' + esc(title) + '</div>' + (sub ? '<div class="tlq-s">' + esc(sub) + '</div>' : '') + '<div class="tlq-b"><button type="button" class="tlq-n">' + T.rmN + '</button><button type="button" class="tlq-y">' + (yesLabel || T.rmY) + '</button></div></div>';
@@ -321,14 +362,7 @@
       if (!ct.querySelector('.tls-clr') && cartCount()) { var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'tls-clr'; cb.textContent = '🗑 ' + T.clr; cb.onclick = clearCart; var bb = ct.querySelector(':scope > .tls-bar'); if (bb) bb.after(cb); else ct.insertBefore(cb, ct.firstChild); }
       var add = parent.querySelector(':scope > .j-cart-additional');
       if (sum) recFill(recBox(parent, add), ct);
-      if (sum >= FREE || !sum) { if (sg) sg.remove(); return; }
-      if (!sg) { sg = document.createElement('div'); sg.className = 'tls-sg'; parent.insertBefore(sg, ct.nextSibling); sg.dataset.gap = ''; }
-      var gap = FREE - sum;
-      var seeds = [].slice.call(ct.querySelectorAll('a[href^="/"]')).map(function (a) { return norm(a.getAttribute('href')); }).filter(function (h, i, arr) { return h && !/checkout/.test(h) && arr.indexOf(h) === i; });
-      if (seeds.length && sg.dataset.gap !== gap + '|' + seeds.length) {
-        sg.dataset.gap = gap + '|' + seeds.length;
-        suggest(gap, seeds, sg, cartIds());
-      }
+      if (sg) sg.remove();
     });
   }
   // оформлення замовлення: смуга під «Доставка» і замість «уточнюється»
@@ -338,14 +372,8 @@
     var after = host.matches('section.order') ? null : host, par = after ? host.parentNode : host;
     var sg = document.querySelector('.tls-sg.tls-co');
     if (sum) { var rb = document.querySelector('.tls-rec.tls-co2'); if (!rb) { rb = document.createElement('div'); rb.className = 'tls-sg tls-rec tls-co2'; if (after) par.insertBefore(rb, after.nextSibling); else par.appendChild(rb); } recFill(rb, host); }
-    if (sum >= FREE || !sum) { if (sg) sg.remove(); return; }
-    if (!sg) { sg = document.createElement('div'); sg.className = 'tls-sg tls-co'; var rb2 = document.querySelector('.tls-rec.tls-co2'); par.insertBefore(sg, rb2 || (after ? after.nextSibling : null)); }
-    var gap = FREE - sum;
-    if (sg.dataset.gap !== String(gap)) {
-      sg.dataset.gap = String(gap);
-      var seeds = [].slice.call(document.querySelectorAll('section.order a[href^="/"], .order-list a[href^="/"], .order-details a[href^="/"], .order-product a[href^="/"]')).map(function (a) { return norm(a.getAttribute('href')); }).filter(function (h, i, arr) { return h && !/checkout/.test(h) && arr.indexOf(h) === i; });
-      suggest(gap, seeds, sg, cartIds());
-    }
+    if (sg) sg.remove();
+    if (!sum) { var rb0 = document.querySelector('.tls-rec.tls-co2'); if (rb0) rb0.remove(); }
   }
   function checkoutInject() {
     var dm = document.querySelector('.j-delivery-main-container'); if (!dm || !cartObj()) return;
@@ -381,12 +409,14 @@
         '<div class="tlf-sum"><span>' + T.sel + ' (' + nSel + '):</span><b>' + fmt(sumSel) + '</b></div>';
       if (cb) {
         var allSum = 0; a.forEach(function (x) { if (all.indexOf(x.d) >= 0) allSum += num(x.p); });
-        h += '<button class="tlf-all" type="button"' + (sel.length ? '' : ' disabled') + '>' + T.buySel + (sel.length ? ' (' + sel.length + ') · ' + fmt(selSum) : '') + (sel.length && after >= FREE ? '<small>🚚 ' + T.freeSub + '</small>' : '') + '</button>';
+        if (cN && sel.length) h += '<div class="tlf-warn">' + T.alsoIn + ': ' + cN + ' · ' + fmt(cS) + '</div>';
+        h += '<button class="tlf-ord" type="button"' + (sel.length || cN ? '' : ' disabled') + '>' + T.ord + (sel.length ? ' (' + sel.length + (cN ? ' + ' + cN : '') + ') · ' + fmt(after) : cN ? ' (' + cN + ') · ' + fmt(cS) : '') + (after >= FREE ? '<small>🚚 ' + T.freeSub + '</small>' : '') + '</button>';
+        h += '<button class="tlf-all" type="button"' + (sel.length ? '' : ' disabled') + '>' + T.buySel + (sel.length ? ' (' + sel.length + ') · ' + fmt(selSum) : '') + '</button>';
         if (all.length > sel.length) h += '<button class="tlf-all2" type="button">' + T.buyAll + ' (' + all.length + ') · ' + fmt(allSum) + (cS + allSum >= FREE ? '<small>🚚 ' + T.freeSub + '</small>' : '') + '</button>';
         if (cN) {
           var cp = []; try { cp = Object.values(cartObj().products).filter(function (e) { return !e.related_to; }); } catch (e) {}
           h += '<div class="tlf-cb"><div class="tlf-cbh"><span>🛒 ' + T.inCartNow + ' (' + cN + ')</span><b>' + fmt(cS) + '</b></div><ul>' + cp.slice(0, 3).map(function (e) { return '<li><span>' + esc(e.title) + '</span><i>' + (e.quantity > 1 ? e.quantity + ' × ' : '') + fmt(+e.price || 0) + '</i></li>'; }).join('') + (cp.length > 3 ? '<li class="tlf-cbm">+ ' + T.more + ' ' + (cp.length - 3) + '</li>' : '') + '</ul>' +
-            '<button class="tlf-go" type="button">' + T.checkout + ' · ' + fmt(cS) + '</button></div>';
+            '<button class="tlf-go" type="button">🛒 ' + T.toCart + '</button></div>';
         }
       }
       h += '<button class="tlf-cl" type="button">' + T.clear + '</button></div>';
@@ -399,7 +429,8 @@
     var ca = pn.querySelector('.tlf-ckall'); if (ca) ca.onchange = function () { var a2 = get(); a2.forEach(function (x) { x.s = ca.checked; }); put(a2); render(); };
     var al = pn.querySelector('.tlf-all'); if (al) al.onclick = function () { buy(sel); };
     var al2 = pn.querySelector('.tlf-all2'); if (al2) al2.onclick = function () { buy(all); };
-    var go = pn.querySelector('.tlf-go'); if (go) go.onclick = function () { close(); location.href = (RU ? '/ru' : '') + '/checkout/'; };
+    var go = pn.querySelector('.tlf-go'); if (go) go.onclick = function () { close(); openCart(); };
+    var od = pn.querySelector('.tlf-ord'); if (od) od.onclick = function () { od.disabled = true; od.innerHTML = '…'; buy(sel, function () { location.href = (RU ? '/ru' : '') + '/checkout/'; }); };
     var cl = pn.querySelector('.tlf-cl'); if (cl) cl.onclick = function () { put([]); };
     var sg = pn.querySelector('.tls-sg'); if (sg) suggest(gap, a.map(function (x) { return x.u; }), sg, inC.concat(a.map(function (x) { return String(x.d); })));
   }
