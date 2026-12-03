@@ -128,7 +128,7 @@
   }
   function rmCart(id) { var c = cartObj(); if (!c) return; Object.values(c.products).forEach(function (p) { if (String(p.id) === String(id) && !p.related_to) c.removeProductByHash(p.hash); }); }
   // пул товарів: розділи товарів (з хлібних крихт), потім головна
-  var POOLKEY = 'tls_pool_v1';
+  var POOLKEY = 'tls_pool_v2';
   function cacheGet(k) { try { var o = JSON.parse(sessionStorage.getItem(POOLKEY) || '{}'); return o[k] && Date.now() - o[k].t < 20 * 60e3 ? o[k].v : null; } catch (e) { return null; } }
   function cacheSet(k, v) { try { var o = JSON.parse(sessionStorage.getItem(POOLKEY) || '{}'); o[k] = { t: Date.now(), v: v }; var ks = Object.keys(o); if (ks.length > 40) delete o[ks[0]]; sessionStorage.setItem(POOLKEY, JSON.stringify(o)); } catch (e) {} }
   function html(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); }); }
