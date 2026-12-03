@@ -91,23 +91,25 @@
   }
   // сторінка товару
   function product() {
-    var ps = document.querySelector('.product__section--price'), h1 = document.querySelector('h1.product-title, h1');
-    if (!ps || !h1 || ps.querySelector('.tlf-btn')) return;
-    var u = location.pathname, m = ps.querySelector('meta[itemprop="price"]'), og = document.querySelector('meta[property="og:image"]');
+    var ps = document.querySelector('.product__section--price'), mob = !ps && document.querySelector('.product-card--main .product-card__price-box'), h1 = document.querySelector('h1.product-title, h1');
+    if (!(ps || mob) || !h1 || document.querySelector('.tlf-btn')) return;
+    var u = location.pathname, m = document.querySelector('meta[itemprop="price"]'), og = document.querySelector('meta[property="og:image"]');
     var it = { u: u, t: h1.textContent.trim().replace(/\s+/g, ' '), i: og ? og.content.replace(/\/\d+x\d+l\d+\w+\//, '/480x480l85nn0/') : '', p: m ? Math.round(+m.content).toLocaleString('uk-UA') + ' грн' : '' };
     var b = document.createElement('button'); b.type = 'button'; b.className = 'tlf-btn'; b.setAttribute('data-tlf', norm(u));
     b.innerHTML = '<span class="tlf-ic">' + HEART + '</span><span class="tlf-t">' + T.add + '</span>';
     b.onclick = function () { toggle(it); };
-    var slot = ps.querySelectorAll('.product__block')[1] || ps;
-    slot.style.display = 'flex'; slot.style.alignItems = 'center'; slot.style.justifyContent = 'flex-end';
-    slot.appendChild(b);
+    if (ps) {
+      var slot = ps.querySelectorAll('.product__block')[1] || ps;
+      slot.style.display = 'flex'; slot.style.alignItems = 'center'; slot.style.justifyContent = 'flex-end';
+      slot.appendChild(b);
+    } else { var w = document.createElement('div'); w.style.cssText = 'margin:10px 0 4px'; w.appendChild(b); mob.parentNode.insertBefore(w, mob.nextSibling); }
   }
   // мінікартки
   function cards() {
-    [].slice.call(document.querySelectorAll('.catalogCard')).forEach(function (c) {
-      var v = c.querySelector('.catalogCard-view'), a = c.querySelector('a.catalogCard-image');
+    [].slice.call(document.querySelectorAll('.catalogCard, .catalog-card')).forEach(function (c) {
+      var v = c.querySelector('.catalogCard-view, .catalog-card__view'), a = c.querySelector('a.catalogCard-image, a.catalog-card__image');
       if (!v || !a || v.querySelector('.tlf-card')) return;
-      var img = c.querySelector('img.catalogCard-img'), pr = c.querySelector('[class*="catalogCard-price"]');
+      var img = c.querySelector('img.catalogCard-img, img.image__src'), pr = c.querySelector('[class*="catalogCard-price"], [class*="catalog-card__price"]');
       var it = { u: a.getAttribute('href'), t: (a.getAttribute('aria-label') || (img && img.alt) || '').replace(/\s*фото$/, ''), i: img ? img.getAttribute('src') : '', p: pr ? pr.textContent.replace(/\s+/g, ' ').trim().split(' грн')[0] + ' грн' : '' };
       var b = document.createElement('button'); b.type = 'button'; b.className = 'tlf-card'; b.setAttribute('data-tlf', norm(it.u)); b.setAttribute('aria-label', T.add); b.title = T.add;
       b.innerHTML = HEART; b.onclick = function (e) { e.preventDefault(); e.stopPropagation(); toggle(it); };
