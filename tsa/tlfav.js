@@ -3,8 +3,8 @@
   'use strict';
   if (window.__tlFav) return; window.__tlFav = 1;
   var RU = /^\/ru(\/|$)/.test(location.pathname), KEY = 'tl_fav_v1';
-  var T = RU ? { add: 'В желания', added: 'В желаниях', list: 'Желания', empty: 'Пока пусто. Нажмите ♡ на товаре, чтобы сохранить его здесь.', del: 'Убрать', clear: 'Очистить список', buy: 'Купить', inCart: 'В корзине', total: 'Всего в желаниях', sel: 'Выбрано', buySel: 'Добавить выбранное в корзину', buyAll: 'Добавить всё в корзину', inCartNow: 'Сейчас в корзине', more: 'ещё', checkout: 'Оформить заказ', selAll: 'Выбрать все', na: 'Нет в наличии', toCart: 'Перейти в корзину', rmCart: 'Убрать из корзины', freeSub: 'с бесплатной доставкой', need: 'До бесплатной доставки Новой почтой не хватает', free: 'Бесплатная доставка Новой почтой', sgH: 'Добавьте товары — и доставка будет бесплатной', popH: 'Популярные товары', byC: 'по тарифам перевозчика', freeS: 'бесплатно', frP: 'Бесплатная доставка Новой почтой', frC: 'Бесплатная доставка', rmQ: 'Удалить товар из корзины?', rmY: 'Да, удалить', rmN: 'Нет, оставить' }
-             : { add: 'В бажання', added: 'У бажаннях', list: 'Бажання', empty: 'Поки порожньо. Натисніть ♡ на товарі, щоб зберегти його тут.', del: 'Прибрати', clear: 'Очистити список', buy: 'Купити', inCart: 'У кошику', total: 'Усього в бажаннях', sel: 'Обрано', buySel: 'Додати обране в кошик', buyAll: 'Додати все в кошик', inCartNow: 'Зараз у кошику', more: 'ще', checkout: 'Оформити замовлення', selAll: 'Обрати всі', na: 'Немає в наявності', toCart: 'Перейти в кошик', rmCart: 'Прибрати з кошика', freeSub: 'з безкоштовною доставкою', need: 'До безкоштовної доставки Новою поштою не вистачає', free: 'Безкоштовна доставка Новою поштою', sgH: 'Додайте товари — і доставка буде безкоштовною', popH: 'Популярні товари', byC: 'за тарифами перевізника', freeS: 'безкоштовно', frP: 'Безкоштовна доставка Новою поштою', frC: 'Безкоштовна доставка', rmQ: 'Видалити товар з кошика?', rmY: 'Так, видалити', rmN: 'Ні, залишити' };
+  var T = RU ? { add: 'В желания', added: 'В желаниях', list: 'Желания', empty: 'Пока пусто. Нажмите ♡ на товаре, чтобы сохранить его здесь.', del: 'Убрать', clear: 'Очистить список', buy: 'Купить', inCart: 'В корзине', total: 'Всего в желаниях', sel: 'Выбрано', buySel: 'Добавить выбранное в корзину', buyAll: 'Добавить всё в корзину', inCartNow: 'Сейчас в корзине', more: 'ещё', checkout: 'Оформить заказ', selAll: 'Выбрать все', na: 'Нет в наличии', toCart: 'Перейти в корзину', rmCart: 'Убрать из корзины', freeSub: 'с бесплатной доставкой', need: 'До бесплатной доставки Новой почтой не хватает', free: 'Бесплатная доставка Новой почтой', sgH: 'Добавьте товары — и доставка будет бесплатной', popH: 'Популярные товары', byC: 'по тарифам перевозчика', freeS: 'бесплатно', frP: 'Бесплатная доставка Новой почтой', frC: 'Бесплатная доставка', recH: 'Рекомендуем купить', clr: 'Очистить корзину', clrQ: 'Очистить корзину?', clrS: 'Все товары будут удалены из корзины', clrY: 'Да, очистить', rmQ: 'Удалить товар из корзины?', rmY: 'Да, удалить', rmN: 'Нет, оставить' }
+             : { add: 'В бажання', added: 'У бажаннях', list: 'Бажання', empty: 'Поки порожньо. Натисніть ♡ на товарі, щоб зберегти його тут.', del: 'Прибрати', clear: 'Очистити список', buy: 'Купити', inCart: 'У кошику', total: 'Усього в бажаннях', sel: 'Обрано', buySel: 'Додати обране в кошик', buyAll: 'Додати все в кошик', inCartNow: 'Зараз у кошику', more: 'ще', checkout: 'Оформити замовлення', selAll: 'Обрати всі', na: 'Немає в наявності', toCart: 'Перейти в кошик', rmCart: 'Прибрати з кошика', freeSub: 'з безкоштовною доставкою', need: 'До безкоштовної доставки Новою поштою не вистачає', free: 'Безкоштовна доставка Новою поштою', sgH: 'Додайте товари — і доставка буде безкоштовною', popH: 'Популярні товари', byC: 'за тарифами перевізника', freeS: 'безкоштовно', frP: 'Безкоштовна доставка Новою поштою', frC: 'Безкоштовна доставка', recH: 'Рекомендуємо придбати', clr: 'Очистити кошик', clrQ: 'Очистити кошик?', clrS: 'Усі товари буде видалено з кошика', clrY: 'Так, очистити', rmQ: 'Видалити товар з кошика?', rmY: 'Так, видалити', rmN: 'Ні, залишити' };
   var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
   var CSS = '.tlf-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:fill .15s,stroke .15s,transform .15s}' +
     '.tlf-on .tlf-ic svg,.tlf-card.tlf-on svg{fill:#e30613;stroke:#e30613}' +
@@ -52,6 +52,7 @@
     '.tlf-all small{display:block;font-weight:400;font-size:12px;margin-top:4px;opacity:.95}.tlf-go{display:block;width:100%;padding:11px;border:0;border-radius:8px;background:#1a3c8e;color:#fff;font:700 15px/1 inherit;cursor:pointer;margin-bottom:10px}' +
     '.tlf-all2 small{display:block;font-weight:400;font-size:12px;margin-top:4px}.tlf-cb{border:1px solid #e6eaec;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fafbfb}.tlf-cbh{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}.tlf-cb ul{list-style:none;margin:0 0 10px;padding:0}.tlf-cb li{display:flex;gap:8px;justify-content:space-between;font-size:12px;color:#555;padding:2px 0}.tlf-cb li span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tlf-cb li i{font-style:normal;white-space:nowrap}.tlf-cbm{color:#888}.tlf-cb .tlf-go{margin:0}' +
     '.tls-hf{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2bbf3c;color:#fff;margin-left:6px;vertical-align:middle;flex:0 0 24px}.tls-hf svg{width:15px;height:15px}.header__button--cart .tls-hf{position:absolute;left:4px;bottom:14px;width:18px;height:18px;margin:0;pointer-events:none}.header__button--cart .tls-hf svg{width:12px;height:12px}@media (max-width:767px){.tlf-head .tlf-n{top:14px}}' +
+    '.tls-hasrec > .j-cart-additional{display:none!important}.tls-rec{margin-top:6px}.tls-clr{display:block;margin:-4px 0 10px auto;background:none;border:0;color:#7a868c;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:2px 0}.tls-clr:hover{color:#e30613}section.order .tls-rec.tls-co2{padding:12px 16px 4px;border-top:1px solid #eee;box-sizing:border-box}.tls-rec.tls-co2{width:0;min-width:100%;max-width:100%}' +
     '.tls-bar.tls-ck{margin:4px 0 18px}section.order .tls-sg.tls-co{padding:12px 16px 4px;border-top:1px solid #eee;box-sizing:border-box}.tls-sg.tls-co{width:0;min-width:100%;max-width:100%}.tls-sg.tls-co .tls-c{flex-basis:128px}' +
     '.tls-fp{display:flex;align-items:center;gap:8px;margin:12px 0 4px;color:#1d7a3a;font-weight:600;font-size:15px}.tls-fp svg,.tls-fc svg{width:22px;height:22px;flex:0 0 22px}' +
     '.tls-fc{display:flex;align-items:center;gap:5px;color:#1d7a3a;font-size:12px;font-weight:600;margin:2px 0 4px;width:100%}.tls-fc svg{width:16px;height:16px;flex-basis:16px}' +
@@ -138,17 +139,18 @@
   }
   function rmCart(id) { var c = cartObj(); if (!c) return; Object.values(c.products).forEach(function (p) { if (String(p.id) === String(id) && !p.related_to) c.removeProductByHash(p.hash); }); }
   // пул товарів: розділи товарів (з хлібних крихт), потім головна
-  var POOLKEY = 'tls_pool_v2';
+  var POOLKEY = 'tls_pool_v3';
   function cacheGet(k) { try { var o = JSON.parse(sessionStorage.getItem(POOLKEY) || '{}'); return o[k] && Date.now() - o[k].t < 20 * 60e3 ? o[k].v : null; } catch (e) { return null; } }
   function cacheSet(k, v) { try { var o = JSON.parse(sessionStorage.getItem(POOLKEY) || '{}'); o[k] = { t: Date.now(), v: v }; var ks = Object.keys(o); if (ks.length > 40) delete o[ks[0]]; sessionStorage.setItem(POOLKEY, JSON.stringify(o)); } catch (e) {} }
   function html(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); }); }
   function parseCards(d) {
     var out = [];
     [].slice.call(d.querySelectorAll('.j-buy-button-add[id^="j-buy-button-widget-"]')).forEach(function (b) {
-      var c = b.closest('.catalogCard, .catalog-card'); if (!c) return;
+      var c = b.closest('.catalogCard, .catalog-card, .productsSlider-i, li'); if (!c) return;
       var a = c.querySelector('.catalogCard-title a, .catalog-card__title a') || c.querySelector('a[href^="/"]'), img = c.querySelector('img');
-      var pe = c.querySelector('.catalog-card__price--new, .catalogCard-price, .catalog-card__price'), pr = pe ? num(pe.textContent) : 0;
+      var pe = c.querySelector('.catalog-card__price--new, .catalogCard-price, .catalog-card__price, .productsSlider-price, [class*="price"]'), pr = pe ? num(pe.textContent) : 0;
       if (!a || !pr) return;
+      var tt = c.querySelector('.productsSlider-title'); if (tt) a = { getAttribute: a.getAttribute.bind(a), textContent: tt.textContent };
       var src = img ? (img.getAttribute('src') || '') : ''; src = src.replace(/\/\d+x\d+l\d+nn0\//, '/480x480l85nn0/');
       out.push({ d: b.id.slice(20), u: norm(a.getAttribute('href')), t: a.textContent.replace(/\s+/g, ' ').trim(), i: src, n: pr });
     });
@@ -184,17 +186,82 @@
       if (!fit.length) { fit = pool.filter(function (x) { return x.r === 2; }); head = T.popH; }
       fit = fit.slice(0, 12);
       if (!fit.length || !box.isConnected) { box.innerHTML = ''; return; }
-      box.innerHTML = '<div class="tls-sh">' + head + '</div><div class="tls-row">' + fit.map(function (x) {
-        return '<div class="tls-c"><a class="tls-l" href="' + link(x.u) + '">' + (x.i ? '<img src="' + esc(x.i) + '" alt="" loading="lazy">' : '') + '<span>' + esc(x.t) + '</span></a><b>' + fmt(x.n) + '</b><button type="button" data-d="' + esc(x.d) + '">' + T.buy + '</button></div>';
-      }).join('') + '</div>';
-      [].slice.call(box.querySelectorAll('a.tls-l')).forEach(function (a) { a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.button) return; e.preventDefault(); e.stopPropagation(); location.href = a.href; }); });
-      [].slice.call(box.querySelectorAll('button[data-d]')).forEach(function (b) { b.onclick = function () { b.disabled = true; b.textContent = '✓ ' + T.inCart; if (box.closest('.popup.__cart, #cart-drawer') || /\/checkout\//.test(location.pathname)) needReload = true; try { AjaxCart.openCartOnAdd = false; AjaxCart.getInstance().appendProduct({ type: 'product', quantity: 1, id: +b.getAttribute('data-d') }, []); } catch (e) {} }; });
+      drawRow(box, head, fit);
     });
   }
+  function drawRow(box, head, fit) {
+    box.innerHTML = '<div class="tls-sh">' + head + '</div><div class="tls-row">' + fit.map(function (x) {
+        return '<div class="tls-c"><a class="tls-l" href="' + link(x.u) + '">' + (x.i ? '<img src="' + esc(x.i) + '" alt="" loading="lazy">' : '') + '<span>' + esc(x.t) + '</span></a><b>' + fmt(x.n) + '</b><button type="button" data-d="' + esc(x.d) + '">' + T.buy + '</button></div>';
+      }).join('') + '</div>';
+    [].slice.call(box.querySelectorAll('a.tls-l')).forEach(function (a) { a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.button) return; e.preventDefault(); e.stopPropagation(); location.href = a.href; }); });
+    [].slice.call(box.querySelectorAll('button[data-d]')).forEach(function (b) { b.onclick = function () { b.disabled = true; b.textContent = '✓ ' + T.inCart; if (box.closest('.popup.__cart, #cart-drawer') || /\/checkout\//.test(location.pathname)) needReload = true; try { AjaxCart.openCartOnAdd = false; AjaxCart.getInstance().appendProduct({ type: 'product', quantity: 1, id: +b.getAttribute('data-d') }, []); } catch (e) {} }; });
+  }
+  // розумні рекомендації: аксесуари → схожі з сусідніх розділів → інший напрям
+  var DIR = [
+    [/cobra|alligator|santekh|trubni|haikovyi-kliuch|smartgrip|twingrip|khomut|knipextend|сантехн|трубн|гайков/i, ['/truboriz-knipex-tubix/', '/truboriz-dlia-bahatosharovykh-i-plastmasovykh-trub/', '/rizaky-dlia-polimernykh-trub/', '/truboriz-dlia-plastykovykh-trub-knipex-bix/', '/rozvidnyi-kliuch/']],
+    [/opresuv|obtysk|obpres|crimp|preciforce|twistor|обпрес|обтиск/i, ['/hilzy-kontaktni-z-plastmasovymy-izoliatoramy/', '/nabory-z-izolovanymy-kontaktnymy-hilzamy/', '/nakonechnyky-kabelni-kiltseva-forma/', '/avtomatychnyi-instrument-dlia-vydalennia-izoliatsii/']],
+    [/hilz|nakonechnyk|shteker|ziednuvach|гільз|наконечн/i, ['/instrument-dlia-obtysku-kontaktnykh-hilz/', '/klishchi-dlia-opresuvannia/', '/avtomatychnyi-instrument-dlia-vydalennia-izoliatsii/']],
+    [/izoliatsii|obolon|stryp|strix|ergostrip|multistrip|precistrip|ізоляц|оболон/i, ['/instrument-dlia-obtysku-kontaktnykh-hilz/', '/hilzy-kontaktni-z-plastmasovymy-izoliatoramy/', '/nabory-z-izolovanymy-kontaktnymy-hilzamy/', '/nozhytsi-elektryka/']],
+    [/rizannia-kabel|rizak-dlia-kabel|кабел/i, ['/avtomatychnyi-instrument-dlia-vydalennia-izoliatsii/', '/instrumenty-dlia-vydalennia-obolonok/', '/instrument-dlia-obtysku-kontaktnykh-hilz/']],
+    [/vde|elektroizol|ізольован|dielektr/i, ['/nabory-dielektrychnoho-instrumentu/', '/rukavychky-elektroizoliuiuchi/', '/kovpachok-izoliuiuchyi/', '/kylymok-izoliuiuchyi/']],
+    [/pintset|elektronik|super-knips|пінцет|електрон/i, ['/pretsyziini-kusachky-bichni-dlia-elektroniky/', '/ploskohubtsi-zakhvatni-dlia-elektroniky/', '/universalni-pintsety/']],
+    [/kusachk|cobolt|x-cut|twinforce|boltoriz|кусачк|болторіз/i, ['/ploskohubtsi-kombinovani/', '/dovhohubtsi-z-rizhuchymy-kraikamy/', '/knipex-cobra/']],
+    [/ploskohubtsi|pasatyzhi|dovhohub|kruhlohub|leleka|плоскогуб|довгогуб|пасатиж/i, ['/kusachky-bokovi/', '/knipex-cobra/', '/avtomatychnyi-instrument-dlia-vydalennia-izoliatsii/']],
+    [/vykrutk|викрут/i, ['/ploskohubtsi-kombinovani/', '/kusachky-bokovi/', '/nabory-dielektrychnoho-instrumentu/']]
+  ];
+  var DEF_DIR = ['/knipex-cobra/', '/ploskohubtsi-kombinovani/', '/kusachky-bokovi/'];
+  function accOf(id) {
+    var c = cacheGet('A' + id); if (c) return Promise.resolve(c);
+    return new Promise(function (res) {
+      try {
+        sendAjax('/_widget/horoshop_viewStrategies_product_modern_blocks_associatedProducts_widget/load-associated-products/', { id: +id, settings: { title: 'a', sibling: 'accessories', widgetSkin: 'modern', showBuyButton: 1 } }, function (st, n) {
+          var r = []; if (st === 'OK' && n && n.products) r = parseCards(new DOMParser().parseFromString('<div>' + n.products + '</div>', 'text/html'));
+          cacheSet('A' + id, r); res(r);
+        });
+      } catch (e) { res([]); }
+    });
+  }
+  function recommend(seeds, ids, box, exclude) {
+    var ex = {}; (exclude || []).forEach(function (i) { ex[i] = 1; });
+    var leaves = [], parents = [];
+    Promise.all([Promise.all(ids.slice(0, 4).map(accOf)), Promise.all(seeds.slice(0, 4).map(leafOf))]).then(function (rs) {
+      var acc = []; rs[0].forEach(function (l) { acc = acc.concat(l); });
+      rs[1].forEach(function (l) { if (l[0] && leaves.indexOf(l[0]) < 0) leaves.push(l[0]); if (l[1] && parents.indexOf(l[1]) < 0) parents.push(l[1]); });
+      var key = leaves.concat(parents).join(' ') + ' ' + seeds.join(' '), dirs = [];
+      DIR.forEach(function (r) { if (r[0].test(key)) r[1].forEach(function (u) { if (dirs.indexOf(u) < 0 && leaves.indexOf(u) < 0) dirs.push(u); }); });
+      if (!dirs.length) dirs = DEF_DIR.filter(function (u) { return leaves.indexOf(u) < 0; });
+      return Promise.all(parents.slice(0, 2).map(subcats)).then(function (subs) {
+        var sib = []; subs.forEach(function (l) { l.forEach(function (h) { if (leaves.indexOf(h) < 0 && sib.indexOf(h) < 0 && dirs.indexOf(h) < 0) sib.push(h); }); });
+        return Promise.all([Promise.all(sib.slice(0, 4).map(listing)), Promise.all(dirs.slice(0, 4).map(listing))]).then(function (ls) { return [acc, ls[0], ls[1]]; });
+      });
+    }).then(function (g) {
+      var out = [];
+      function take(x) { if (x && !ex[x.d]) { ex[x.d] = 1; out.push(x); return 1; } return 0; }
+      g[0].slice(0, 8).forEach(take);
+      var simN = 0, k, m; for (k = 0; k < 3 && simN < 4; k++) g[1].forEach(function (l) { if (simN < 4 && take(l[k])) simN++; });
+      var dirN = 0; for (m = 0; m < 3 && dirN < 6; m++) g[2].forEach(function (l) { if (dirN < 6 && take(l[m])) dirN++; });
+      if (!out.length || !box.isConnected) { box.innerHTML = ''; if (box.parentNode) box.parentNode.classList.remove('tls-hasrec'); return; }
+      drawRow(box, T.recH, out.slice(0, 16));
+      if (box.parentNode) box.parentNode.classList.add('tls-hasrec');
+    }).catch(function () {});
+  }
+  function recBox(parent, before) {
+    var b = parent.querySelector(':scope > .tls-rec');
+    if (!b) { b = document.createElement('div'); b.className = 'tls-sg tls-rec'; parent.insertBefore(b, before || null); }
+    return b;
+  }
+  function recFill(box, scope) {
+    var seeds = [].slice.call(scope.querySelectorAll('a[href^="/"]')).map(function (a) { return norm(a.getAttribute('href')); }).filter(function (h, i, arr) { return h && !/checkout/.test(h) && arr.indexOf(h) === i; });
+    var cp = []; try { cp = Object.values(cartObj().products).filter(function (e) { return !e.related_to; }); } catch (e) {}
+    var ids = cp.map(function (e) { return String(e.id); }), key = ids.join(',') + '|' + seeds.length;
+    if (!ids.length || !seeds.length) return;
+    if (box.dataset.key === key) return; box.dataset.key = key;
+    recommend(seeds, ids, box, ids);
+  }
   // гарне підтвердження видалення з кошика замість системного вікна
-  function ask(title, sub, yes) {
+  function ask(title, sub, yes, yesLabel) {
     var ov = document.createElement('div'); ov.className = 'tlq-ov';
-    ov.innerHTML = '<div class="tlq" role="dialog" aria-modal="true"><div class="tlq-i">🗑</div><div class="tlq-t">' + esc(title) + '</div>' + (sub ? '<div class="tlq-s">' + esc(sub) + '</div>' : '') + '<div class="tlq-b"><button type="button" class="tlq-n">' + T.rmN + '</button><button type="button" class="tlq-y">' + T.rmY + '</button></div></div>';
+    ov.innerHTML = '<div class="tlq" role="dialog" aria-modal="true"><div class="tlq-i">🗑</div><div class="tlq-t">' + esc(title) + '</div>' + (sub ? '<div class="tlq-s">' + esc(sub) + '</div>' : '') + '<div class="tlq-b"><button type="button" class="tlq-n">' + T.rmN + '</button><button type="button" class="tlq-y">' + (yesLabel || T.rmY) + '</button></div></div>';
     function done() { ov.remove(); document.removeEventListener('keydown', key, true); }
     function key(e) { if (e.key === 'Escape') { e.stopPropagation(); done(); } }
     ov.addEventListener('click', function (e) { if (e.target === ov) done(); });
@@ -213,6 +280,29 @@
       b.__tlqOk = 1; try { b.click(); } finally { b.__tlqOk = 0; setTimeout(function () { window.confirm = oc; }, 0); }
     });
   }, true);
+  function clearCart() {
+    var n = cartCount(); if (!n) return;
+    ask(T.clrQ, T.clrS + ' (' + n + ')', function () {
+      var C = cartObj(), q = Object.values(C.products).map(function (p) { return p.hash; });
+      (function next() {
+        if (!q.length) { setTimeout(function () { try { AjaxCart.getInstance().reloadHtml(); } catch (e) {} }, 400); return; }
+        if (C.ajaxProcessing) return setTimeout(next, 150);
+        C.removeProductByHash(q.shift()); setTimeout(next, 300);
+      })();
+    }, T.clrY);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.j-decrease-p');
+    if (!b || b.__tlqOk) return;
+    var it = b.closest('.j-cart-product, .cart-item, tr'), inp = it && it.querySelector('.j-quantity-p');
+    if (!inp || +inp.value > 1) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    var tt = it.querySelector('.cart-title, .cart-item__title, .cart-item__link');
+    ask(T.rmQ, tt ? tt.textContent.replace(/\s+/g, ' ').trim() : '', function () {
+      var oc = window.confirm; window.confirm = function () { return true; };
+      b.__tlqOk = 1; try { b.click(); } finally { b.__tlqOk = 0; setTimeout(function () { window.confirm = oc; }, 0); }
+    });
+  }, true);
   // кошик (попап на ПК, шторка на телефоні) і сторінка оформлення
   var needReload = false;
   function cartInject() {
@@ -226,13 +316,16 @@
         if (bar) bar.replaceWith(nb); else { var hd = host.querySelector(':scope > .order-header'); if (hd) hd.after(nb); else host.insertBefore(nb, host.firstChild); }
       }
       if (ct.matches('section.order')) return;
-      var parent = ct.parentNode, sg = parent.querySelector(':scope > .tls-sg');
+      var parent = ct.parentNode, sg = parent.querySelector(':scope > .tls-sg:not(.tls-rec)');
+      if (!ct.querySelector('.tls-clr') && cartCount()) { var cb = document.createElement('button'); cb.type = 'button'; cb.className = 'tls-clr'; cb.textContent = '🗑 ' + T.clr; cb.onclick = clearCart; var bb = ct.querySelector(':scope > .tls-bar'); if (bb) bb.after(cb); else ct.insertBefore(cb, ct.firstChild); }
+      var add = parent.querySelector(':scope > .j-cart-additional');
+      if (sum) recFill(recBox(parent, add), ct);
       if (sum >= FREE || !sum) { if (sg) sg.remove(); return; }
       if (!sg) { sg = document.createElement('div'); sg.className = 'tls-sg'; parent.insertBefore(sg, ct.nextSibling); sg.dataset.gap = ''; }
       var gap = FREE - sum;
-      if (sg.dataset.gap !== String(gap)) {
-        sg.dataset.gap = String(gap);
-        var seeds = [].slice.call(ct.querySelectorAll('a[href^="/"]')).map(function (a) { return norm(a.getAttribute('href')); }).filter(function (h, i, arr) { return h && !/checkout/.test(h) && arr.indexOf(h) === i; });
+      var seeds = [].slice.call(ct.querySelectorAll('a[href^="/"]')).map(function (a) { return norm(a.getAttribute('href')); }).filter(function (h, i, arr) { return h && !/checkout/.test(h) && arr.indexOf(h) === i; });
+      if (seeds.length && sg.dataset.gap !== gap + '|' + seeds.length) {
+        sg.dataset.gap = gap + '|' + seeds.length;
         suggest(gap, seeds, sg, cartIds());
       }
     });
@@ -243,8 +336,9 @@
     var host = document.querySelector('section.order') || document.querySelector('.order-details'); if (!host) return;
     var after = host.matches('section.order') ? null : host, par = after ? host.parentNode : host;
     var sg = document.querySelector('.tls-sg.tls-co');
+    if (sum) { var rb = document.querySelector('.tls-rec.tls-co2'); if (!rb) { rb = document.createElement('div'); rb.className = 'tls-sg tls-rec tls-co2'; if (after) par.insertBefore(rb, after.nextSibling); else par.appendChild(rb); } recFill(rb, host); }
     if (sum >= FREE || !sum) { if (sg) sg.remove(); return; }
-    if (!sg) { sg = document.createElement('div'); sg.className = 'tls-sg tls-co'; if (after) par.insertBefore(sg, after.nextSibling); else par.appendChild(sg); }
+    if (!sg) { sg = document.createElement('div'); sg.className = 'tls-sg tls-co'; var rb2 = document.querySelector('.tls-rec.tls-co2'); par.insertBefore(sg, rb2 || (after ? after.nextSibling : null)); }
     var gap = FREE - sum;
     if (sg.dataset.gap !== String(gap)) {
       sg.dataset.gap = String(gap);
