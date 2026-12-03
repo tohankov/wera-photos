@@ -237,7 +237,8 @@
   function bestSets(arts, inCart) {
     var sc = {};
     arts.forEach(function (a) { (SIDX[a] || []).forEach(function (id) { if (!inCart[id]) sc[id] = (sc[id] || 0) + 1; }); });
-    return Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a] || SETS[a][1] - SETS[b][1]; }).slice(0, 3);
+    var ks = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a] || SETS[a][1] - SETS[b][1]; }), top = ks.length ? sc[ks[0]] : 0;
+    return ks.filter(function (k) { return sc[k] === top; }).slice(0, 5);
   }
   var SPARE = /запасн|змінн|сменн|ремкомплект|лезо|лезв/i;
   function fam(t) { return (t || '').toLowerCase().replace(/[^a-zа-яіїєґё\s-]/g, ' ').trim().split(/\s+/)[0] || ''; }
@@ -251,13 +252,14 @@
     Promise.all([
       Promise.all(ids.slice(0, 5).map(accOf)),
       Promise.all(seeds.slice(0, 5).map(leafOf)),
-      Promise.all(bestSets(arts, ex).map(setCard))
+      Promise.all(bestSets(arts, ex).map(setCard)).then(function (l) { return l.filter(Boolean).sort(function (a, b) { return a.n - b.n; }); })
     ]).then(function (rs) {
       rs[1].forEach(function (l) { if (l[0] && leaves.indexOf(l[0]) < 0) leaves.push(l[0]); if (l[1] && parents.indexOf(l[1]) < 0) parents.push(l[1]); });
-      var key = leaves.concat(parents).join(' ') + ' ' + seeds.join(' '), dirs = [];
-      DIR.forEach(function (r) { if (r[0].test(key)) r[1].forEach(function (u) { if (dirs.indexOf(u) < 0 && leaves.indexOf(u) < 0) dirs.push(u); }); });
+      var key = leaves.concat(parents).join(' ') + ' ' + seeds.join(' '), dirs = [], hitR = [], j;
+      DIR.forEach(function (r) { if (r[0].test(key)) hitR.push(r[1].filter(function (u) { return leaves.indexOf(u) < 0; })); });
+      for (j = 0; j < 5; j++) hitR.forEach(function (l) { if (l[j] && dirs.indexOf(l[j]) < 0) dirs.push(l[j]); });
       if (!dirs.length) dirs = DEF_DIR.filter(function (u) { return leaves.indexOf(u) < 0; });
-      return Promise.all([Promise.all(dirs.slice(0, 5).map(listing)), listing(RU ? '/ru/' : '/')]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1]]; });
+      return Promise.all([Promise.all(dirs.slice(0, 6).map(listing)), listing(RU ? '/ru/' : '/')]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1]]; });
     }).then(function (g) {
       var out = [], used = {};
       function ok(x) { return x && !ex[x.d] && !used[x.d]; }
