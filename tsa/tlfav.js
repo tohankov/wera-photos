@@ -239,6 +239,7 @@
     arts.forEach(function (a) { (SIDX[a] || []).forEach(function (id) { if (!inCart[id]) sc[id] = (sc[id] || 0) + 1; }); });
     return Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a] || SETS[a][1] - SETS[b][1]; }).slice(0, 3);
   }
+  var SPARE = /запасн|змінн|сменн|ремкомплект|лезо|лезв/i;
   function fam(t) { return (t || '').toLowerCase().replace(/[^a-zа-яіїєґё\s-]/g, ' ').trim().split(/\s+/)[0] || ''; }
   // один розумний ряд: аксесуари (спільні першими) → набір → під суму до безкоштовної → популярне з інших груп → хіти
   function recommend(seeds, cp, box, sum) {
@@ -271,11 +272,12 @@
       // 3. популярне з інших груп (без родин, що вже є в кошику)
       var pop = [], pk = {}, m;
       for (m = 0; m < 6; m++) g[2].forEach(function (l) { var x = l[m]; if (x && !pk[x.d] && !fams[fam(x.t)]) { pk[x.d] = 1; pop.push(x); } });
-      var hits = g[3].filter(function (x) { return !fams[fam(x.t)]; });
+      var hits = g[3].filter(function (x) { return !fams[fam(x.t)] && !SPARE.test(x.t); });
       // підбір під суму: 3500–4999 → 2 товари з ціною від залишку
       if (fitMode) {
-        var pool = accAll.concat(pop, hits).filter(ok), lo = gap, hi = gap * 1.5 + 300;
-        var fit = pool.filter(function (x) { return x.n >= lo && x.n <= hi; }).sort(function (a, b) { return a.n - b.n; });
+        var lo = gap, hi = gap * 1.5 + 300, fit = [];
+        [accAll, pop, hits].forEach(function (src, r) { src.forEach(function (x) { if (ok(x) && x.n >= lo && x.n <= hi && (r < 2 || !SPARE.test(x.t)) && fit.indexOf(x) < 0) { x.r = r; fit.push(x); } }); });
+        fit.sort(function (a, b) { return a.r - b.r || a.n - b.n; });
         fit.slice(0, 2).forEach(take);
       }
       var popN = 0; pop.forEach(function (x) { if (popN < 6 && take(x)) popN++; });
