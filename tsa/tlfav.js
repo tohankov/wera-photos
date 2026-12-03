@@ -43,15 +43,15 @@
   }
   function link(u) { return (RU ? '/ru' : '') + u; }
   var els = { head: [] };
-  function sync() {
+  function sync(quiet) {
     var n = get().length;
-    els.head.forEach(function (h) { h.querySelector('.tlf-n').textContent = n ? n : ''; h.classList.toggle('tlf-has', n > 0); });
+    els.head.forEach(function (h) { var c = h.querySelector('.tlf-n'), v = n ? String(n) : ''; if (c.textContent !== v) c.textContent = v; h.classList.toggle('tlf-has', n > 0); });
     [].slice.call(document.querySelectorAll('[data-tlf]')).forEach(function (b) {
       var on = has(b.getAttribute('data-tlf')); b.classList.toggle('tlf-on', on);
-      var t = b.querySelector('.tlf-t'); if (t) t.textContent = on ? T.added : T.add;
+      var t = b.querySelector('.tlf-t'), v = on ? T.added : T.add; if (t && t.textContent !== v) t.textContent = v;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if (pn && pn.classList.contains('tlf-o')) render();
+    if (pn && pn.classList.contains('tlf-o') && !quiet) render();
   }
   // панель
   var pn, ov;
@@ -118,6 +118,6 @@
   function all() { head(); product(); cards(); sync(); }
   var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
-  var tmr; new MutationObserver(function () { clearTimeout(tmr); tmr = setTimeout(function () { cards(); sync(); }, 250); }).observe(document.body, { childList: true, subtree: true });
+  var tmr; new MutationObserver(function () { clearTimeout(tmr); tmr = setTimeout(function () { cards(); sync(true); }, 250); }).observe(document.body, { childList: true, subtree: true });
   window.addEventListener('storage', function (e) { if (e.key === KEY) sync(); });
 })();
