@@ -3,8 +3,8 @@
   'use strict';
   if (window.__tlFav) return; window.__tlFav = 1;
   var RU = /^\/ru(\/|$)/.test(location.pathname), KEY = 'tl_fav_v1';
-  var T = RU ? { add: 'В желания', added: 'В желаниях', list: 'Желания', empty: 'Пока пусто. Нажмите ♡ на товаре, чтобы сохранить его здесь.', del: 'Убрать', clear: 'Очистить список', buy: 'Купить', inCart: 'В корзине', total: 'Всего в желаниях', sel: 'Выбрано', buySel: 'Добавить выбранное в корзину', buyAll: 'Добавить всё в корзину', inCartNow: 'Сейчас в корзине', more: 'ещё', checkout: 'Оформить заказ', selAll: 'Выбрать все', na: 'Нет в наличии', toCart: 'Перейти в корзину', rmCart: 'Убрать из корзины', freeSub: 'с бесплатной доставкой', need: 'До бесплатной доставки Новой почтой не хватает', free: 'Бесплатная доставка Новой почтой', sgH: 'Добавьте товары — и доставка будет бесплатной', popH: 'Популярные товары', rmQ: 'Удалить товар из корзины?', rmY: 'Да, удалить', rmN: 'Нет, оставить' }
-             : { add: 'В бажання', added: 'У бажаннях', list: 'Бажання', empty: 'Поки порожньо. Натисніть ♡ на товарі, щоб зберегти його тут.', del: 'Прибрати', clear: 'Очистити список', buy: 'Купити', inCart: 'У кошику', total: 'Усього в бажаннях', sel: 'Обрано', buySel: 'Додати обране в кошик', buyAll: 'Додати все в кошик', inCartNow: 'Зараз у кошику', more: 'ще', checkout: 'Оформити замовлення', selAll: 'Обрати всі', na: 'Немає в наявності', toCart: 'Перейти в кошик', rmCart: 'Прибрати з кошика', freeSub: 'з безкоштовною доставкою', need: 'До безкоштовної доставки Новою поштою не вистачає', free: 'Безкоштовна доставка Новою поштою', sgH: 'Додайте товари — і доставка буде безкоштовною', popH: 'Популярні товари', rmQ: 'Видалити товар з кошика?', rmY: 'Так, видалити', rmN: 'Ні, залишити' };
+  var T = RU ? { add: 'В желания', added: 'В желаниях', list: 'Желания', empty: 'Пока пусто. Нажмите ♡ на товаре, чтобы сохранить его здесь.', del: 'Убрать', clear: 'Очистить список', buy: 'Купить', inCart: 'В корзине', total: 'Всего в желаниях', sel: 'Выбрано', buySel: 'Добавить выбранное в корзину', buyAll: 'Добавить всё в корзину', inCartNow: 'Сейчас в корзине', more: 'ещё', checkout: 'Оформить заказ', selAll: 'Выбрать все', na: 'Нет в наличии', toCart: 'Перейти в корзину', rmCart: 'Убрать из корзины', freeSub: 'с бесплатной доставкой', need: 'До бесплатной доставки Новой почтой не хватает', free: 'Бесплатная доставка Новой почтой', sgH: 'Добавьте товары — и доставка будет бесплатной', popH: 'Популярные товары', frP: 'Бесплатная доставка Новой почтой', frC: 'Бесплатная доставка', rmQ: 'Удалить товар из корзины?', rmY: 'Да, удалить', rmN: 'Нет, оставить' }
+             : { add: 'В бажання', added: 'У бажаннях', list: 'Бажання', empty: 'Поки порожньо. Натисніть ♡ на товарі, щоб зберегти його тут.', del: 'Прибрати', clear: 'Очистити список', buy: 'Купити', inCart: 'У кошику', total: 'Усього в бажаннях', sel: 'Обрано', buySel: 'Додати обране в кошик', buyAll: 'Додати все в кошик', inCartNow: 'Зараз у кошику', more: 'ще', checkout: 'Оформити замовлення', selAll: 'Обрати всі', na: 'Немає в наявності', toCart: 'Перейти в кошик', rmCart: 'Прибрати з кошика', freeSub: 'з безкоштовною доставкою', need: 'До безкоштовної доставки Новою поштою не вистачає', free: 'Безкоштовна доставка Новою поштою', sgH: 'Додайте товари — і доставка буде безкоштовною', popH: 'Популярні товари', frP: 'Безкоштовна доставка Новою поштою', frC: 'Безкоштовна доставка', rmQ: 'Видалити товар з кошика?', rmY: 'Так, видалити', rmN: 'Ні, залишити' };
   var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>';
   var CSS = '.tlf-ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:fill .15s,stroke .15s,transform .15s}' +
     '.tlf-on .tlf-ic svg,.tlf-card.tlf-on svg{fill:#e30613;stroke:#e30613}' +
@@ -51,6 +51,8 @@
     '.tls-c button{margin-top:auto;background:#e30613;color:#fff;border:0;border-radius:6px;padding:7px 4px;font:600 13px/1 inherit;cursor:pointer}.tls-c button:hover{background:#c00510}.tls-c button[disabled]{background:#eef1f2;color:#3a4a50;cursor:default}' +
     '.tlf-all small{display:block;font-weight:400;font-size:12px;margin-top:4px;opacity:.95}.tlf-go{display:block;width:100%;padding:11px;border:0;border-radius:8px;background:#1a3c8e;color:#fff;font:700 15px/1 inherit;cursor:pointer;margin-bottom:10px}' +
     '.tlf-all2 small{display:block;font-weight:400;font-size:12px;margin-top:4px}.tlf-cb{border:1px solid #e6eaec;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fafbfb}.tlf-cbh{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}.tlf-cb ul{list-style:none;margin:0 0 10px;padding:0}.tlf-cb li{display:flex;gap:8px;justify-content:space-between;font-size:12px;color:#555;padding:2px 0}.tlf-cb li span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tlf-cb li i{font-style:normal;white-space:nowrap}.tlf-cbm{color:#888}.tlf-cb .tlf-go{margin:0}' +
+    '.tls-fp{display:flex;align-items:center;gap:8px;margin:12px 0 4px;color:#1d7a3a;font-weight:600;font-size:15px}.tls-fp svg,.tls-fc svg{width:22px;height:22px;flex:0 0 22px}' +
+    '.tls-fc{display:flex;align-items:center;gap:5px;color:#1d7a3a;font-size:12px;font-weight:600;margin:2px 0 4px;width:100%}.tls-fc svg{width:16px;height:16px;flex-basis:16px}' +
     '.tlf-rc{background:none;border:0;padding:0;margin-left:8px;color:#888;font-size:12px;text-decoration:underline;cursor:pointer}.tlf-rc:hover{color:#e30613}.tlf-ls .tls-sg{margin-top:14px}' +
     '.cart .tls-bar,.cart__content .tls-bar{margin:12px 0}.order .tls-bar{margin:12px 16px}' +
     '.tlf-all{display:block;width:100%;padding:13px;border:0;border-radius:8px;background:#e30613;color:#fff;font:700 16px/1 inherit;cursor:pointer;margin-bottom:10px}.tlf-all:hover{background:#c00510}.tlf-ft .tlf-cl{display:block;width:100%;margin:0 0 16px}';
@@ -315,11 +317,23 @@
       v.appendChild(b);
     });
   }
-  function all() { head(); product(); cards(); sync(); cartInject();
+  // позначка «безкоштовна доставка» на товарах від 5000 грн
+  var TRUCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7" cy="17" r="1.8" fill="currentColor"/><circle cx="17" cy="17" r="1.8" fill="currentColor"/></svg>';
+  function freeBadges() {
+    var m = document.querySelector('meta[itemprop="price"]'), pr = m ? +m.content : 0;
+    var spot = document.querySelector('.product__section--order') || document.querySelector('.product-card--main .product-card__price-box');
+    if (spot && pr >= FREE && !document.querySelector('.tls-fp')) { var e = document.createElement('div'); e.className = 'tls-fp'; e.innerHTML = TRUCK + '<span>' + T.frP + '</span>'; spot.parentNode.insertBefore(e, spot.nextSibling); }
+    [].slice.call(document.querySelectorAll('.catalogCard-price, .catalog-card__prices')).forEach(function (pe) {
+      var host = pe.closest('.catalogCard, .catalog-card'); if (!host || host.querySelector('.tls-fc') || host.classList.contains('__category')) return;
+      var v = pe.querySelector('.catalog-card__price--new, .catalog-card__price') || pe; if (num(v.textContent) < FREE) return;
+      var e = document.createElement('div'); e.className = 'tls-fc'; e.innerHTML = TRUCK + '<span>' + T.frC + '</span>'; pe.parentNode.insertBefore(e, pe.nextSibling);
+    });
+  }
+  function all() { freeBadges(); head(); product(); cards(); sync(); cartInject();
     try { AjaxCart.getInstance().attachEventHandler('onChange', function () { setTimeout(function () { if (needReload) { needReload = false; try { AjaxCart.getInstance().reloadHtml(); } catch (e) {} } cartInject(); if (pn && pn.classList.contains('tlf-o')) render(); }, 50); }); } catch (e) {}
   }
   var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
-  var tmr; new MutationObserver(function () { clearTimeout(tmr); tmr = setTimeout(function () { cards(); sync(true); cartInject(); }, 250); }).observe(document.body, { childList: true, subtree: true });
+  var tmr; new MutationObserver(function () { clearTimeout(tmr); tmr = setTimeout(function () { cards(); sync(true); cartInject(); freeBadges(); }, 250); }).observe(document.body, { childList: true, subtree: true });
   window.addEventListener('storage', function (e) { if (e.key === KEY) sync(); });
 })();
