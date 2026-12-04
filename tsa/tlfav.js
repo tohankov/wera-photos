@@ -52,6 +52,7 @@
     '.tlf-all small{display:block;font-weight:400;font-size:12px;margin-top:4px;opacity:.95}.tlf-go{display:block;width:100%;padding:11px;border:0;border-radius:8px;background:#1a3c8e;color:#fff;font:700 15px/1 inherit;cursor:pointer;margin-bottom:10px}' +
     '.tlf-ord{display:block;width:100%;padding:13px;border:0;border-radius:8px;background:#e30613;color:#fff;font:700 16px/1.1 inherit;cursor:pointer;margin-bottom:10px}.tlf-ord:hover{background:#c00510}.tlf-ord[disabled]{background:#ccc;cursor:default}.tlf-ord small{display:block;font-weight:400;font-size:12px;margin-top:4px}.tlf-warn{font-size:12px;color:#6b7280;margin:-2px 0 8px;text-align:center}.tlf-ft .tlf-all{background:#fff;color:#e30613;border:1.5px solid #e30613;font-size:15px;padding:11px}.tlf-ft .tlf-all:hover{background:#fdecee}.tlf-ft .tlf-all[disabled]{background:#fff;color:#bbb;border-color:#ddd}.tlf-ft .tlf-all2{border-color:#cfd6d9;color:#3a4a50;font-size:14px}' +
     '.tlf-all2 small{display:block;font-weight:400;font-size:12px;margin-top:4px}.tlf-cb{border:1px solid #e6eaec;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fafbfb}.tlf-cbh{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}.tlf-cb ul{list-style:none;margin:0 0 10px;padding:0}.tlf-cb li{display:flex;gap:8px;justify-content:space-between;font-size:12px;color:#555;padding:2px 0}.tlf-cb li span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tlf-cb li i{font-style:normal;white-space:nowrap}.tlf-cbm{color:#888}.tlf-cb .tlf-go{margin:0}' +
+    '.tlp-add{position:relative}.tlp-m{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle}.tlp-m a{display:inline-flex;line-height:0;border:0!important}.tlp-m a:hover{opacity:.8}' +
     '.phones--dropdown.phones--header .phones__dropdown,.phones--dropdown.phones--header .phones__callback{transition:opacity .15s,visibility 0s linear .15s!important}.phones--dropdown.phones--header:hover .phones__dropdown,.phones--dropdown.phones--header:hover .phones__callback{transition:opacity .2s .4s,visibility 0s linear .4s!important}.phones--dropdown.phones--header{transition:z-index 0s linear .15s!important}.phones--dropdown.phones--header:hover{transition:z-index 0s linear .4s!important}' +
     '.tls-sets{margin:22px 0!important;border:1px solid #e3e7ea;border-left:4px solid #1f5fa8;border-radius:10px;padding:14px 16px;background:#f7f9fa;clear:both}.tls-sets .tls-sets-h{font:700 17px/1.3 "Roboto Condensed",Arial,sans-serif;color:#1a1a1a;margin:0 0 12px;display:flex;align-items:center;gap:8px}.tls-sets .tls-sc{display:inline-block!important;width:auto!important;min-width:22px;height:22px;line-height:22px;border-radius:11px;background:#1f5fa8;color:#fff;font:700 12px/22px Arial,sans-serif;text-align:center;padding:0 7px;font-style:normal}' +
     '.tls-sets .tls-sets-g{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:0;padding:0}.tls-sets a.tls-set{display:flex!important;gap:12px;align-items:center;background:#fff;border:1px solid #e3e7ea;border-radius:8px;padding:8px 10px;text-decoration:none!important;color:#1a1a1a!important;transition:border-color .15s,box-shadow .15s;min-width:0}.tls-sets a.tls-set:hover{border-color:#e30613;box-shadow:0 2px 8px rgba(0,0,0,.06)}' +
@@ -379,6 +380,22 @@
       }
     });
   }
+  // шапка: усі номери магазину; 098 — також Viber і Telegram
+  function phonesAdd() {
+    var list = document.querySelector('.phones--header .phones__dropdown .phones__list'); if (!list || list.querySelector('.tlp-add')) return;
+    var VB = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7360f2"/><path d="M8.3 6.6c.3-.2.8-.2 1 .1l1.2 1.7c.2.3.2.8-.1 1l-.6.5c.4 1.3 1.6 2.6 2.9 3.1l.5-.6c.3-.3.7-.3 1-.1l1.7 1.2c.3.2.4.7.1 1l-.6.8c-.4.5-1.1.7-1.7.5-2.7-1-4.8-3.1-5.8-5.8-.2-.6 0-1.3.5-1.7z" fill="#fff"/></svg>';
+    var TG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29a9eb"/><path d="M5.6 11.7l10.9-4.2c.5-.2 1 .1.8.9l-1.9 8.8c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.5 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg>';
+    var ks = list.querySelector('use[href="#icon-ks"], use[*|href="#icon-ks"]'), vf = list.querySelector('use[href="#icon-vodafone"], use[*|href="#icon-vodafone"]');
+    function icon(u) { return u ? u.closest('.phones__item-icon').outerHTML : '<div class="phones__item-icon"></div>'; }
+    var em = list.querySelector('.phones__item--email');
+    var add = [['+380986273673', '098 627-36-73', icon(ks), 1], ['+380503042533', '050 304-25-33', icon(vf), 0]];
+    add.forEach(function (x) {
+      if (list.querySelector('a[href="tel:' + encodeURIComponent(x[0]) + '"]')) return;
+      var d = document.createElement('div'); d.className = 'phones__item tlp-add';
+      d.innerHTML = x[2] + '<a href="tel:' + encodeURIComponent(x[0]) + '" class="phones__item-link">' + x[1] + '</a>' + (x[3] ? '<span class="tlp-m"><a href="viber://chat?number=' + encodeURIComponent(x[0]) + '" title="Viber" aria-label="Viber">' + VB + '</a><a href="https://t.me/' + x[0] + '" target="_blank" rel="noopener" title="Telegram" aria-label="Telegram">' + TG + '</a></span>' : '');
+      list.insertBefore(d, em || null);
+    });
+  }
   var alsoDone = 0;
   function alsoRow() {
     if (document.querySelector('.tls-also')) return;
@@ -633,7 +650,7 @@
       var e = document.createElement('div'); e.className = 'tls-fc'; e.innerHTML = TRUCK + '<span>' + T.frC + '</span>'; pe.parentNode.insertBefore(e, pe.nextSibling);
     });
   }
-  function all() { freeBadges(); head(); product(); cards(); sync(); cartInject(); accClean(); alsoRow(); setsBlock(); setTimeout(accClean, 1500);
+  function all() { freeBadges(); head(); product(); cards(); sync(); cartInject(); accClean(); alsoRow(); setsBlock(); phonesAdd(); setTimeout(accClean, 1500);
     try { AjaxCart.getInstance().attachEventHandler('onChange', function () { setTimeout(function () { if (needReload) { needReload = false; try { AjaxCart.getInstance().reloadHtml(); } catch (e) {} } cartInject(); headFree(); checkoutInject(); if (pn && pn.classList.contains('tlf-o')) render(); }, 50); }); } catch (e) {}
   }
   document.addEventListener('kxspare', accClean);
