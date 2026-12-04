@@ -58,7 +58,7 @@
       c.innerHTML = '<h3>' + (RU ? 'Что обжимает этот инструмент' : 'Що обтискає цей інструмент') + (cr[1] ? '<small>' + esc(cr[1]) + ' мм²</small>' : '') + '</h3>' + cr[0].map(function (k) {
         var t = T[k]; if (!t) return '';
         return '<div class="kxc-r">' + (t[3] ? '<img src="' + t[3] + '" alt="" loading="lazy">' : '<span class="kxc-ph">🔌</span>') + '<div><div class="kxc-n">' + esc(RU ? t[1] : t[0]) + '</div>' +
-          (t[2].length ? '<div class="kxc-ch">' + t[2].map(function (x) { return '<a href="' + link(x[0]) + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>' : '') + '</div></div>';
+          (t[2].length ? '<div class="kxc-ch">' + t[2].map(function (x) { return '<a href="' + (/^https?:/.test(x[0]) ? x[0] + '" target="_blank" rel="noopener' : link(x[0])) + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>' : '') + '</div></div>';
       }).join('');
       var dsc = document.querySelector('.j-product-description, .product-description');
       if (dsc) dsc.insertBefore(c, dsc.firstChild); else { var a2 = document.querySelector('.kxs') || h1; a2.parentNode.insertBefore(c, a2.nextSibling); }
