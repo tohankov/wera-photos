@@ -322,11 +322,12 @@
     else { var sw = b.querySelector('.swiper-container-initialized'); try { if (sw && sw.swiper) sw.swiper.update(); } catch (e) {} }
   }
   // «Дивіться також»: схожі з того ж розділу + сусідні розділи + набір + інший напрям + хіти
+  var alsoDone = 0;
   function alsoRow() {
     if (document.querySelector('.tls-also')) return;
     var bb = document.querySelector('.product__section--order [id^="j-buy-button-widget-"], .product-card--main [id^="j-buy-button-widget-"]'), h1 = document.querySelector('h1');
     if (!bb || !h1) return;
-    var nat = blockBy(ALSO_RE), accB = blockBy(ACC_RE), host = nat || accB; if (!host) return;
+    var nat = blockBy(ALSO_RE), accB = blockBy(ACC_RE), host = nat || accB; if (!host || alsoDone) return; alsoDone = 1;
     var id = bb.id.slice(20), title = h1.textContent.replace(/\s+/g, ' ').trim(), art = artOf(title), here = norm(location.pathname).replace(/\/\d+\/$/, '/');
     var cr = crumbs(document), leaf = cr[cr.length - 1] || '', par = cr[cr.length - 2] || '';
     var box = document.createElement('div'); box.className = 'j-product-block tls-also' + (host.classList.contains('product__block') ? ' product__block' : '');
