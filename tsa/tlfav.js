@@ -309,6 +309,7 @@
   var ACC_RE = /Аксесуари|Аксессуары/i, ALSO_RE = /Дивіться також|Смотрите также/i;
   // «Аксесуари»: без запасних частин (вони — у вкладці «Запчастини»); порожній блок ховаємо
   function accClean() {
+    var na = blockBy(ALSO_RE); if (na && document.querySelector('.tls-also .tls-c')) na.style.display = 'none';
     var b = blockBy(ACC_RE); if (!b) return;
     var sp = (window.__kxSpare || []).map(function (a) { return '/' + a + '/'; });
     var li = [].slice.call(b.querySelectorAll('.productsSlider-i')), vis = 0;
