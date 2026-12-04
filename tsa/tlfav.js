@@ -329,7 +329,7 @@
     var nat = blockBy(ALSO_RE), accB = blockBy(ACC_RE), host = nat || accB; if (!host) return;
     var id = bb.id.slice(20), title = h1.textContent.replace(/\s+/g, ' ').trim(), art = artOf(title), here = norm(location.pathname).replace(/\/\d+\/$/, '/');
     var cr = crumbs(document), leaf = cr[cr.length - 1] || '', par = cr[cr.length - 2] || '';
-    var box = document.createElement('div'); box.className = 'j-product-block tls-also';
+    var box = document.createElement('div'); box.className = 'j-product-block tls-also' + (host.classList.contains('product__block') ? ' product__block' : '');
     box.innerHTML = '<div class="product-heading"><div class="product-heading__title">' + (RU ? 'Смотрите также' : 'Дивіться також') + '</div></div><div class="tls-sg"></div>';
     host.parentNode.insertBefore(box, host);
     var sg = box.querySelector('.tls-sg'), ex = {}; ex[id] = 1;
