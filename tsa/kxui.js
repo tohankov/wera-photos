@@ -142,7 +142,20 @@
       } else { th1 += '<th rowspan="2">' + esc(c[0][L]) + (c[1] ? '<small>' + esc(c[1]) + '</small>' : '') + '</th>'; }
     });
     th1 += '<th rowspan="2">' + (RU ? 'Цена' : 'Ціна') + '</th></tr>'; th2 += '</tr>';
-    var body = G.r.map(function (r) {
+    // рядки старої таблиці, яких немає в каталозі KNIPEX: не губимо (артикул, особливості, вага)
+    var rowsAll = G.r.slice(), have = {}; rowsAll.forEach(function (r) { have[r[0]] = 1; });
+    var oldT = document.querySelector('table.kx-var');
+    if (oldT) {
+      var hd = [].slice.call(oldT.querySelectorAll('thead th')).map(function (x) { return x.textContent.trim(); }), iF = hd.findIndex(function (x) { return /Особлив|Особенн/.test(x); }), iW = hd.findIndex(function (x) { return /Вага|Вес/.test(x); });
+      [].slice.call(oldT.querySelectorAll('tbody tr')).forEach(function (tr) {
+        var a0 = tr.cells[0].textContent.trim(); if (!a0 || have[a0] || !/^77 /.test(a0) === !/^77 /.test(art)) return;
+        var lk = tr.cells[0].querySelector('a'), al = lk ? decodeURIComponent(lk.getAttribute('href').replace(/^https?:\/\/[^/]+/, '').replace(/^\/ru\//, '/').replace(/^\/|\/$/g, '')) : alias;
+        var f = iF >= 0 ? tr.cells[iF].textContent.trim() : '', ln = (f.match(/(\d+)\s*мм/) || [])[1] || '';
+        var row = [a0, al]; cols.forEach(function (c, ci) { row.push(ci === 0 ? ln : ci === 1 ? f.replace(/^(ESD\s*)?\d+\s*мм,?\s*/, '') : (/Вага|Вес/.test(c[0][0]) && iW >= 0 ? (tr.cells[iW].textContent.match(/\d+/) || [''])[0] : '')); });
+        have[a0] = 1; rowsAll.push(row);
+      });
+    }
+    var body = rowsAll.map(function (r) {
       var cur = r[0] === art, rec = D.m[hh(r[1])], ORD = ['34','35','49','43','54','46','1','33','36','4','10','37','48','0','5','12'], ics = rec ? sp2(rec[0]).filter(function (i) { return SV[i] && ORD.indexOf(i) >= 0; }).sort(function (a, b) { return ORD.indexOf(a) - ORD.indexOf(b); }) : [];
       var cells = r.slice(2).map(function (v) { return '<td>' + esc(Array.isArray(v) ? v[L] : (v || '—')) + '</td>'; }).join('');
       return '<tr' + (cur ? ' class="kxv-cur"' : '') + '><td class="kxv-a">' + (cur ? '<span class="kxv-w">' : '<a class="kxv-w" href="' + link(r[1]) + '">') + '<img alt="" loading="lazy" data-kxi="1"><b>' + esc(r[0]) + '</b>' + (cur ? '<em>' + (RU ? 'этот товар' : 'цей товар') + '</em></span>' : '</a>') + '</td><td class="kxv-i">' + ics.map(function (i) { return '<img src="' + svu(i) + '" alt="" title="' + esc(D.ic[i] ? D.ic[i][1 + L] : '') + '">'; }).join('') + '</td>' + cells + '<td class="kxv-p"><b data-kxp="' + esc(r[1]) + '"></b></td></tr>';
