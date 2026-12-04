@@ -581,6 +581,6 @@
   document.addEventListener('kxspare', accClean);
   var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
-  var tmr; new MutationObserver(function () { clearTimeout(tmr); tmr = setTimeout(function () { cards(); sync(true); cartInject(); freeBadges(); checkoutInject(); }, 250); }).observe(document.body, { childList: true, subtree: true });
+  var tmr; new MutationObserver(function () { clearTimeout(tmr); tmr = setTimeout(function () { cards(); sync(true); cartInject(); freeBadges(); checkoutInject(); accClean(); alsoRow(); }, 250); }).observe(document.body, { childList: true, subtree: true });
   window.addEventListener('storage', function (e) { if (e.key === KEY) sync(); });
 })();

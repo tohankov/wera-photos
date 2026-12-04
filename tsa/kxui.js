@@ -26,8 +26,10 @@
   var path = location.pathname; try { path = decodeURIComponent(path); } catch (e) {}
   var alias = path.replace(/^\/ru\//, '/').replace(/^\/|\/$/g, '');
   function hh(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
-  if (!D.m[hh(alias)] && !(D.cr && D.cr.m[alias]) && /\/\d+$/.test(alias)) alias = alias.replace(/\/\d+$/, '');
-  var r0 = D.m[hh(alias)] || ['', ''], cr = D.cr && D.cr.m[alias]; if (!D.m[hh(alias)] && !cr) return;
+  // багатофункціональні інструменти з обтиском гільз (DIN 46228 ч. 1 + 4, 0,25–4 мм², 2 × 2,5 мм²)
+  var CR_ADD = { 'bahatofunktsionalnyi-instrument-dlia-zniattia-izoliatsii-003-10-mm-ta-obtysku-nakonechnykiv-025-4-mm-nexstrip-knipex-12-72-190': [['fi', 'fb', 'ft'], '0,25–4'] };
+  if (!D.m[hh(alias)] && !(D.cr && D.cr.m[alias]) && !CR_ADD[alias.replace(/\/\d+$/, '')] && /\/\d+$/.test(alias)) alias = alias.replace(/\/\d+$/, '');
+  var r0 = D.m[hh(alias)] || ['', ''], cr = (D.cr && D.cr.m[alias]) || CR_ADD[alias.replace(/\/\d+$/, '')]; if (!D.m[hh(alias)] && !cr) return;
   function sp2(x) { return x === '' ? [] : String(x).split('.'); }
   var rec = [sp2(r0[0]), sp2(r0[1]).map(function (i) { return D.sp[+i]; }).filter(Boolean)];
   window.__kxSpare = rec[1].map(function (x) { return x[0]; });
