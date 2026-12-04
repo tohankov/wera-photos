@@ -46,7 +46,7 @@
         var a = x[0];
         return '<li>' + (x[3] ? '<img src="' + x[3] + '" alt="" loading="lazy">' : '') + '<div><a href="' + link(a) + '">' + esc(RU ? x[2] : x[1]) + '</a><b data-kxp="' + esc(a) + '"></b></div></li>';
       }).join('') + '</ul>';
-      var anchor = document.querySelector('.product__section--order') || document.querySelector('.product-order') || h1.closest('.product__section, .product-header') || h1;
+      var anchor = document.querySelector('.product__section--order') || document.querySelector('.product-card--main') || document.querySelector('.product-order') || h1.closest('.product__section, .product-header') || h1;
       anchor.parentNode.insertBefore(b, anchor.nextSibling);
       [].slice.call(b.querySelectorAll('[data-kxp]')).forEach(function (el) { price(el.getAttribute('data-kxp'), el); });
     }
