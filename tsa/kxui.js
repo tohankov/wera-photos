@@ -5,7 +5,7 @@
   function boot() {
     if (window.TLKX) return main();
     if (!isProduct()) return;
-    var K = 'tlkx_v2', c = null;
+    var K = 'tlkx_v3', c = null;
     try { c = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {}
     if (c && Date.now() - c.t < 6 * 3600e3) { window.TLKX = c.d; return main(); }
     fetch('/znachky-knipex/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
@@ -52,20 +52,21 @@
   function link(a) { return (RU ? '/ru/' : '/') + a + '/'; }
   // ціна і актуальне головне фото — зі сторінки товару (фото після заміни галерей змінюються)
   function price(a, el) {
-    var k = 'kxp2_' + a, im = el.closest('li, tr') && el.closest('li, tr').querySelector('li > img, img[data-kxi]');
-    function put(v) { if (v.p) el.textContent = v.p; if (im && v.i) { im.style.visibility = ''; im.src = v.i; } }
+    var k = 'kxp3_' + a, im = el.closest('li, tr') && el.closest('li, tr').querySelector('li > img, img[data-kxi]');
+    var ta = el.hasAttribute('data-kxt') && el.closest('li') && el.closest('li').querySelector('a');
+    function put(v) { if (v.p) el.textContent = v.p; if (im && v.i) { im.style.visibility = ''; im.src = v.i; } if (ta && v.t) ta.textContent = v.t; }
     try { var c = JSON.parse(sessionStorage.getItem(k) || 'null'); if (c) { put(c); return; } } catch (e) {}
     fetch(link(a), { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/itemprop="price"[^>]*content="([\d.]+)"/) || t.match(/content="([\d.]+)"[^>]*itemprop="price"/);
       var g = t.match(/property="og:image"[^>]*content="([^"]+)"/) || t.match(/content="([^"]+)"[^>]*property="og:image"/);
-      var v = { p: m ? Math.round(+m[1]).toLocaleString('uk-UA') + ' грн' : '', i: g ? g[1].replace(/^https?:\/\/[^/]+/, '').replace(/\/\d+x\d+[a-z0-9]*\//, '/240x240l80nn0/') : '' };
+      var h = t.match(/<h1[^>]*>([\s\S]*?)<\/h1>/), v = { t: h ? h[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '', p: m ? Math.round(+m[1]).toLocaleString('uk-UA') + ' грн' : '', i: g ? g[1].replace(/^https?:\/\/[^/]+/, '').replace(/\/\d+x\d+[a-z0-9]*\//, '/240x240l80nn0/') : '' };
       put(v); try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
     }).catch(function () {});
   }
   // вкладка «Запчастини та аксесуари»: запчастини KNIPEX + товари рідного блоку «Аксесуари» (сам блок ховаємо)
-  var PAN = null, LST = { sp: [], ac: [] }, SEEN = {};
+  var PAN = null, LST = { mx: [], cp: [], sp: [], ac: [] }, HD = {}, SEEN = {};
   function nu(u) { u = String(u || '').replace(/^https?:\/\/[^/]+/, '').replace(/^\/ru\//, '/').replace(/[?#].*$/, ''); try { u = decodeURIComponent(u); } catch (e) {} return u; }
-  function label() { var a = LST.sp.length, b = LST.ac.length; return a && b ? (RU ? 'Запчасти и аксессуары' : 'Запчастини та аксесуари') : a ? (RU ? 'Запчасти' : 'Запчастини') : (RU ? 'Аксессуары' : 'Аксесуари'); }
+  function label() { var ks = Object.keys(LST).filter(function (k) { return LST[k].length; }); if (ks.length > 1) return RU ? 'Запчасти и аксессуары' : 'Запчастини та аксесуари'; var k = ks[0]; return k === 'sp' ? (RU ? 'Запчасти' : 'Запчастини') : k === 'ac' ? (RU ? 'Аксессуары' : 'Аксесуари') : HD[k] || ''; }
   function panel() {
     if (PAN) return PAN;
     var h1 = document.querySelector('h1'), nav = document.querySelector('nav.product-heading__nav'), g = nav && nav.closest('.product__group--tabs'), b, tab = null;
@@ -74,7 +75,7 @@
       tab.innerHTML = '<div class="product-heading__title"><span class="kxs-l"></span> <span class="kxs-n"></span></div>';
       nav.insertBefore(tab, nav.firstChild);
       b = document.createElement('div'); b.className = 'j-product-block__tab kxs kxs-in'; b.setAttribute('data-content-id', 'zapchastyny');
-      b.innerHTML = '<div class="product__section"><div class="kxs-g" data-k="sp"></div><div class="kxs-g" data-k="ac"></div></div>';
+      b.innerHTML = '<div class="product__section"><div class="kxs-g" data-k="mx"></div><div class="kxs-g" data-k="cp"></div><div class="kxs-g" data-k="sp"></div><div class="kxs-g" data-k="ac"></div></div>';
       g.querySelector(':scope > .j-product-block__tab').before(b);
       var panels = function () { return [].slice.call(g.querySelectorAll(':scope > .j-product-block__tab')); };
       var show = function (t) { var id = t.getAttribute('href').slice(1); [].slice.call(nav.children).forEach(function (x) { x.classList.toggle('is-active', x === t); }); panels().forEach(function (p) { p.style.display = p.getAttribute('data-content-id') === id ? '' : 'none'; }); };
@@ -83,7 +84,7 @@
       show(tab);
     } else {
       b = document.createElement('div'); b.className = 'kxs';
-      b.innerHTML = '<h3>🔧 <span class="kxs-l"></span> (<span class="kxs-n"></span>)</h3><div class="kxs-g" data-k="sp"></div><div class="kxs-g" data-k="ac"></div>';
+      b.innerHTML = '<h3>🔧 <span class="kxs-l"></span> (<span class="kxs-n"></span>)</h3><div class="kxs-g" data-k="mx"></div><div class="kxs-g" data-k="cp"></div><div class="kxs-g" data-k="sp"></div><div class="kxs-g" data-k="ac"></div>';
       var anchor = document.querySelector('.product-card--main') || document.querySelector('.product__section--order') || document.querySelector('.product-order') || (h1 && h1.closest('.product__section, .product-header')) || h1;
       if (!anchor) return null;
       anchor.parentNode.insertBefore(b, anchor.nextSibling);
@@ -96,14 +97,40 @@
     var b = panel(); if (!b) return;
     LST[k] = LST[k].concat(arr);
     var box = b.querySelector('.kxs-g[data-k="' + k + '"]');
-    box.innerHTML = '<h4>' + (k === 'sp' ? (RU ? 'Запасные части' : 'Запасні частини') : (RU ? 'Аксессуары' : 'Аксесуари')) + '</h4><ul>' + LST[k].map(function (x) {
-      return '<li><img src="' + esc(x.i) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><a href="' + esc(x.u) + '">' + esc(x.t) + '</a><b' + (x.kxp ? ' data-kxp="' + esc(x.kxp) + '"' : '') + '>' + esc(x.p || '') + '</b></div></li>';
+    box.innerHTML = '<h4>' + (k === 'sp' ? (RU ? 'Запасные части' : 'Запасні частини') : k === 'ac' ? (RU ? 'Аксессуары' : 'Аксесуари') : HD[k]) + '</h4><ul>' + LST[k].map(function (x) {
+      return '<li><img src="' + esc(x.i) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><a href="' + esc(x.u) + '">' + esc(x.t) + '</a><b' + (x.kxp ? ' data-kxp="' + esc(x.kxp) + '"' : '') + (x.kt ? ' data-kxt="1"' : '') + '>' + esc(x.p || '') + '</b></div></li>';
     }).join('') + '</ul>';
-    b.classList.toggle('kxs-two', !!(LST.sp.length && LST.ac.length));
+    b.classList.toggle('kxs-two', Object.keys(LST).filter(function (q) { return LST[q].length; }).length > 1);
     [].slice.call(b.querySelectorAll('.kxs-l')).forEach(function (e) { e.textContent = label(); });
-    [].slice.call(document.querySelectorAll('.kxs-n')).forEach(function (e) { e.textContent = LST.sp.length + LST.ac.length; });
+    [].slice.call(document.querySelectorAll('.kxs-n')).forEach(function (e) { e.textContent = LST.mx.length + LST.cp.length + LST.sp.length + LST.ac.length; });
     var tl = document.querySelector('.kxs-tab .kxs-l'); if (tl) tl.textContent = label();
     [].slice.call(box.querySelectorAll('[data-kxp]')).forEach(function (el) { price(el.getAttribute('data-kxp'), el); });
+  }
+  // змінні плашки / позиціонери / сумісні кліщі (системні кліщі KNIPEX)
+  function compat() {
+    var VT = D.vt, h1 = document.querySelector('h1'); if (!VT || !h1) return;
+    var am = h1.textContent.match(/KNIPEX\s+(\d{2}(?:\s+[0-9A-Z-]+)+)\s*$/i), art = am ? am[1].replace(/\s+/g, ' ').trim() : ''; if (!art) return;
+    var all = Object.keys(VT.a), PL = /^97 43 (200( A)?|05|06)$/, DIE = /^97 49 \d\d$/, MC = /^97 33 0\d$/, MD = /^97 39 \d\d$/;
+    var R = [
+      [PL, 'mx', DIE, ['Змінні плашки обпресування', 'Сменные плашки опрессовки']],
+      [MC, 'mx', MD, ['Змінні плашки для магазину', 'Сменные плашки для магазина']],
+      [/^97 52 63/, 'mx', /^97 59 63 /, ['Позиціонери', 'Позиционеры']],
+      [/^97 52 65/, 'mx', /^97 59 65 /, ['Позиціонери', 'Позиционеры']],
+      [DIE, 'cp', PL, ['Сумісні кліщі', 'Совместимые клещи']],
+      [MD, 'cp', MC, ['Сумісні кліщі', 'Совместимые клещи']],
+      [/^97 59 63 /, 'cp', /^97 52 63/, ['Сумісні кліщі', 'Совместимые клещи']],
+      [/^97 59 65 /, 'cp', /^97 52 65/, ['Сумісні кліщі', 'Совместимые клещи']],
+      [/^97 49 \d\d \d$/, 'cp', PL, ['Сумісні кліщі', 'Совместимые клещи']]
+    ];
+    function item(a) { return { u: link(VT.a[a][1]), t: 'KNIPEX ' + a, i: '', kxp: VT.a[a][1], kt: 1 }; }
+    R.forEach(function (r) {
+      if (!r[0].test(art)) return;
+      var list = all.filter(function (a) { return a !== art && r[2].test(a); }).sort(function (a, b) { return a.localeCompare(b, 'uk', { numeric: true }); });
+      if (!list.length) return; HD[r[1]] = r[3][RU ? 1 : 0];
+      addItems(r[1], list.map(item));
+    });
+    var pos = DIE.test(art) ? all.filter(function (a) { return a.indexOf(art + ' ') === 0; }) : /^97 49 \d\d \d$/.test(art) ? [art.slice(0, 8)].filter(function (a) { return VT.a[a]; }) : [];
+    if (pos.length) addItems('ac', pos.map(item));
   }
   function accMerge() {
     [].slice.call(document.querySelectorAll('.j-product-block')).forEach(function (bl) {
@@ -191,6 +218,7 @@
     try { variants(); } catch (e) {}
     var sp = rec[1];
     if (sp.length) addItems('sp', sp.map(function (x) { return { u: link(x[0]), t: RU ? x[2] : x[1], i: x[3] || '', kxp: x[0] }; }));
+    try { compat(); } catch (e) {}
     accMerge();
     if (!window.MutationObserver) return true;
     var mo = new MutationObserver(function () { accMerge(); }); mo.observe(document.body, { childList: true, subtree: true });
