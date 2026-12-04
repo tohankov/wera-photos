@@ -1,13 +1,16 @@
 /* techlight-shop: значки KNIPEX (як на knipex.com) + блок «Запасні частини» на сторінці товару.
-   Дані — window.TLKX = { ic: {id: [png dataURI, UA, RU]}, m: {alias: [[iconIds], [spareAliases]]}, sp: {alias: [UA, RU, thumb]}, legend: '/blog/...' } */
+   Дані — window.TLKX = { ic: {id: [png dataURI, UA, RU]}, m: {hash(alias): ['ids.via.dots', 'spIdx.via.dots']}, sp: [[alias, UA, RU, thumb]], legend: '/blog/...' } */
 (function () {
   var D = window.TLKX; if (!D) return;
   var RU = /^\/ru(\/|$)/.test(location.pathname);
   var alias = location.pathname.replace(/^\/ru\//, '/').replace(/^\/|\/$/g, '');
-  var rec = D.m[alias]; if (!rec) return;
+  function hh(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+  var r0 = D.m[hh(alias)]; if (!r0) return;
+  function sp2(x) { return x === '' ? [] : String(x).split('.'); }
+  var rec = [sp2(r0[0]), sp2(r0[1]).map(function (i) { return D.sp[+i]; }).filter(Boolean)];
   var css = '.kxi-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 0 4px}' +
     '.kxi-row a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#5b6770;font-size:12px;line-height:1.2;border:1px solid #e3e7ea;border-radius:6px;padding:4px 8px;background:#fff}' +
-    '.kxi-row a:hover{border-color:#e30613;color:#e30613}.kxi-row img{height:18px;width:auto;image-rendering:auto;display:block}' +
+    '.kxi-row a:hover{border-color:#e30613;color:#e30613}.kxi-row img{height:16px;width:auto;image-rendering:auto;display:block}' +
     '.kxs{margin:18px 0 6px;border:1px solid #e3e7ea;border-radius:10px;padding:14px 14px 6px;background:#fff}.kxs h3{margin:0 0 10px;font-size:17px;font-weight:700;color:#222}' +
     '.kxs ul{list-style:none;margin:0;padding:0}.kxs li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #f0f2f3}.kxs li:first-child{border-top:0}' +
     '.kxs li img{width:56px;height:56px;object-fit:contain;flex:0 0 56px;background:#fff}.kxs li a{color:#1f5fa8;text-decoration:none;font-size:14px;line-height:1.3}.kxs li a:hover{text-decoration:underline}' +
@@ -36,12 +39,12 @@
       }).join('');
       h1.parentNode.insertBefore(row, h1.nextSibling);
     }
-    var sp = (rec[1] || []).filter(function (a) { return D.sp[a]; });
+    var sp = rec[1];
     if (sp.length) {
       var b = document.createElement('div'); b.className = 'kxs';
-      b.innerHTML = '<h3>🔧 ' + (RU ? 'Запасные части' : 'Запасні частини') + ' (' + sp.length + ')</h3><ul>' + sp.map(function (a) {
-        var x = D.sp[a];
-        return '<li>' + (x[2] ? '<img src="' + x[2] + '" alt="" loading="lazy">' : '') + '<div><a href="' + link(a) + '">' + esc(RU ? x[1] : x[0]) + '</a><b data-kxp="' + esc(a) + '"></b></div></li>';
+      b.innerHTML = '<h3>🔧 ' + (RU ? 'Запасные части' : 'Запасні частини') + ' (' + sp.length + ')</h3><ul>' + sp.map(function (x) {
+        var a = x[0];
+        return '<li>' + (x[3] ? '<img src="' + x[3] + '" alt="" loading="lazy">' : '') + '<div><a href="' + link(a) + '">' + esc(RU ? x[2] : x[1]) + '</a><b data-kxp="' + esc(a) + '"></b></div></li>';
       }).join('') + '</ul>';
       var anchor = document.querySelector('.product__section--order') || document.querySelector('.product-order') || h1.closest('.product__section, .product-header') || h1;
       anchor.parentNode.insertBefore(b, anchor.nextSibling);
