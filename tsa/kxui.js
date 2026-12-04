@@ -29,7 +29,7 @@
   // багатофункціональні інструменти з обтиском гільз (DIN 46228 ч. 1 + 4, 0,25–4 мм², 2 × 2,5 мм²)
   var CR_ADD = { 'bahatofunktsionalnyi-instrument-dlia-zniattia-izoliatsii-003-10-mm-ta-obtysku-nakonechnykiv-025-4-mm-nexstrip-knipex-12-72-190': [['fi', 'fb', 'ft'], '0,25–4'] };
   if (!D.m[hh(alias)] && !(D.cr && D.cr.m[alias]) && !CR_ADD[alias.replace(/\/\d+$/, '')] && /\/\d+$/.test(alias)) alias = alias.replace(/\/\d+$/, '');
-  var r0 = D.m[hh(alias)] || ['', ''], cr = (D.cr && D.cr.m[alias]) || CR_ADD[alias.replace(/\/\d+$/, '')]; if (!D.m[hh(alias)] && !cr) return;
+  var r0 = D.m[hh(alias)] || ['', ''], cr = (D.cr && D.cr.m[alias]) || CR_ADD[alias.replace(/\/\d+$/, '')]; 
   function sp2(x) { return x === '' ? [] : String(x).split('.'); }
   var rec = [sp2(r0[0]), sp2(r0[1]).map(function (i) { return D.sp[+i]; }).filter(Boolean)];
   window.__kxSpare = rec[1].map(function (x) { return x[0]; });
@@ -44,6 +44,7 @@
     '.kxc-r{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-top:1px solid #f0f2f3}.kxc-r:first-of-type{border-top:0}.kxc-r img{width:64px;height:64px;object-fit:contain;flex:0 0 64px}.kxc-r .kxc-n{font-weight:600;font-size:14.5px;color:#222;margin:2px 0 6px}' +
     '.kxc-ch{display:flex;flex-wrap:wrap;gap:6px}.kxc-ch a{font-size:12.5px;padding:3px 9px;border:1px solid #d5dde2;border-radius:14px;color:#1f5fa8;text-decoration:none;white-space:nowrap}.kxc-ch a:hover{border-color:#e30613;color:#e30613}.kxc-ph{width:64px;height:64px;flex:0 0 64px;border-radius:8px;background:#f1f4f6;display:flex;align-items:center;justify-content:center;font-size:26px}' +
     'nav.product-heading__nav{flex-wrap:wrap;row-gap:6px}.kxs-n{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#e30613;color:#fff;font-size:11px;text-align:center;padding:0 5px;vertical-align:2px;font-weight:700}.kxs.kxs-in{margin:0;border:0;padding:4px 0 0;border-radius:0}' +
+    '.kxs h4{margin:4px 0 6px;font:700 13px/1.2 Arial,sans-serif;color:#6b7780;text-transform:uppercase;letter-spacing:.03em;display:none}.kxs.kxs-two h4{display:block}.kxs .kxs-g+.kxs-g h4{margin-top:12px}' +
     '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function link(a) { return (RU ? '/ru/' : '/') + a + '/'; }
@@ -59,6 +60,67 @@
       put(v); try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
     }).catch(function () {});
   }
+  // вкладка «Запчастини та аксесуари»: запчастини KNIPEX + товари рідного блоку «Аксесуари» (сам блок ховаємо)
+  var PAN = null, LST = { sp: [], ac: [] }, SEEN = {};
+  function nu(u) { u = String(u || '').replace(/^https?:\/\/[^/]+/, '').replace(/^\/ru\//, '/').replace(/[?#].*$/, ''); try { u = decodeURIComponent(u); } catch (e) {} return u; }
+  function label() { var a = LST.sp.length, b = LST.ac.length; return a && b ? (RU ? 'Запчасти и аксессуары' : 'Запчастини та аксесуари') : a ? (RU ? 'Запчасти' : 'Запчастини') : (RU ? 'Аксессуары' : 'Аксесуари'); }
+  function panel() {
+    if (PAN) return PAN;
+    var h1 = document.querySelector('h1'), nav = document.querySelector('nav.product-heading__nav'), g = nav && nav.closest('.product__group--tabs'), b, tab = null;
+    if (g && g.querySelector(':scope > .j-product-block__tab')) {
+      tab = document.createElement('a'); tab.className = 'product-heading__tab kxs-tab'; tab.href = '#zapchastyny';
+      tab.innerHTML = '<div class="product-heading__title"><span class="kxs-l"></span> <span class="kxs-n"></span></div>';
+      nav.insertBefore(tab, nav.firstChild);
+      b = document.createElement('div'); b.className = 'j-product-block__tab kxs kxs-in'; b.setAttribute('data-content-id', 'zapchastyny');
+      b.innerHTML = '<div class="product__section"><div class="kxs-g" data-k="sp"></div><div class="kxs-g" data-k="ac"></div></div>';
+      g.querySelector(':scope > .j-product-block__tab').before(b);
+      var panels = function () { return [].slice.call(g.querySelectorAll(':scope > .j-product-block__tab')); };
+      var show = function (t) { var id = t.getAttribute('href').slice(1); [].slice.call(nav.children).forEach(function (x) { x.classList.toggle('is-active', x === t); }); panels().forEach(function (p) { p.style.display = p.getAttribute('data-content-id') === id ? '' : 'none'; }); };
+      tab.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); show(tab); }, true);
+      nav.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('a.product-heading__tab'); if (t && t !== tab) show(t); }, true);
+      show(tab);
+    } else {
+      b = document.createElement('div'); b.className = 'kxs';
+      b.innerHTML = '<h3>🔧 <span class="kxs-l"></span> (<span class="kxs-n"></span>)</h3><div class="kxs-g" data-k="sp"></div><div class="kxs-g" data-k="ac"></div>';
+      var anchor = document.querySelector('.product-card--main') || document.querySelector('.product__section--order') || document.querySelector('.product-order') || (h1 && h1.closest('.product__section, .product-header')) || h1;
+      if (!anchor) return null;
+      anchor.parentNode.insertBefore(b, anchor.nextSibling);
+    }
+    PAN = b; return b;
+  }
+  function addItems(k, arr) {
+    arr = arr.filter(function (x) { var u = nu(x.u); if (!u || SEEN[u]) return false; SEEN[u] = 1; return true; });
+    if (!arr.length) return;
+    var b = panel(); if (!b) return;
+    LST[k] = LST[k].concat(arr);
+    var box = b.querySelector('.kxs-g[data-k="' + k + '"]');
+    box.innerHTML = '<h4>' + (k === 'sp' ? (RU ? 'Запасные части' : 'Запасні частини') : (RU ? 'Аксессуары' : 'Аксесуари')) + '</h4><ul>' + LST[k].map(function (x) {
+      return '<li><img src="' + esc(x.i) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><a href="' + esc(x.u) + '">' + esc(x.t) + '</a><b' + (x.kxp ? ' data-kxp="' + esc(x.kxp) + '"' : '') + '>' + esc(x.p || '') + '</b></div></li>';
+    }).join('') + '</ul>';
+    b.classList.toggle('kxs-two', !!(LST.sp.length && LST.ac.length));
+    [].slice.call(b.querySelectorAll('.kxs-l')).forEach(function (e) { e.textContent = label(); });
+    [].slice.call(document.querySelectorAll('.kxs-n')).forEach(function (e) { e.textContent = LST.sp.length + LST.ac.length; });
+    var tl = document.querySelector('.kxs-tab .kxs-l'); if (tl) tl.textContent = label();
+    [].slice.call(box.querySelectorAll('[data-kxp]')).forEach(function (el) { price(el.getAttribute('data-kxp'), el); });
+  }
+  function accMerge() {
+    [].slice.call(document.querySelectorAll('.j-product-block')).forEach(function (bl) {
+      var tt = bl.querySelector('.j-product-block-title'); if (!tt || !/Аксесуари|Аксессуары/i.test(tt.textContent) || bl.getAttribute('data-kxm')) return;
+      var cs = [].slice.call(bl.querySelectorAll('.productsSlider-i, .catalog-card, .catalogCard')); if (!cs.length) return;
+      bl.setAttribute('data-kxm', '1');
+      var here = nu(location.pathname), arr = [];
+      cs.forEach(function (c) {
+        var a = c.querySelector('a[href]'); if (!a) return;
+        var img = c.querySelector('img'), src = img ? (img.getAttribute('data-src') || img.getAttribute('src') || '') : '';
+        var t = (c.querySelector('.productsSlider-title, .catalog-card__title, .catalogCard-title') || a).textContent.replace(/\s+/g, ' ').trim() || (img && img.alt) || '';
+        var pe = c.querySelector('.productsSlider-price, [class*="price"]'), p = pe ? pe.textContent.replace(/\s+/g, ' ').trim() : '';
+        var u = a.getAttribute('href'); if (nu(u) === here) return;
+        arr.push({ u: u.replace(/^https?:\/\/[^/]+/, ''), t: t, i: src.replace(/\/\d+x\d+[a-z0-9]*\//, '/240x240l80nn0/'), p: p });
+      });
+      addItems('ac', arr);
+      bl.style.display = 'none';
+    });
+  }
   function run() {
     var h1 = document.querySelector('h1.product-title, h1[itemprop="name"], .product-header h1, h1');
     if (!h1 || document.querySelector('.kxi-row, .kxs')) return !!h1;
@@ -73,33 +135,11 @@
       h1.parentNode.insertBefore(row, h1.nextSibling);
     }
     var sp = rec[1];
-    if (sp.length) {
-      var lab = (RU ? 'Запчасти' : 'Запчастини'), list = '<ul>' + sp.map(function (x) {
-        var a = x[0];
-        return '<li><img src="' + (x[3] || '') + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' + '<div><a href="' + link(a) + '">' + esc(RU ? x[2] : x[1]) + '</a><b data-kxp="' + esc(a) + '"></b></div></li>';
-      }).join('') + '</ul>';
-      var nav = document.querySelector('nav.product-heading__nav'), g = nav && nav.closest('.product__group--tabs'), b;
-      if (g && g.querySelector(':scope > .j-product-block__tab')) {
-        // вкладка «Запчастини (N)» першою, перед «Доставка», відкрита за замовчуванням
-        var tab = document.createElement('a'); tab.className = 'product-heading__tab kxs-tab'; tab.href = '#zapchastyny';
-        tab.innerHTML = '<div class="product-heading__title">' + lab + ' <span class="kxs-n">' + sp.length + '</span></div>';
-        nav.insertBefore(tab, nav.firstChild);
-        b = document.createElement('div'); b.className = 'j-product-block__tab kxs kxs-in'; b.setAttribute('data-content-id', 'zapchastyny');
-        b.innerHTML = '<div class="product__section">' + list + '</div>';
-        g.querySelector(':scope > .j-product-block__tab').before(b);
-        var panels = function () { return [].slice.call(g.querySelectorAll(':scope > .j-product-block__tab')); };
-        var show = function (t) { var id = t.getAttribute('href').slice(1); [].slice.call(nav.children).forEach(function (x) { x.classList.toggle('is-active', x === t); }); panels().forEach(function (p) { p.style.display = p.getAttribute('data-content-id') === id ? '' : 'none'; }); };
-        tab.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); show(tab); }, true);
-        nav.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('a.product-heading__tab'); if (t && t !== tab) show(t); }, true);
-        show(tab);
-      } else {
-        b = document.createElement('div'); b.className = 'kxs';
-        b.innerHTML = '<h3>🔧 ' + lab + ' (' + sp.length + ')</h3>' + list;
-        var anchor = document.querySelector('.product-card--main') || document.querySelector('.product__section--order') || document.querySelector('.product-order') || h1.closest('.product__section, .product-header') || h1;
-        anchor.parentNode.insertBefore(b, anchor.nextSibling);
-      }
-      [].slice.call(b.querySelectorAll('[data-kxp]')).forEach(function (el) { price(el.getAttribute('data-kxp'), el); });
-    }
+    if (sp.length) addItems('sp', sp.map(function (x) { return { u: link(x[0]), t: RU ? x[2] : x[1], i: x[3] || '', kxp: x[0] }; }));
+    accMerge();
+    if (!window.MutationObserver) return true;
+    var mo = new MutationObserver(function () { accMerge(); }); mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 20000);
     if (cr && !document.querySelector('.kxc')) {
       var T = D.cr.t, c = document.createElement('div'); c.className = 'kxc';
       function nums(x) { return (String(x).match(/\d+(?:,\d+)?/g) || []).map(function (n) { return parseFloat(n.replace(',', '.')); }); }
