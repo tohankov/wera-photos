@@ -44,13 +44,16 @@
     '.kxc-r{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-top:1px solid #f0f2f3}.kxc-r:first-of-type{border-top:0}.kxc-r img{width:64px;height:64px;object-fit:contain;flex:0 0 64px}.kxc-r .kxc-n{font-weight:600;font-size:14.5px;color:#222;margin:2px 0 6px}' +
     '.kxc-ch{display:flex;flex-wrap:wrap;gap:6px}.kxc-ch a{font-size:12.5px;padding:3px 9px;border:1px solid #d5dde2;border-radius:14px;color:#1f5fa8;text-decoration:none;white-space:nowrap}.kxc-ch a:hover{border-color:#e30613;color:#e30613}.kxc-ph{width:64px;height:64px;flex:0 0 64px;border-radius:8px;background:#f1f4f6;display:flex;align-items:center;justify-content:center;font-size:26px}' +
     'nav.product-heading__nav{flex-wrap:wrap;row-gap:6px}.kxs-n{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#e30613;color:#fff;font-size:11px;text-align:center;padding:0 5px;vertical-align:2px;font-weight:700}.kxs.kxs-in{margin:0;border:0;padding:4px 0 0;border-radius:0}' +
+    '.kxv{margin:6px 0 18px}.kxv-s{overflow-x:auto;border:1px solid #e3e7ea;border-radius:10px;-webkit-overflow-scrolling:touch}.kxv table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px;line-height:1.3;margin:0}.kxv th{background:#f3f5f6;color:#3a4a50;font-weight:600;padding:8px 8px;text-align:center;border-bottom:1px solid #e3e7ea;vertical-align:bottom;white-space:nowrap}.kxv th small{display:block;font-weight:400;color:#7a868d;font-size:11px}.kxv th svg{display:block;margin:0 auto 2px}.kxv th.kxv-g{border-bottom:1px solid #d5dde2;padding-bottom:4px}.kxv td{padding:7px 8px;border-top:1px solid #eef1f3;text-align:center;white-space:nowrap;color:#222}.kxv tbody tr:nth-child(even) td{background:#fafbfc}' +
+    '.kxv .kxv-a{text-align:left;position:sticky;left:0;background:#fff;z-index:1;min-width:150px}.kxv thead .kxv-a{background:#f3f5f6}.kxv tbody tr:nth-child(even) .kxv-a{background:#fafbfc}.kxv td.kxv-a a,.kxv td.kxv-a{display:flex;align-items:center;gap:8px;text-decoration:none}.kxv td.kxv-a a{color:#1f5fa8}.kxv td.kxv-a a:hover b{text-decoration:underline}.kxv td.kxv-a img{width:40px;height:40px;object-fit:contain;flex:0 0 40px;background:#fff;border-radius:4px}.kxv td.kxv-a img:not([src]){visibility:hidden}.kxv td.kxv-a b{font-weight:700;white-space:nowrap}.kxv td.kxv-a em{font-style:normal;font-size:11px;color:#fff;background:#e30613;border-radius:8px;padding:1px 6px;margin-left:2px}' +
+    '.kxv tr.kxv-cur td{background:#fff4f4!important;font-weight:600}.kxv td:nth-child(4),.kxv td:nth-child(5){white-space:normal;min-width:120px;text-align:left}.kxv .kxv-i img{height:14px;width:auto;margin:0 2px;vertical-align:middle}.kxv .kxv-p b{color:#e30613;font-weight:700;white-space:nowrap}.kxv-n{font-size:12px;color:#6b7780;margin:6px 2px 0}' +
     '.kxs h4{margin:4px 0 6px;font:700 13px/1.2 Arial,sans-serif;color:#6b7780;text-transform:uppercase;letter-spacing:.03em;display:none}.kxs.kxs-two h4{display:block}.kxs .kxs-g+.kxs-g h4{margin-top:12px}' +
     '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function link(a) { return (RU ? '/ru/' : '/') + a + '/'; }
   // ціна і актуальне головне фото — зі сторінки товару (фото після заміни галерей змінюються)
   function price(a, el) {
-    var k = 'kxp2_' + a, im = el.closest('li') && el.closest('li').querySelector('img');
+    var k = 'kxp2_' + a, im = el.closest('li, tr') && el.closest('li, tr').querySelector('li > img, img[data-kxi]');
     function put(v) { if (v.p) el.textContent = v.p; if (im && v.i) { im.style.visibility = ''; im.src = v.i; } }
     try { var c = JSON.parse(sessionStorage.getItem(k) || 'null'); if (c) { put(c); return; } } catch (e) {}
     fetch(link(a), { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
@@ -121,6 +124,42 @@
       bl.style.display = 'none';
     });
   }
+  // «Різновиди» як у каталозі KNIPEX: фото, артикул, значки, головка, рукоятки, різання Ø, розміри, вага, ціна
+  var VT = {"k77":{"c":[[["Довжина","Длина"],"мм"],[["Головка","Головка"],""],[["Рукоятки","Рукоятки"],""],[["М'який дріт","Мягкая проволока"],"Ø мм","soft","cut"],[["Середній дріт","Средняя проволока"],"Ø мм","med","cut"],[["Твердий дріт","Твёрдая проволока"],"Ø мм","hard","cut"],[["B","B"],"мм","","dim"],[["A","A"],"мм","","dim"],[["D","D"],"мм","","dim"],[["Вага","Вес"],"г"]],"r":[["77 01 115","kusachky-bokovi-dlia-elektroniky-knipex-77-01-115","115",["кругла, з фаскою","круглая, с фаской"],["пластмасові","пластмассовые"],"0,3–1,6","1,2","0,6","14,0","11,0","7,5","67"],["77 02 115","kusachky-bichni-dlia-elektroniky-knipex-77-02-115","115",["кругла, з малою фаскою","круглая, с малой фаской"],["багатокомпонентні","многокомпонентные"],"0,3–1,6","1,2","0,6","14,0","11,0","7,5","80"],["77 02 130","kusachky-bokovi-dlia-elektroniky-knipex-77-02-130","130",["кругла, з фаскою","круглая, с фаской"],["багатокомпонентні","многокомпонентные"],"0,3–2,0","1,5","0,8","18,0","15,0","9,5","124"],["77 11 115","kusachky-bokovi-dlia-elektroniky-knipex-77-11-115","115",["кругла, з фаскою, затискач дроту","круглая, с фаской, зажим проволоки"],["пластмасові","пластмассовые"],"0,3–1,6","1,2","0,6","14,0","11,0","7,5","70"],["77 12 115","kusachky-bokovi-dlia-elektroniky-knipex-77-12-115","115",["кругла, з фаскою, затискач дроту","круглая, с фаской, зажим проволоки"],["багатокомпонентні","многокомпонентные"],"0,3–1,6","1,2","0,6","14,0","11,0","7,5","80"],["77 22 115","kusachky-bokovi-dlia-elektroniky-knipex-77-22-115","115",["кругла, без фаски","круглая, без фаски"],["багатокомпонентні","многокомпонентные"],"0,3–1,3","1,0","","14,0","11,0","7,0","80"],["77 32 115","kusachky-bokovi-dlia-elektroniky-knipex-77-32-115","115",["гостра, з малою фаскою","острая, с малой фаской"],["багатокомпонентні","многокомпонентные"],"0,3–1,3","1,0","0,5","14,0","11,0","7,5","80"],["77 42 115","kusachky-bokovi-dlia-elektroniky-knipex-77-42-115","115",["гостра, без фаски","острая, без фаски"],["багатокомпонентні","многокомпонентные"],"0,3–1,3","0,8","","14,0","11,0","7,5","80"],["77 42 130","kusachky-bokovi-dlia-elektroniky-knipex-77-42-130","130",["гостра, без фаски","острая, без фаски"],["багатокомпонентні","многокомпонентные"],"0,3–1,6","1,3","","18,0","15,0","9,5","122"],["77 52 115","kusachky-bokovi-dlia-elektroniky-knipex-77-52-115","115",["гостра плоска, з малою фаскою","острая плоская, с малой фаской"],["багатокомпонентні","многокомпонентные"],"0,3–1,0","0,8","0,5","14,0","11,0","7,5","77"],["77 72 115","kusachky-bokovi-dlia-elektroniky-knipex-77-72-115","115",["гостра плоска «міні», з малою фаскою","острая плоская «мини», с малой фаской"],["багатокомпонентні","многокомпонентные"],"0,3–0,8","","","10,5","9,5","6,0","69"],["77 02 115 ESD","kusachky-bokovi-dlia-elektroniky-antystatychni-knipex-77-02-115-esd","115",["кругла, з малою фаскою","круглая, с малой фаской"],["багатокомпонентні ESD","многокомпонентные ESD"],"0,3–1,6","1,2","0,6","14,0","11,0","7,5","82"],["77 12 115 ESD","kusachky-bokovi-dlia-elektroniky-antystatychni-knipex-77-12-115-esd","115",["кругла, з фаскою, затискач дроту","круглая, с фаской, зажим проволоки"],["багатокомпонентні ESD","многокомпонентные ESD"],"0,3–1,6","1,2","0,6","14,0","11,0","7,5","80"],["77 22 115 ESD","kusachky-bokovi-dlia-elektroniky-antystatychni-knipex-77-22-115-esd","115",["кругла, без фаски","круглая, без фаски"],["багатокомпонентні ESD","многокомпонентные ESD"],"0,3–1,3","1,0","","14,0","11,0","7,5","80"],["77 32 115 ESD","kusachky-bokovi-dlia-elektroniky-antystatychni-knipex-77-32-115-esd","115",["гостра, з малою фаскою","острая, с малой фаской"],["багатокомпонентні ESD","многокомпонентные ESD"],"0,3–1,3","1,0","0,5","14,0","11,0","7,0","79"],["77 42 115 ESD","kusachky-bokovi-dlia-elektroniky-antystatychni-knipex-77-42-115-esd","115",["гостра, без фаски","острая, без фаски"],["багатокомпонентні ESD","многокомпонентные ESD"],"0,3–1,3","0,8","","14,0","11,0","7,0","78"],["77 52 115 ESD","sachky-bokovi-dlia-elektroniky-antystatychni-knipex-77-52-115-esd","115",["гостра плоска, з малою фаскою","острая плоская, с малой фаской"],["багатокомпонентні ESD","многокомпонентные ESD"],"0,3–1,0","0,8","0,5","14,0","11,0","7,5","79"],["77 72 115 ESD","kusachky-bokovi-dlia-elektroniky-antystatychni-knipex-77-72-115-esd","115",["гостра плоска «міні», з малою фаскою","острая плоская «мини», с малой фаской"],["багатокомпонентні ESD","многокомпонентные ESD"],"0,3–0,8","","","10,5","9,5","6,0","69"]]}};
+  function hard(t) { var f = { soft: '<circle cx="8" cy="8" r="6" fill="none" stroke="#333" stroke-width="1.6"/>', med: '<circle cx="8" cy="8" r="6" fill="none" stroke="#333" stroke-width="1.6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="#333"/>', hard: '<circle cx="8" cy="8" r="6.8" fill="#333"/>' }[t]; return f ? '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">' + f + '</svg>' : ''; }
+  function variants() {
+    if (document.querySelector('.kxv')) return;
+    var h1 = document.querySelector('h1'); if (!h1) return;
+    var am = h1.textContent.match(/KNIPEX\s+(\d{2}(?:\s+[0-9A-Z-]+)+)\s*$/i), art = am ? am[1].replace(/\s+/g, ' ').trim() : '';
+    var G = null; Object.keys(VT).forEach(function (k) { if (VT[k].r.some(function (r) { return r[0] === art; })) G = VT[k]; });
+    if (!G) return;
+    var L = RU ? 1 : 0, cols = G.c, hasCut = cols.some(function (c) { return c[3] === 'cut'; }), hasDim = cols.some(function (c) { return c[3] === 'dim'; });
+    var th1 = '<tr><th rowspan="2" class="kxv-a">' + (RU ? 'Артикул' : 'Артикул') + '</th><th rowspan="2">' + (RU ? 'Значки' : 'Значки') + '</th>', th2 = '<tr>', grp = '';
+    cols.forEach(function (c) {
+      if (c[3] === 'cut' || c[3] === 'dim') {
+        if (grp !== c[3]) { grp = c[3]; var n = cols.filter(function (x) { return x[3] === grp; }).length; th1 += '<th colspan="' + n + '" class="kxv-g">' + (grp === 'cut' ? (RU ? 'Резка, Ø мм' : 'Різання, Ø мм') : (RU ? 'Размеры, мм' : 'Розміри, мм')) + '</th>'; }
+        th2 += '<th title="' + esc(c[0][L]) + '">' + (c[2] ? hard(c[2]) + '<small>' + esc(c[0][L].split(' ')[0]) + '</small>' : esc(c[0][L])) + '</th>';
+      } else { th1 += '<th rowspan="2">' + esc(c[0][L]) + (c[1] ? '<small>' + esc(c[1]) + '</small>' : '') + '</th>'; }
+    });
+    th1 += '<th rowspan="2">' + (RU ? 'Цена' : 'Ціна') + '</th></tr>'; th2 += '</tr>';
+    var body = G.r.map(function (r) {
+      var cur = r[0] === art, rec = D.m[hh(r[1])], ics = rec ? sp2(rec[0]).filter(function (i) { return SV[i] && !/^(6|7|8|9|11|13|14|39|41|42|44|45|47)$/.test(i); }) : [];
+      var cells = r.slice(2).map(function (v) { return '<td>' + esc(Array.isArray(v) ? v[L] : (v || '—')) + '</td>'; }).join('');
+      return '<tr' + (cur ? ' class="kxv-cur"' : '') + '><td class="kxv-a">' + (cur ? '' : '<a href="' + link(r[1]) + '">') + '<img alt="" loading="lazy" data-kxi="1"><b>' + esc(r[0]) + '</b>' + (cur ? '<em>' + (RU ? 'этот товар' : 'цей товар') + '</em>' : '</a>') + '</td><td class="kxv-i">' + ics.map(function (i) { return '<img src="' + svu(i) + '" alt="" title="' + esc(D.ic[i] ? D.ic[i][1 + L] : '') + '">'; }).join('') + '</td>' + cells + '<td class="kxv-p"><b data-kxp="' + esc(r[1]) + '"></b></td></tr>';
+    }).join('');
+    var box = document.createElement('div'); box.className = 'kxv';
+    box.innerHTML = '<div class="kxv-s"><table><thead>' + th1 + (hasCut || hasDim ? th2 : '') + '</thead><tbody>' + body + '</tbody></table></div>' +
+      (hasDim ? '<p class="kxv-n">' + (RU ? 'A — ширина головки, B — длина губок, D — толщина губок у шарнира.' : 'A — ширина головки, B — довжина губок, D — товщина губок біля шарніра.') + '</p>' : '');
+    var old = document.querySelector('table.kx-var'), tw = old && (old.closest('.kx-tw') || old);
+    if (tw) { tw.parentNode.insertBefore(box, tw); tw.style.display = 'none'; }
+    else {
+      var ds = document.querySelector('.j-product-description, [itemprop="description"]'), kx = ds && ds.querySelector('.kx'); if (!kx) return;
+      var gh = [].slice.call(kx.querySelectorAll('h2')).filter(function (h) { return /Гарант/i.test(h.textContent); })[0];
+      var h2 = document.createElement('h2'); h2.innerHTML = '<span class="kx-b"></span>' + (RU ? 'Разновидности' : 'Різновиди');
+      if (gh) { gh.parentNode.insertBefore(h2, gh); gh.parentNode.insertBefore(box, gh); } else { kx.appendChild(h2); kx.appendChild(box); }
+    }
+    [].slice.call(box.querySelectorAll('[data-kxp]')).forEach(function (el) { price(el.getAttribute('data-kxp'), el); });
+  }
   function run() {
     var h1 = document.querySelector('h1.product-title, h1[itemprop="name"], .product-header h1, h1');
     if (!h1 || document.querySelector('.kxi-row, .kxs')) return !!h1;
@@ -134,6 +173,7 @@
       }).join('');
       h1.parentNode.insertBefore(row, h1.nextSibling);
     }
+    try { variants(); } catch (e) {}
     var sp = rec[1];
     if (sp.length) addItems('sp', sp.map(function (x) { return { u: link(x[0]), t: RU ? x[2] : x[1], i: x[3] || '', kxp: x[0] }; }));
     accMerge();
