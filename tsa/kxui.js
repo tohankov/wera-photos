@@ -18,11 +18,14 @@
   function main() {
   var D = window.TLKX; if (!D) return;
   var RU = /^\/ru(\/|$)/.test(location.pathname);
-  var alias = location.pathname.replace(/^\/ru\//, '/').replace(/^\/|\/$/g, '');
+  var path = location.pathname; try { path = decodeURIComponent(path); } catch (e) {}
+  var alias = path.replace(/^\/ru\//, '/').replace(/\/\d+\/?$/, '/').replace(/^\/|\/$/g, '');
   function hh(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
   var r0 = D.m[hh(alias)] || ['', ''], cr = D.cr && D.cr.m[alias]; if (!D.m[hh(alias)] && !cr) return;
   function sp2(x) { return x === '' ? [] : String(x).split('.'); }
   var rec = [sp2(r0[0]), sp2(r0[1]).map(function (i) { return D.sp[+i]; }).filter(Boolean)];
+  window.__kxSpare = rec[1].map(function (x) { return x[0]; });
+  try { document.dispatchEvent(new Event('kxspare')); } catch (e) {}
   var css = '.kxi-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 0 4px}' +
     '.kxi-row a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#5b6770;font-size:12px;line-height:1.2;border:1px solid #e3e7ea;border-radius:6px;padding:4px 8px;background:#fff}' +
     '.kxi-row a:hover{border-color:#e30613;color:#e30613}.kxi-row img{height:16px;width:auto;image-rendering:auto;display:block}' +
@@ -32,6 +35,7 @@
     '.kxc{margin:0 0 22px;border:1px solid #e3e7ea;border-radius:10px;overflow:hidden;background:#fff}.kxc h3{margin:0;padding:12px 14px;font-size:17px;font-weight:700;background:#f6f8f9;border-bottom:1px solid #e3e7ea}.kxc h3 small{font-weight:400;color:#6b7780;font-size:13px;margin-left:6px}' +
     '.kxc-r{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-top:1px solid #f0f2f3}.kxc-r:first-of-type{border-top:0}.kxc-r img{width:64px;height:64px;object-fit:contain;flex:0 0 64px}.kxc-r .kxc-n{font-weight:600;font-size:14.5px;color:#222;margin:2px 0 6px}' +
     '.kxc-ch{display:flex;flex-wrap:wrap;gap:6px}.kxc-ch a{font-size:12.5px;padding:3px 9px;border:1px solid #d5dde2;border-radius:14px;color:#1f5fa8;text-decoration:none;white-space:nowrap}.kxc-ch a:hover{border-color:#e30613;color:#e30613}.kxc-ph{width:64px;height:64px;flex:0 0 64px;border-radius:8px;background:#f1f4f6;display:flex;align-items:center;justify-content:center;font-size:26px}' +
+    'nav.product-heading__nav{flex-wrap:wrap;row-gap:6px}.kxs-n{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#e30613;color:#fff;font-size:11px;text-align:center;padding:0 5px;vertical-align:2px;font-weight:700}.kxs.kxs-in{margin:0;border:0;padding:4px 0 0;border-radius:0}' +
     '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function link(a) { return (RU ? '/ru/' : '/') + a + '/'; }
@@ -59,13 +63,30 @@
     }
     var sp = rec[1];
     if (sp.length) {
-      var b = document.createElement('div'); b.className = 'kxs';
-      b.innerHTML = '<h3>🔧 ' + (RU ? 'Запасные части' : 'Запасні частини') + ' (' + sp.length + ')</h3><ul>' + sp.map(function (x) {
+      var lab = (RU ? 'Запчасти' : 'Запчастини'), list = '<ul>' + sp.map(function (x) {
         var a = x[0];
         return '<li>' + (x[3] ? '<img src="' + x[3] + '" alt="" loading="lazy">' : '') + '<div><a href="' + link(a) + '">' + esc(RU ? x[2] : x[1]) + '</a><b data-kxp="' + esc(a) + '"></b></div></li>';
       }).join('') + '</ul>';
-      var anchor = document.querySelector('.product__section--order') || document.querySelector('.product-card--main') || document.querySelector('.product-order') || h1.closest('.product__section, .product-header') || h1;
-      anchor.parentNode.insertBefore(b, anchor.nextSibling);
+      var nav = document.querySelector('nav.product-heading__nav'), g = nav && nav.closest('.product__group--tabs'), b;
+      if (g && g.querySelector(':scope > .j-product-block__tab')) {
+        // вкладка «Запчастини (N)» першою, перед «Доставка», відкрита за замовчуванням
+        var tab = document.createElement('a'); tab.className = 'product-heading__tab kxs-tab'; tab.href = '#zapchastyny';
+        tab.innerHTML = '<div class="product-heading__title">' + lab + ' <span class="kxs-n">' + sp.length + '</span></div>';
+        nav.insertBefore(tab, nav.firstChild);
+        b = document.createElement('div'); b.className = 'j-product-block__tab kxs kxs-in'; b.setAttribute('data-content-id', 'zapchastyny');
+        b.innerHTML = '<div class="product__section">' + list + '</div>';
+        g.querySelector(':scope > .j-product-block__tab').before(b);
+        var panels = function () { return [].slice.call(g.querySelectorAll(':scope > .j-product-block__tab')); };
+        var show = function (t) { var id = t.getAttribute('href').slice(1); [].slice.call(nav.children).forEach(function (x) { x.classList.toggle('is-active', x === t); }); panels().forEach(function (p) { p.style.display = p.getAttribute('data-content-id') === id ? '' : 'none'; }); };
+        tab.addEventListener('click', function (e) { e.preventDefault(); e.stopImmediatePropagation(); show(tab); }, true);
+        nav.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('a.product-heading__tab'); if (t && t !== tab) show(t); }, true);
+        show(tab);
+      } else {
+        b = document.createElement('div'); b.className = 'kxs';
+        b.innerHTML = '<h3>🔧 ' + lab + ' (' + sp.length + ')</h3>' + list;
+        var anchor = document.querySelector('.product-card--main') || document.querySelector('.product__section--order') || document.querySelector('.product-order') || h1.closest('.product__section, .product-header') || h1;
+        anchor.parentNode.insertBefore(b, anchor.nextSibling);
+      }
       [].slice.call(b.querySelectorAll('[data-kxp]')).forEach(function (el) { price(el.getAttribute('data-kxp'), el); });
     }
     if (cr && !document.querySelector('.kxc')) {

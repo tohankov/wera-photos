@@ -52,6 +52,7 @@
     '.tlf-all small{display:block;font-weight:400;font-size:12px;margin-top:4px;opacity:.95}.tlf-go{display:block;width:100%;padding:11px;border:0;border-radius:8px;background:#1a3c8e;color:#fff;font:700 15px/1 inherit;cursor:pointer;margin-bottom:10px}' +
     '.tlf-ord{display:block;width:100%;padding:13px;border:0;border-radius:8px;background:#e30613;color:#fff;font:700 16px/1.1 inherit;cursor:pointer;margin-bottom:10px}.tlf-ord:hover{background:#c00510}.tlf-ord[disabled]{background:#ccc;cursor:default}.tlf-ord small{display:block;font-weight:400;font-size:12px;margin-top:4px}.tlf-warn{font-size:12px;color:#6b7280;margin:-2px 0 8px;text-align:center}.tlf-ft .tlf-all{background:#fff;color:#e30613;border:1.5px solid #e30613;font-size:15px;padding:11px}.tlf-ft .tlf-all:hover{background:#fdecee}.tlf-ft .tlf-all[disabled]{background:#fff;color:#bbb;border-color:#ddd}.tlf-ft .tlf-all2{border-color:#cfd6d9;color:#3a4a50;font-size:14px}' +
     '.tlf-all2 small{display:block;font-weight:400;font-size:12px;margin-top:4px}.tlf-cb{border:1px solid #e6eaec;border-radius:10px;padding:10px 12px;margin:0 0 10px;background:#fafbfb}.tlf-cbh{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}.tlf-cb ul{list-style:none;margin:0 0 10px;padding:0}.tlf-cb li{display:flex;gap:8px;justify-content:space-between;font-size:12px;color:#555;padding:2px 0}.tlf-cb li span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tlf-cb li i{font-style:normal;white-space:nowrap}.tlf-cbm{color:#888}.tlf-cb .tlf-go{margin:0}' +
+    '.tls-also{margin:0 0 30px}.tls-also .tls-sg{margin:12px 0 0}.tls-also .tls-c{flex-basis:178px;padding:10px}.tls-also .tls-c img{height:140px}.tls-also .tls-l span{font-size:13.5px;min-height:53px}.tls-also .tls-c b{font-size:16px}@media (max-width:767px){.tls-also .tls-c{flex-basis:150px}.tls-also .tls-c img{height:115px}}' +
     '.tls-hf{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2bbf3c;color:#fff;margin-left:6px;vertical-align:middle;flex:0 0 24px}.tls-hf svg{width:15px;height:15px}.header__button--cart .tls-hf{position:absolute;left:4px;bottom:14px;width:18px;height:18px;margin:0;pointer-events:none}.header__button--cart .tls-hf svg{width:12px;height:12px}@media (max-width:767px){.tlf-head .tlf-n{top:14px}}' +
     '.j-site-menu>.site-menu__item+.site-menu__item{margin-left:14px!important}.tls-hasrec > .j-cart-additional{display:none!important}.tls-rec{margin-top:6px}.tls-clr{display:block;margin:-4px 0 10px auto;background:none;border:0;color:#7a868c;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:2px 0}.tls-clr:hover{color:#e30613}section.order .tls-rec.tls-co2{padding:12px 16px 4px;border-top:1px solid #eee;box-sizing:border-box}.tls-rec.tls-co2{width:0;min-width:100%;max-width:100%}' +
     '.tls-bar.tls-ck{margin:4px 0 18px}section.order .tls-sg.tls-co{padding:12px 16px 4px;border-top:1px solid #eee;box-sizing:border-box}.tls-sg.tls-co{width:0;min-width:100%;max-width:100%}.tls-sg.tls-co .tls-c{flex-basis:128px}' +
@@ -272,7 +273,7 @@
       var cnt = {}, first = {}, accAll = [], k = 0;
       g[0].forEach(function (l) { l.forEach(function (x) { if (!cnt[x.d]) { cnt[x.d] = 0; first[x.d] = k++; accAll.push(x); } cnt[x.d]++; }); });
       accAll.sort(function (a, b) { return cnt[b.d] - cnt[a.d] || first[a.d] - first[b.d]; });
-      var accN = 0; accAll.forEach(function (x) { if (accN < 5 && take(x)) accN++; });
+      var accN = 0; accAll.forEach(function (x) { if (accN < 5 && !SPARE.test(x.t) && take(x)) accN++; });
       // 2. витратні матеріали (наконечники, гільзи…) — інші розміри / види з того ж розділу
       var cs = []; (g[4] || []).forEach(function (l) { l.forEach(function (x) { if (CONS.test(x.t) && cs.indexOf(x) < 0) cs.push(x); }); });
       var csN = 0; cs.forEach(function (x) { if (csN < 4 && take(x)) csN++; });
@@ -282,7 +283,7 @@
       // 3. до безкоштовної доставки (2500–4999): товари, що найточніше закривають залишок до 5000
       if (fitMode) {
         var fit = [];
-        [accAll, cs, pop, hits].forEach(function (src, r) { src.forEach(function (x) { if (ok(x) && fits(x) && (r < 2 || !SPARE.test(x.t)) && fit.indexOf(x) < 0) fit.push(x); }); });
+        [accAll, cs, pop, hits].forEach(function (src, r) { src.forEach(function (x) { if (ok(x) && fits(x) && !SPARE.test(x.t) && fit.indexOf(x) < 0) fit.push(x); }); });
         fit.sort(function (a, b) { return a.n - b.n; });
         fit.slice(0, 3).forEach(take);
       }
@@ -298,6 +299,63 @@
       drawRow(box, fitMode ? T.sgH : T.recH, out.slice(0, 20));
       if (box.parentNode) box.parentNode.classList.add('tls-hasrec');
     }).catch(function () {});
+  }
+  function artOf(t) { var m = String(t || '').match(/KNIPEX\s+(\d{2}(?:\s+[0-9A-Z-]+)+)\s*$/i); return m ? m[1].replace(/\s+/g, ' ').trim() : ''; }
+  function crumbs(d) {
+    return [].slice.call(d.querySelectorAll('[itemtype*="BreadcrumbList"] a[href]')).map(function (a) { return a.getAttribute('href').replace(/^https?:\/\/[^/]+/, ''); })
+      .filter(function (h) { return h && h !== '/' && !/\/filter\//.test(h) && !/^\/(ru\/)?katalog\/?$/.test(h) && h !== '/ru/'; });
+  }
+  function blockBy(re) { return [].slice.call(document.querySelectorAll('.j-product-block')).filter(function (b) { var t = b.querySelector('.j-product-block-title'); return t && re.test(t.textContent); })[0]; }
+  var ACC_RE = /Аксесуари|Аксессуары/i, ALSO_RE = /Дивіться також|Смотрите также/i;
+  // «Аксесуари»: без запасних частин (вони — у вкладці «Запчастини»); порожній блок ховаємо
+  function accClean() {
+    var b = blockBy(ACC_RE); if (!b) return;
+    var sp = (window.__kxSpare || []).map(function (a) { return '/' + a + '/'; });
+    var li = [].slice.call(b.querySelectorAll('.productsSlider-i')), vis = 0;
+    li.forEach(function (c) {
+      var a = c.querySelector('a[href]'), u = a ? norm(a.getAttribute('href')) : '', t = c.textContent;
+      try { u = decodeURIComponent(u); } catch (e) {}
+      var hide = SPARE.test(t) || sp.indexOf(u) >= 0;
+      if (hide) { c.style.display = 'none'; c.classList.remove('swiper-slide'); } else vis++;
+    });
+    if (!vis) b.style.display = 'none';
+    else { var sw = b.querySelector('.swiper-container-initialized'); try { if (sw && sw.swiper) sw.swiper.update(); } catch (e) {} }
+  }
+  // «Дивіться також»: схожі з того ж розділу + сусідні розділи + набір + інший напрям + хіти
+  function alsoRow() {
+    if (document.querySelector('.tls-also')) return;
+    var bb = document.querySelector('.product__section--order [id^="j-buy-button-widget-"], .product-card--main [id^="j-buy-button-widget-"]'), h1 = document.querySelector('h1');
+    if (!bb || !h1) return;
+    var nat = blockBy(ALSO_RE), accB = blockBy(ACC_RE), host = nat || accB; if (!host) return;
+    var id = bb.id.slice(20), title = h1.textContent.replace(/\s+/g, ' ').trim(), art = artOf(title), here = norm(location.pathname).replace(/\/\d+\/$/, '/');
+    var cr = crumbs(document), leaf = cr[cr.length - 1] || '', par = cr[cr.length - 2] || '';
+    var box = document.createElement('div'); box.className = 'j-product-block tls-also';
+    box.innerHTML = '<div class="product-heading"><div class="product-heading__title">' + (RU ? 'Смотрите также' : 'Дивіться також') + '</div></div><div class="tls-sg"></div>';
+    host.parentNode.insertBefore(box, host);
+    var sg = box.querySelector('.tls-sg'), ex = {}; ex[id] = 1;
+    (accB ? parseCards(accB) : []).forEach(function (x) { ex[x.d] = 1; });
+    var f0 = fam(title), key = cr.join(' ') + ' ' + here, dirs = [], hitR = [], j;
+    DIR.forEach(function (r) { if (r[0].test(key)) hitR.push(r[1].filter(function (u) { return cr.indexOf(u) < 0; })); });
+    for (j = 0; j < 5; j++) hitR.forEach(function (l) { if (l[j] && dirs.indexOf(l[j]) < 0) dirs.push(l[j]); });
+    if (!dirs.length) dirs = DEF_DIR.filter(function (u) { return cr.indexOf(u) < 0; });
+    Promise.all([
+      leaf ? listing(leaf) : [],
+      par ? subcats(par).then(function (l) { return Promise.all(l.filter(function (h) { return h !== leaf; }).slice(0, 4).map(listing)); }) : [],
+      Promise.all(bestSets(art ? [art] : [], ex).map(setCard)).then(function (l) { return l.filter(Boolean); }),
+      Promise.all(dirs.slice(0, 4).map(listing)),
+      listing(RU ? '/ru/' : '/')
+    ]).then(function (g) {
+      var out = [], used = {};
+      function take(x) { if (x && !ex[x.d] && !used[x.d] && !SPARE.test(x.t) && norm(x.u) !== here) { used[x.d] = 1; out.push(x); return 1; } return 0; }
+      var n = 0; (g[0] || []).forEach(function (x) { if (n < 5 && take(x)) n++; });              // схожі з того ж розділу
+      var m; for (m = 0; m < 2; m++) (g[1] || []).forEach(function (l) { take(l[m]); });       // сусідні розділи — по 1–2
+      (g[2] || []).slice(0, 2).forEach(take);                                                  // набори з цим товаром
+      var k = 0; for (m = 0; m < 3; m++) (g[3] || []).forEach(function (l) { var x = l[m]; if (x && k < 4 && fam(x.t) !== f0 && take(x)) k++; }); // інший напрям
+      var h = 0; (g[4] || []).forEach(function (x) { if (h < 4 && fam(x.t) !== f0 && take(x)) h++; }); // хіти та новинки
+      if (out.length < 3) { box.remove(); return; }
+      if (nat) nat.style.display = 'none';
+      drawRow(sg, '', out.slice(0, 18)); var sh = sg.querySelector('.tls-sh'); if (sh) sh.remove();
+    }).catch(function () { box.remove(); });
   }
   function recBox(parent, before) {
     var b = parent.querySelector(':scope > .tls-rec');
@@ -445,7 +503,12 @@
     var go = pn.querySelector('.tlf-go'); if (go) go.onclick = function () { close(); openCart(); };
     var od = pn.querySelector('.tlf-ord'); if (od) od.onclick = function () { od.disabled = true; od.innerHTML = '…'; buy(sel, function () { location.href = (RU ? '/ru' : '') + '/checkout/'; }); };
     var cl = pn.querySelector('.tlf-cl'); if (cl) cl.onclick = function () { put([]); };
-    var sg = pn.querySelector('.tls-sg'); if (sg) suggest(gap, a.map(function (x) { return x.u; }), sg, inC.concat(a.map(function (x) { return String(x.d); })));
+    var sg = pn.querySelector('.tls-sg'); if (sg) {
+      var wl = a.filter(function (x) { return x.d && x.d !== '-' && x.s !== false; }); if (!wl.length) wl = a.filter(function (x) { return x.d && x.d !== '-'; });
+      var wcp = wl.map(function (x) { return { id: x.d, title: x.t, article: artOf(x.t) }; }), ccp = [];
+      try { ccp = Object.values(cartObj().products).filter(function (e) { return !e.related_to; }); } catch (e) {}
+      recommend(wl.map(function (x) { return norm(x.u); }), wcp.concat(ccp), sg, after);
+    }
   }
   function open() { panel(); resolve(); render(); pn.classList.add('tlf-o'); ov.classList.add('tlf-o'); }
   function close() { if (pn) { pn.classList.remove('tlf-o'); ov.classList.remove('tlf-o'); } }
@@ -512,9 +575,10 @@
       var e = document.createElement('div'); e.className = 'tls-fc'; e.innerHTML = TRUCK + '<span>' + T.frC + '</span>'; pe.parentNode.insertBefore(e, pe.nextSibling);
     });
   }
-  function all() { freeBadges(); head(); product(); cards(); sync(); cartInject();
+  function all() { freeBadges(); head(); product(); cards(); sync(); cartInject(); accClean(); alsoRow(); setTimeout(accClean, 1500);
     try { AjaxCart.getInstance().attachEventHandler('onChange', function () { setTimeout(function () { if (needReload) { needReload = false; try { AjaxCart.getInstance().reloadHtml(); } catch (e) {} } cartInject(); headFree(); checkoutInject(); if (pn && pn.classList.contains('tlf-o')) render(); }, 50); }); } catch (e) {}
   }
+  document.addEventListener('kxspare', accClean);
   var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
   var tmr; new MutationObserver(function () { clearTimeout(tmr); tmr = setTimeout(function () { cards(); sync(true); cartInject(); freeBadges(); checkoutInject(); }, 250); }).observe(document.body, { childList: true, subtree: true });
