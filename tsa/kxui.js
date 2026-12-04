@@ -45,7 +45,7 @@
     '.kxc-ch{display:flex;flex-wrap:wrap;gap:6px}.kxc-ch a{font-size:12.5px;padding:3px 9px;border:1px solid #d5dde2;border-radius:14px;color:#1f5fa8;text-decoration:none;white-space:nowrap}.kxc-ch a:hover{border-color:#e30613;color:#e30613}.kxc-ph{width:64px;height:64px;flex:0 0 64px;border-radius:8px;background:#f1f4f6;display:flex;align-items:center;justify-content:center;font-size:26px}' +
     'nav.product-heading__nav{flex-wrap:wrap;row-gap:6px}.kxs-n{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#e30613;color:#fff;font-size:11px;text-align:center;padding:0 5px;vertical-align:2px;font-weight:700}.kxs.kxs-in{margin:0;border:0;padding:4px 0 0;border-radius:0}' +
     '@media (max-width:767px){.kx .kx-row{flex-wrap:wrap}.kx .kx-row dd{text-align:left!important;flex:1 0 100%!important;width:100%!important;margin-left:0!important}}' +
-    '.kxv .kxv-i{white-space:nowrap}.kxv .kxv-i a{border:0!important;display:inline-block;margin:0 2px}.kxv .kxv-i img{height:15px!important;width:auto!important;max-width:none!important;vertical-align:middle;display:inline-block}.kxv th.kxv-h a{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none;border:0!important}.kxv th.kxv-h svg{width:13px;height:13px}.kxv .kxv-p b{color:#e30613;font-weight:700;white-space:nowrap}.kxv-n{font-size:12.5px;color:#6b7780;margin:8px 2px 0}.kxv-n a{color:#1f5fa8}' +
+    '.kxv .kxv-i{white-space:nowrap}.kxv .kxv-i a{border:0!important;display:inline-block;margin:0 2px}.kxv .kxv-i img{height:15px!important;width:auto!important;max-width:none!important;vertical-align:middle;display:inline-block}.kxv th.kxv-h a{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none;border:0!important}.kxv th.kxv-h svg{width:13px;height:13px}.kxv .kxv-p b{color:#e30613;font-weight:700;white-space:nowrap}.kxv-n{font-size:12.5px;color:#6b7780;margin:8px 2px 0}.kxv-n a{color:#1f5fa8}.kxv a.kxv-app{color:#1f5fa8;text-decoration:none;border-bottom:1px dashed #9db8d8!important;line-height:1.35}.kxv a.kxv-app:hover{color:#e30613}' +
     '.kxs h4{margin:4px 0 6px;font:700 13px/1.2 Arial,sans-serif;color:#6b7780;text-transform:uppercase;letter-spacing:.03em;display:none}.kxs.kxs-two h4{display:block}.kxs .kxs-g+.kxs-g h4{margin-top:12px}' +
     '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -145,7 +145,7 @@
       cis.push(ci);
     });
     cis.sort(function (a, b) { return VT.c[a][3] - VT.c[b][3]; });
-    var LG = (RU ? '/ru' : '') + D.legend, hasDim = cis.some(function (ci) { return VT.c[ci][2] === 'dim'; });
+    var AP = (RU ? '/ru' : '') + '/zastosuvannia-instrumentiv-knipex/', LG = (RU ? '/ru' : '') + D.legend, hasDim = cis.some(function (ci) { return VT.c[ci][2] === 'dim'; });
     var th = '<tr><th>Артикул</th><th>Значки</th>' + cis.map(function (ci) {
       var c = VT.c[ci], k = c[2];
       if (/^(soft|med|hard|piano)$/.test(k)) return '<th class="kxv-h"><a href="' + LG + '#kx-' + (k === 'piano' ? 'hard' : k) + '" title="' + esc(c[L]) + '">' + hard(k === 'piano' ? 'hard' : k) + '<span>' + esc(c[L]) + '</span></a></th>';
@@ -157,13 +157,13 @@
       var ics = rec ? sp2(rec[0]).filter(function (i) { return SV[i] && ORD.indexOf(i) >= 0; }).filter(function (i, k, l) { return l.indexOf(i) === k; }).sort(function (p, q) { return ORD.indexOf(p) - ORD.indexOf(q); }) : [];
       return '<tr' + (cur ? ' class="kx-cur"' : '') + '><td>' + (cur ? esc(a) : '<a href="' + link(x[1]) + '">' + esc(a) + '</a>') + '</td><td class="kxv-i">' +
         ics.map(function (i) { var t = D.ic[i] ? D.ic[i][1 + L] : ''; return '<a href="' + LG + '#kx-' + i + '" title="' + esc(t) + '"><img src="' + svu(i) + '" alt="' + esc(t) + '"></a>'; }).join('') + '</td>' +
-        cis.map(function (ci) { var v = val(a, ci), t = VT.c[ci][2] === 't'; return '<td' + (t ? ' style="white-space:normal;min-width:140px"' : '') + '>' + (v ? esc(v.replace(/ мм$/, VT.c[ci][2] === 'dim' ? '' : ' мм')) : '—') + '</td>'; }).join('') +
+        cis.map(function (ci) { var v = val(a, ci), k = VT.c[ci][2], t = k === 't' || k === 'app'; if (v && k === 'app') return '<td style="white-space:normal;min-width:200px"><a class="kxv-app" href="' + AP + '#a-' + a.replace(/\s+/g, '') + '" title="' + esc(v) + '">' + esc(v.length > 70 ? v.slice(0, 68) + '…' : v) + ' →</a></td>'; return '<td' + (t ? ' style="white-space:normal;min-width:140px"' : '') + '>' + (v ? esc(v.replace(/ мм$/, k === 'dim' ? '' : ' мм')) : '—') + '</td>'; }).join('') +
         '<td class="kxv-p"><b data-kxp="' + esc(x[1]) + '"></b></td></tr>';
     }).join('');
     var box = document.createElement('div'); box.className = 'kx-tw kxv';
     box.innerHTML = '<table class="kx-var"><thead>' + th + '</thead><tbody>' + body + '</tbody></table>' +
       (cis.some(function (ci) { return /^(soft|med|hard|piano)$/.test(VT.c[ci][2]); }) ? '<p class="kxv-n">' + (RU ? 'Ø — наибольший диаметр проволоки, которую режет инструмент (' : 'Ø — найбільший діаметр дроту, який ріже інструмент (') + '<a href="' + LG + '#kx-soft">' + (RU ? 'что значит мягкая, средняя и твёрдая проволока' : "що означає м'який, середній і твердий дріт") + '</a>).' + (hasDim ? (RU ? ' Размеры головки и губок — по схеме KNIPEX, мм.' : ' Розміри головки й губок — за схемою KNIPEX, мм.') : '') + '</p>' : '') +
-      '<p class="kxv-n">' + (RU ? 'Технические данные — KNIPEX.' : 'Технічні дані — KNIPEX.') + '</p>';
+      '<p class="kxv-n"><a href="' + AP + '#dani">' + (RU ? 'Технические данные — официальный сайт KNIPEX, декабрь 2026' : 'Технічні дані — офіційний сайт KNIPEX, грудень 2026') + '</a>' + (cis.some(function (ci) { return VT.c[ci][2] === 'app'; }) ? ' · <a href="' + AP + '">' + (RU ? 'что обжимают инструменты KNIPEX' : 'що обтискають інструменти KNIPEX') + '</a>' : '') + '</p>';
     var tw = oldT && (oldT.closest('.kx-tw') || oldT);
     if (tw) { tw.parentNode.insertBefore(box, tw); tw.style.display = 'none'; }
     else {
