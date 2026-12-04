@@ -1,0 +1,53 @@
+/* techlight-shop: значки KNIPEX (як на knipex.com) + блок «Запасні частини» на сторінці товару.
+   Дані — window.TLKX = { ic: {id: [png dataURI, UA, RU]}, m: {alias: [[iconIds], [spareAliases]]}, sp: {alias: [UA, RU, thumb]}, legend: '/blog/...' } */
+(function () {
+  var D = window.TLKX; if (!D) return;
+  var RU = /^\/ru(\/|$)/.test(location.pathname);
+  var alias = location.pathname.replace(/^\/ru\//, '/').replace(/^\/|\/$/g, '');
+  var rec = D.m[alias]; if (!rec) return;
+  var css = '.kxi-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:8px 0 4px}' +
+    '.kxi-row a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#5b6770;font-size:12px;line-height:1.2;border:1px solid #e3e7ea;border-radius:6px;padding:4px 8px;background:#fff}' +
+    '.kxi-row a:hover{border-color:#e30613;color:#e30613}.kxi-row img{height:18px;width:auto;image-rendering:auto;display:block}' +
+    '.kxs{margin:18px 0 6px;border:1px solid #e3e7ea;border-radius:10px;padding:14px 14px 6px;background:#fff}.kxs h3{margin:0 0 10px;font-size:17px;font-weight:700;color:#222}' +
+    '.kxs ul{list-style:none;margin:0;padding:0}.kxs li{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #f0f2f3}.kxs li:first-child{border-top:0}' +
+    '.kxs li img{width:56px;height:56px;object-fit:contain;flex:0 0 56px;background:#fff}.kxs li a{color:#1f5fa8;text-decoration:none;font-size:14px;line-height:1.3}.kxs li a:hover{text-decoration:underline}' +
+    '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}';
+  function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function link(a) { return (RU ? '/ru/' : '/') + a + '/'; }
+  function price(a, el) {
+    var k = 'kxp_' + a;
+    try { var c = sessionStorage.getItem(k); if (c) { el.textContent = c; return; } } catch (e) {}
+    fetch(link(a), { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/itemprop="price"[^>]*content="([\d.]+)"/) || t.match(/content="([\d.]+)"[^>]*itemprop="price"/);
+      if (!m) return; var v = Math.round(+m[1]).toLocaleString('uk-UA') + ' грн'; el.textContent = v;
+      try { sessionStorage.setItem(k, v); } catch (e) {}
+    }).catch(function () {});
+  }
+  function run() {
+    var h1 = document.querySelector('h1.product-title, h1[itemprop="name"], .product-header h1, h1');
+    if (!h1 || document.querySelector('.kxi-row, .kxs')) return !!h1;
+    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+    var ic = (rec[0] || []).filter(function (i) { return D.ic[i]; });
+    if (ic.length) {
+      var row = document.createElement('div'); row.className = 'kxi-row';
+      row.innerHTML = ic.map(function (i) {
+        var x = D.ic[i], t = RU ? x[2] : x[1];
+        return '<a href="' + (RU ? '/ru' : '') + D.legend + '#kx-' + i + '" title="' + esc(t) + '"><img src="' + x[0] + '" alt="' + esc(t) + '"><span>' + esc(t) + '</span></a>';
+      }).join('');
+      h1.parentNode.insertBefore(row, h1.nextSibling);
+    }
+    var sp = (rec[1] || []).filter(function (a) { return D.sp[a]; });
+    if (sp.length) {
+      var b = document.createElement('div'); b.className = 'kxs';
+      b.innerHTML = '<h3>🔧 ' + (RU ? 'Запасные части' : 'Запасні частини') + ' (' + sp.length + ')</h3><ul>' + sp.map(function (a) {
+        var x = D.sp[a];
+        return '<li>' + (x[2] ? '<img src="' + x[2] + '" alt="" loading="lazy">' : '') + '<div><a href="' + link(a) + '">' + esc(RU ? x[1] : x[0]) + '</a><b data-kxp="' + esc(a) + '"></b></div></li>';
+      }).join('') + '</ul>';
+      var anchor = document.querySelector('.product__section--order') || document.querySelector('.product-order') || h1.closest('.product__section, .product-header') || h1;
+      anchor.parentNode.insertBefore(b, anchor.nextSibling);
+      [].slice.call(b.querySelectorAll('[data-kxp]')).forEach(function (el) { price(el.getAttribute('data-kxp'), el); });
+    }
+    return true;
+  }
+  if (!run()) document.addEventListener('DOMContentLoaded', run);
+})();
