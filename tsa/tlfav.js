@@ -336,7 +336,7 @@
   }
   // «Дивіться також»: схожі з того ж розділу + сусідні розділи + набір + інший напрям + хіти
   // «Входить у набори»: усі набори, до яких входить цей товар — картки з фото, ціною; 2 колонки
-  var setsDone = 0;
+  var setsDone = 0, xN = 0;
   function setsBlock() {
     if (setsDone || document.querySelector('.tls-sets')) return;
     var h1 = document.querySelector('h1'), ds = document.querySelector('.j-product-description');
@@ -347,7 +347,8 @@
     var old = [].slice.call(ds.querySelectorAll('.kx-note')).filter(function (e) { return /Входит в наборы|Входить у набори|Входить до наборів/i.test(e.textContent); })[0];
     if (old) [].slice.call(old.querySelectorAll('a[href]')).forEach(function (a) {
       var u = norm(a.getAttribute('href')); try { u = decodeURIComponent(u); } catch (e) {}
-      Object.keys(SETS).forEach(function (k) { var su = SETS[k][0]; try { su = decodeURIComponent(su); } catch (e) {} if (su === u && ids.indexOf(+k) < 0) ids.push(+k); });
+      var hit = 0; Object.keys(SETS).forEach(function (k) { var su = SETS[k][0]; try { su = decodeURIComponent(su); } catch (e) {} if (su === u) { hit = 1; if (ids.indexOf(+k) < 0) ids.push(+k); } });
+      if (!hit && u) { var key = 'x' + (++xN); SETS[key] = [u, 99]; ids.push(key); }
     });
     if (!ids.length) return;
     var box = document.createElement('div'); box.className = 'tls-sets';
