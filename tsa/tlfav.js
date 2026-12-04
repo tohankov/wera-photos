@@ -262,7 +262,7 @@
       DIR.forEach(function (r) { if (r[0].test(key)) hitR.push(r[1].filter(function (u) { return leaves.indexOf(u) < 0; })); });
       for (j = 0; j < 5; j++) hitR.forEach(function (l) { if (l[j] && dirs.indexOf(l[j]) < 0) dirs.push(l[j]); });
       if (!dirs.length) dirs = DEF_DIR.filter(function (u) { return leaves.indexOf(u) < 0; });
-      return Promise.all([Promise.all(dirs.slice(0, 6).map(listing)), listing(RU ? '/ru/' : '/'), cons ? Promise.all(leaves.slice(0, 3).map(listing)) : []]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1], ls[2]]; });
+      return Promise.all([Promise.all(dirs.slice(0, 6).map(function (u) { return listing(link(u)); })), listing(RU ? '/ru/' : '/'), cons ? Promise.all(leaves.slice(0, 3).map(listing)) : []]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1], ls[2]]; });
     }).then(function (g) {
       var out = [], used = {};
       function ok(x) { return x && !ex[x.d] && !used[x.d]; }
@@ -342,7 +342,7 @@
       leaf ? listing(leaf) : [],
       par ? subcats(par).then(function (l) { return Promise.all(l.filter(function (h) { return h !== leaf; }).slice(0, 4).map(listing)); }) : [],
       Promise.all(bestSets(art ? [art] : [], ex).map(setCard)).then(function (l) { return l.filter(Boolean); }),
-      Promise.all(dirs.slice(0, 4).map(listing)),
+      Promise.all(dirs.slice(0, 4).map(function (u) { return listing(link(u)); })),
       listing(RU ? '/ru/' : '/')
     ]).then(function (g) {
       var out = [], used = {};
