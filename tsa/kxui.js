@@ -44,9 +44,7 @@
     '.kxc-r{display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-top:1px solid #f0f2f3}.kxc-r:first-of-type{border-top:0}.kxc-r img{width:64px;height:64px;object-fit:contain;flex:0 0 64px}.kxc-r .kxc-n{font-weight:600;font-size:14.5px;color:#222;margin:2px 0 6px}' +
     '.kxc-ch{display:flex;flex-wrap:wrap;gap:6px}.kxc-ch a{font-size:12.5px;padding:3px 9px;border:1px solid #d5dde2;border-radius:14px;color:#1f5fa8;text-decoration:none;white-space:nowrap}.kxc-ch a:hover{border-color:#e30613;color:#e30613}.kxc-ph{width:64px;height:64px;flex:0 0 64px;border-radius:8px;background:#f1f4f6;display:flex;align-items:center;justify-content:center;font-size:26px}' +
     'nav.product-heading__nav{flex-wrap:wrap;row-gap:6px}.kxs-n{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#e30613;color:#fff;font-size:11px;text-align:center;padding:0 5px;vertical-align:2px;font-weight:700}.kxs.kxs-in{margin:0;border:0;padding:4px 0 0;border-radius:0}' +
-    '.kxv{margin:6px 0 18px}.kxv-s{overflow-x:auto;border:1px solid #e3e7ea;border-radius:10px;-webkit-overflow-scrolling:touch}.kxv table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px;line-height:1.3;margin:0}.kxv th{background:#f3f5f6;color:#3a4a50;font-weight:600;padding:8px 8px;text-align:center;border-bottom:1px solid #e3e7ea;vertical-align:bottom;white-space:nowrap}.kxv th small{display:block;font-weight:400;color:#7a868d;font-size:11px}.kxv th svg{display:block;margin:0 auto 2px}.kxv th.kxv-g{border-bottom:1px solid #d5dde2;padding-bottom:4px}.kxv td{padding:7px 8px;border-top:1px solid #eef1f3;text-align:center;white-space:nowrap;color:#222}.kxv tbody tr:nth-child(even) td{background:#fafbfc}' +
-    '.kxv .kxv-a{text-align:left;position:sticky;left:0;background:#fff!important;z-index:2;min-width:170px;box-shadow:1px 0 0 #e3e7ea}.kxv thead .kxv-a{background:#f3f5f6}.kxv tbody tr:nth-child(even) td.kxv-a{background:#fafbfc!important}.kxv thead th.kxv-a{background:#f3f5f6!important}.kxv .kxv-w{display:flex;align-items:center;gap:8px;text-decoration:none}.kxv a.kxv-w{color:#1f5fa8}.kxv td.kxv-a a:hover b{text-decoration:underline}.kxv td.kxv-a img{width:40px;height:40px;object-fit:contain;flex:0 0 40px;background:#fff;border-radius:4px}.kxv td.kxv-a img:not([src]){visibility:hidden}.kxv td.kxv-a b{font-weight:700;white-space:nowrap}.kxv td.kxv-a em{font-style:normal;font-size:11px;color:#fff;background:#e30613;border-radius:8px;padding:1px 6px;margin-left:2px}' +
-    '.kxv tbody tr.kxv-cur td,.kxv tbody tr.kxv-cur td.kxv-a{background:#fff4f4!important;font-weight:600}.kxv td:nth-child(4),.kxv td:nth-child(5){white-space:normal;min-width:120px;text-align:left}.kxv .kxv-i{min-width:84px}.kxv .kxv-i img{height:14px!important;width:auto!important;max-width:none!important;margin:0 2px!important;vertical-align:middle;display:inline-block}.kxv a{border:0!important;box-shadow:none!important}.kxv .kxv-p b{color:#e30613;font-weight:700;white-space:nowrap}.kxv-n{font-size:12px;color:#6b7780;margin:6px 2px 0}' +
+    '.kxv .kxv-i{white-space:nowrap}.kxv .kxv-i a{border:0!important;display:inline-block;margin:0 2px}.kxv .kxv-i img{height:15px!important;width:auto!important;max-width:none!important;vertical-align:middle;display:inline-block}.kxv th.kxv-h a{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none;border:0!important}.kxv th.kxv-h svg{width:13px;height:13px}.kxv .kxv-p b{color:#e30613;font-weight:700;white-space:nowrap}.kxv-n{font-size:12.5px;color:#6b7780;margin:8px 2px 0}.kxv-n a{color:#1f5fa8}' +
     '.kxs h4{margin:4px 0 6px;font:700 13px/1.2 Arial,sans-serif;color:#6b7780;text-transform:uppercase;letter-spacing:.03em;display:none}.kxs.kxs-two h4{display:block}.kxs .kxs-g+.kxs-g h4{margin-top:12px}' +
     '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -134,14 +132,14 @@
     var G = null; Object.keys(VT).forEach(function (k) { if (VT[k].r.some(function (r) { return r[0] === art; })) G = VT[k]; });
     if (!G) return;
     var L = RU ? 1 : 0, cols = G.c, hasCut = cols.some(function (c) { return c[3] === 'cut'; }), hasDim = cols.some(function (c) { return c[3] === 'dim'; });
-    var th1 = '<tr><th rowspan="2" class="kxv-a">' + (RU ? 'Артикул' : 'Артикул') + '</th><th rowspan="2">' + (RU ? 'Значки' : 'Значки') + '</th>', th2 = '<tr>', grp = '';
+    var LG = (RU ? '/ru' : '') + D.legend;
+    var th = '<tr><th>Артикул</th><th>' + (RU ? 'Значки' : 'Значки') + '</th>';
     cols.forEach(function (c) {
-      if (c[3] === 'cut' || c[3] === 'dim') {
-        if (grp !== c[3]) { grp = c[3]; var n = cols.filter(function (x) { return x[3] === grp; }).length; th1 += '<th colspan="' + n + '" class="kxv-g">' + (grp === 'cut' ? (RU ? 'Резка, Ø мм' : 'Різання, Ø мм') : (RU ? 'Размеры, мм' : 'Розміри, мм')) + '</th>'; }
-        th2 += '<th title="' + esc(c[0][L]) + '">' + (c[2] ? hard(c[2]) + '<small>' + esc(c[0][L].split(' ')[0]) + '</small>' : esc(c[0][L])) + '</th>';
-      } else { th1 += '<th rowspan="2">' + esc(c[0][L]) + (c[1] ? '<small>' + esc(c[1]) + '</small>' : '') + '</th>'; }
+      if (c[2]) th += '<th class="kxv-h"><a href="' + LG + '#kx-' + c[2] + '" title="' + esc(c[0][L]) + '">' + hard(c[2]) + '<span>' + esc(c[0][L].split(' ')[0]) + ', Ø</span></a></th>';
+      else th += '<th>' + esc(c[0][L]) + '</th>';
     });
-    th1 += '<th rowspan="2">' + (RU ? 'Цена' : 'Ціна') + '</th></tr>'; th2 += '</tr>';
+    th += '<th>' + (RU ? 'Цена' : 'Ціна') + '</th></tr>';
+    var UN = cols.map(function (c) { return c[3] === 'cut' || c[1] === 'мм' && c[3] !== 'dim' ? ' мм' : c[1] === 'г' ? ' г' : ''; });
     // рядки старої таблиці, яких немає в каталозі KNIPEX: не губимо (артикул, особливості, вага)
     var rowsAll = G.r.slice(), have = {}; rowsAll.forEach(function (r) { have[r[0]] = 1; });
     var oldT = document.querySelector('table.kx-var');
@@ -157,12 +155,12 @@
     }
     var body = rowsAll.map(function (r) {
       var cur = r[0] === art, rec = D.m[hh(r[1])], ORD = ['34','35','49','43','54','46','1','33','36','4','10','37','48','0','5','12'], ics = rec ? sp2(rec[0]).filter(function (i) { return SV[i] && ORD.indexOf(i) >= 0; }).filter(function (i, k, l) { return l.indexOf(i) === k; }).sort(function (a, b) { return ORD.indexOf(a) - ORD.indexOf(b); }) : [];
-      var cells = r.slice(2).map(function (v) { return '<td>' + esc(Array.isArray(v) ? v[L] : (v || '—')) + '</td>'; }).join('');
-      return '<tr' + (cur ? ' class="kxv-cur"' : '') + '><td class="kxv-a">' + (cur ? '<span class="kxv-w">' : '<a class="kxv-w" href="' + link(r[1]) + '">') + '<img alt="" loading="lazy" data-kxi="1"><b>' + esc(r[0]) + '</b>' + (cur ? '<em>' + (RU ? 'этот товар' : 'цей товар') + '</em></span>' : '</a>') + '</td><td class="kxv-i">' + ics.map(function (i) { return '<img src="' + svu(i) + '" alt="" title="' + esc(D.ic[i] ? D.ic[i][1 + L] : '') + '">'; }).join('') + '</td>' + cells + '<td class="kxv-p"><b data-kxp="' + esc(r[1]) + '"></b></td></tr>';
+      var cells = r.slice(2).map(function (v, ci) { var t = Array.isArray(v) ? v[L] : v; return '<td' + (Array.isArray(v) ? ' style="white-space:normal;min-width:150px"' : '') + '>' + (t ? esc(t) + (Array.isArray(v) ? '' : UN[ci]) : '—') + '</td>'; }).join('');
+      return '<tr' + (cur ? ' class="kx-cur"' : '') + '><td>' + (cur ? esc(r[0]) : '<a href="' + link(r[1]) + '">' + esc(r[0]) + '</a>') + '</td><td class="kxv-i">' + ics.map(function (i) { return '<a href="' + LG + '#kx-' + i + '" title="' + esc(D.ic[i] ? D.ic[i][1 + L] : '') + '"><img src="' + svu(i) + '" alt="' + esc(D.ic[i] ? D.ic[i][1 + L] : '') + '"></a>'; }).join('') + '</td>' + cells + '<td class="kxv-p"><b data-kxp="' + esc(r[1]) + '"></b></td></tr>';
     }).join('');
-    var box = document.createElement('div'); box.className = 'kxv';
-    box.innerHTML = '<div class="kxv-s"><table><thead>' + th1 + (hasCut || hasDim ? th2 : '') + '</thead><tbody>' + body + '</tbody></table></div>' +
-      (hasDim ? '<p class="kxv-n">' + (RU ? 'A — ширина головки, B — длина губок, D — толщина губок у шарнира.' : 'A — ширина головки, B — довжина губок, D — товщина губок біля шарніра.') + '</p>' : '');
+    var box = document.createElement('div'); box.className = 'kx-tw kxv';
+    box.innerHTML = '<table class="kx-var"><thead>' + th + '</thead><tbody>' + body + '</tbody></table>' +
+      (hasDim ? '<p class="kxv-n">' + (RU ? 'Размеры, мм: A — ширина головки, B — длина губок, D — толщина губок у шарнира. Ø — максимальный диаметр проволоки, которую режет инструмент (' : 'Розміри, мм: A — ширина головки, B — довжина губок, D — товщина губок біля шарніра. Ø — найбільший діаметр дроту, який ріже інструмент (') + '<a href="' + LG + '#kx-soft">' + (RU ? 'что значит мягкая, средняя и твёрдая проволока' : "що означає м'який, середній і твердий дріт") + '</a>).</p>' : '');
     var old = document.querySelector('table.kx-var'), tw = old && (old.closest('.kx-tw') || old);
     if (tw) { tw.parentNode.insertBefore(box, tw); tw.style.display = 'none'; }
     else {
