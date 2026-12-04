@@ -156,7 +156,7 @@
       });
     }
     var body = rowsAll.map(function (r) {
-      var cur = r[0] === art, rec = D.m[hh(r[1])], ORD = ['34','35','49','43','54','46','1','33','36','4','10','37','48','0','5','12'], ics = rec ? sp2(rec[0]).filter(function (i) { return SV[i] && ORD.indexOf(i) >= 0; }).sort(function (a, b) { return ORD.indexOf(a) - ORD.indexOf(b); }) : [];
+      var cur = r[0] === art, rec = D.m[hh(r[1])], ORD = ['34','35','49','43','54','46','1','33','36','4','10','37','48','0','5','12'], ics = rec ? sp2(rec[0]).filter(function (i) { return SV[i] && ORD.indexOf(i) >= 0; }).filter(function (i, k, l) { return l.indexOf(i) === k; }).sort(function (a, b) { return ORD.indexOf(a) - ORD.indexOf(b); }) : [];
       var cells = r.slice(2).map(function (v) { return '<td>' + esc(Array.isArray(v) ? v[L] : (v || '—')) + '</td>'; }).join('');
       return '<tr' + (cur ? ' class="kxv-cur"' : '') + '><td class="kxv-a">' + (cur ? '<span class="kxv-w">' : '<a class="kxv-w" href="' + link(r[1]) + '">') + '<img alt="" loading="lazy" data-kxi="1"><b>' + esc(r[0]) + '</b>' + (cur ? '<em>' + (RU ? 'этот товар' : 'цей товар') + '</em></span>' : '</a>') + '</td><td class="kxv-i">' + ics.map(function (i) { return '<img src="' + svu(i) + '" alt="" title="' + esc(D.ic[i] ? D.ic[i][1 + L] : '') + '">'; }).join('') + '</td>' + cells + '<td class="kxv-p"><b data-kxp="' + esc(r[1]) + '"></b></td></tr>';
     }).join('');
