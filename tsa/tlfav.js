@@ -127,7 +127,7 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
   // ===== безкоштовна доставка від 5000 грн (Нова пошта) + підбір товарів =====
-  var FREE = 5000, FIT_FROM = 3500;
+  var FREE = 5000, FIT_FROM = 2500;
   function cartObj() { try { return AjaxCart.getInstance().Cart; } catch (e) { return null; } }
   function cartSum() { var c = cartObj(); return c && c.total ? +c.total.sum || 0 : 0; }
   function cartCount() { var c = cartObj(); return c ? Object.values(c.products).filter(function (e) { return !e.related_to; }).length : 0; }
@@ -240,6 +240,7 @@
     var ks = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a] || SETS[a][1] - SETS[b][1]; }), top = ks.length ? sc[ks[0]] : 0;
     return ks.filter(function (k) { return sc[k] === top; }).slice(0, 5);
   }
+  var CONS = /наконечн|гільз|гильз|з'єднувач|соединит|клем|ізолятор|изолятор/i;
   var SPARE = /запасн|змінн|сменн|ремкомплект|лезо|лезв/i;
   function fam(t) { return (t || '').toLowerCase().replace(/[^a-zа-яіїєґё\s-]/g, ' ').trim().split(/\s+/)[0] || ''; }
   // один розумний ряд: аксесуари (спільні першими) → набір → під суму до безкоштовної → популярне з інших груп → хіти
@@ -249,6 +250,7 @@
     cp.forEach(function (e) { var f = fam(e.title); if (f.length > 2) fams[f] = 1; });
     var arts = cp.map(function (e) { return String(e.article || '').trim(); }).filter(Boolean);
     var fitMode = sum >= FIT_FROM && sum < FREE, gap = FREE - sum, leaves = [], parents = [];
+    var cons = cp.some(function (e) { return CONS.test(e.title || ''); });
     Promise.all([
       Promise.all(ids.slice(0, 5).map(accOf)),
       Promise.all(seeds.slice(0, 5).map(leafOf)),
@@ -259,34 +261,41 @@
       DIR.forEach(function (r) { if (r[0].test(key)) hitR.push(r[1].filter(function (u) { return leaves.indexOf(u) < 0; })); });
       for (j = 0; j < 5; j++) hitR.forEach(function (l) { if (l[j] && dirs.indexOf(l[j]) < 0) dirs.push(l[j]); });
       if (!dirs.length) dirs = DEF_DIR.filter(function (u) { return leaves.indexOf(u) < 0; });
-      return Promise.all([Promise.all(dirs.slice(0, 6).map(listing)), listing(RU ? '/ru/' : '/')]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1]]; });
+      return Promise.all([Promise.all(dirs.slice(0, 6).map(listing)), listing(RU ? '/ru/' : '/'), cons ? Promise.all(leaves.slice(0, 3).map(listing)) : []]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1], ls[2]]; });
     }).then(function (g) {
       var out = [], used = {};
       function ok(x) { return x && !ex[x.d] && !used[x.d]; }
       function take(x) { if (ok(x)) { used[x.d] = 1; out.push(x); return 1; } return 0; }
+      var lo = gap, hi = gap + Math.max(300, gap * 0.4);
+      function fits(x) { return x.n >= lo && x.n <= hi; }
       // 1. аксесуари: ті, що підходять до кількох товарів кошика — першими
       var cnt = {}, first = {}, accAll = [], k = 0;
       g[0].forEach(function (l) { l.forEach(function (x) { if (!cnt[x.d]) { cnt[x.d] = 0; first[x.d] = k++; accAll.push(x); } cnt[x.d]++; }); });
       accAll.sort(function (a, b) { return cnt[b.d] - cnt[a.d] || first[a.d] - first[b.d]; });
       var accN = 0; accAll.forEach(function (x) { if (accN < 5 && take(x)) accN++; });
-      // 2. один оптимальний набір із товаром кошика
-      g[1].some(function (x) { return take(x); });
-      // 3. популярне з інших груп (без родин, що вже є в кошику)
+      // 2. витратні матеріали (наконечники, гільзи…) — інші розміри / види з того ж розділу
+      var cs = []; (g[4] || []).forEach(function (l) { l.forEach(function (x) { if (CONS.test(x.t) && cs.indexOf(x) < 0) cs.push(x); }); });
+      var csN = 0; cs.forEach(function (x) { if (csN < 4 && take(x)) csN++; });
       var pop = [], pk = {}, m;
       for (m = 0; m < 6; m++) g[2].forEach(function (l) { var x = l[m]; if (x && !pk[x.d] && !fams[fam(x.t)] && !SPARE.test(x.t)) { pk[x.d] = 1; pop.push(x); } });
       var hits = g[3].filter(function (x) { return !fams[fam(x.t)] && !SPARE.test(x.t); });
-      // підбір під суму: 3500–4999 → 2 товари з ціною від залишку
+      // 3. до безкоштовної доставки (2500–4999): товари, що найточніше закривають залишок до 5000
       if (fitMode) {
-        var lo = gap, hi = gap * 1.5 + 300, fit = [];
-        [accAll, pop, hits].forEach(function (src, r) { src.forEach(function (x) { if (ok(x) && x.n >= lo && x.n <= hi && (r === 0 || !SPARE.test(x.t)) && fit.indexOf(x) < 0) { x.r = r; fit.push(x); } }); });
-        fit.sort(function (a, b) { return a.r - b.r || a.n - b.n; });
-        fit.slice(0, 2).forEach(take);
+        var fit = [];
+        [accAll, cs, pop, hits].forEach(function (src, r) { src.forEach(function (x) { if (ok(x) && fits(x) && (r < 2 || !SPARE.test(x.t)) && fit.indexOf(x) < 0) fit.push(x); }); });
+        fit.sort(function (a, b) { return a.n - b.n; });
+        fit.slice(0, 3).forEach(take);
       }
-      var popN = 0; pop.forEach(function (x) { if (popN < 6 && take(x)) popN++; });
-      // 4. хіти / новинки — коли безкоштовна доставка вже є або мало що показати
-      var hitN = 0; hits.forEach(function (x) { if ((sum >= FREE ? hitN < 6 : out.length < 8) && take(x)) hitN++; });
+      // 4. популярне з інших груп — перша половина
+      var popA = 0; pop.forEach(function (x) { if (popA < 3 && take(x)) popA++; });
+      // 5. набір із товаром кошика — у середині; у режимі «до безкоштовної» — лише якщо не перебиває залишок
+      g[1].some(function (x) { return (!fitMode || x.n <= hi) && take(x); });
+      // 6. решта популярного
+      var popN = 0; pop.forEach(function (x) { if (popN < 4 && take(x)) popN++; });
+      // 7. хіти та новинки — завжди
+      var hitN = 0; hits.forEach(function (x) { if (hitN < (sum >= FREE ? 6 : 4) && take(x)) hitN++; });
       if (!out.length || !box.isConnected) { box.innerHTML = ''; if (box.parentNode) box.parentNode.classList.remove('tls-hasrec'); return; }
-      drawRow(box, fitMode ? T.sgH : T.recH, out.slice(0, 18));
+      drawRow(box, fitMode ? T.sgH : T.recH, out.slice(0, 20));
       if (box.parentNode) box.parentNode.classList.add('tls-hasrec');
     }).catch(function () {});
   }
