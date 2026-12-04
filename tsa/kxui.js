@@ -1,6 +1,21 @@
 /* techlight-shop: значки KNIPEX (як на knipex.com) + блок «Запасні частини» на сторінці товару.
    Дані — window.TLKX = { ic: {id: [png dataURI, UA, RU]}, m: {hash(alias): ['ids.via.dots', 'spIdx.via.dots']}, sp: [[alias, UA, RU, thumb]], legend: '/blog/...' } */
 (function () {
+  function isProduct() { return !!document.querySelector('.product__section--header, .product-card--main, h1.product-title, [itemtype*="schema.org/Product"]'); }
+  function boot() {
+    if (window.TLKX) return main();
+    if (!isProduct()) return;
+    var K = 'tlkx_v1', c = null;
+    try { c = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {}
+    if (c && Date.now() - c.t < 6 * 3600e3) { window.TLKX = c.d; return main(); }
+    fetch('/znachky-knipex/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/<script type="application\/json" id="tlkx-data">([\s\S]*?)<\/script>/); if (!m) return;
+      window.TLKX = JSON.parse(m[1]); try { sessionStorage.setItem(K, JSON.stringify({ t: Date.now(), d: window.TLKX })); } catch (e) {}
+      main();
+    }).catch(function () {});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+  function main() {
   var D = window.TLKX; if (!D) return;
   var RU = /^\/ru(\/|$)/.test(location.pathname);
   var alias = location.pathname.replace(/^\/ru\//, '/').replace(/^\/|\/$/g, '');
@@ -68,5 +83,6 @@
     }
     return true;
   }
-  if (!run()) document.addEventListener('DOMContentLoaded', run);
+  run();
+  }
 })();
