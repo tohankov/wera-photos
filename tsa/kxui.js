@@ -110,7 +110,7 @@
   function compat() {
     var VT = D.vt, h1 = document.querySelector('h1'); if (!VT || !h1) return;
     var am = h1.textContent.match(/KNIPEX\s+(\d{2}(?:\s+[0-9A-Z-]+)+)\s*$/i), art = am ? am[1].replace(/\s+/g, ' ').trim() : ''; if (!art) return;
-    var all = Object.keys(VT.a), PL = /^97 43 (200( A)?|05|06)$/, DIE = /^97 49 \d\d$/, MC = /^97 33 0\d$/, MD = /^97 39 \d\d$/;
+    var all = Object.keys(VT.a), PL = /^97 43 (200( A)?|05|06)$/, DIE = /^97 49 [0-8]\d$/, MC = /^97 33 0\d$/, MD = /^97 39 \d\d$/;
     var R = [
       [PL, 'mx', DIE, ['Змінні плашки обпресування', 'Сменные плашки опрессовки']],
       [MC, 'mx', MD, ['Змінні плашки для магазину', 'Сменные плашки для магазина']],
