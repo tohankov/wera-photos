@@ -7,14 +7,18 @@
   // фото: [файл 240×240, background-size, background-position]
   var H = '240x240l80nn0/', HS = '165%', HP = '100% 52%', SS = '280%', SP = '0% 48%';
   var PH = {
+    'однокомпонентні': [IM + '28/' + H + '16407952893977.webp', HS, HP],
     'пластикові': [IM + '28/' + H + '16407952893977.webp', HS, HP],
+    'діелектричні багатокомпонентні': [IM + '5/' + H + '99246719421986.webp', HS, HP],
+    'діелектричні однокомпонентні': [IM + '9/' + H + '95330167890957.webp', HS, HP],
+    'чорна (фосфатована)': [IM + '28/' + H + '16407952893977.webp', SS, SP],
     'багатокомпонентні': [IM + '32/' + H + '66866322647928.webp', HS, HP],
     'діелектричні vde': [IM + '5/' + H + '99246719421986.webp', HS, HP],
     'діелектричні vde, занурювальні': [IM + '9/' + H + '95330167890957.webp', HS, HP],
     'чорна атраментована': [IM + '28/' + H + '16407952893977.webp', SS, SP],
     'хромована': [IM + '36/' + H + '27176387112339.webp', SS, SP]
   };
-  var RU2UA = { 'пластиковые': 'пластикові', 'многокомпонентные': 'багатокомпонентні', 'двухкомпонентные': 'двокомпонентні', 'диэлектрические vde': 'діелектричні vde', 'диэлектрические vde, окунанием': 'діелектричні vde, занурювальні', 'черная атраментированная': 'чорна атраментована', 'хромированная': 'хромована', 'vde 1000 в': 'vde 1000 в', 'крепление страховки': 'кріплення страховки', 'для мягкой проволоки': "для м'якого дроту", 'с возвратной пружиной': 'з пружиною розкриття' };
+  var RU2UA = { 'однокомпонентные': 'однокомпонентні', 'диэлектрические многокомпонентные': 'діелектричні багатокомпонентні', 'диэлектрические однокомпонентные': 'діелектричні однокомпонентні', 'чёрная (фосфатированная)': 'чорна (фосфатована)', 'черная (фосфатированная)': 'чорна (фосфатована)', 'пластиковые': 'пластикові', 'многокомпонентные': 'багатокомпонентні', 'двухкомпонентные': 'двокомпонентні', 'диэлектрические vde': 'діелектричні vde', 'диэлектрические vde, окунанием': 'діелектричні vde, занурювальні', 'черная атраментированная': 'чорна атраментована', 'хромированная': 'хромована', 'vde 1000 в': 'vde 1000 в', 'крепление страховки': 'кріплення страховки', 'для мягкой проволоки': "для м'якого дроту", 'с возвратной пружиной': 'з пружиною розкриття' };
   function sv(p) { return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">' + p + '</svg>'; }
   var IC = {
     'vde 1000 в': sv('<rect x="2" y="2" width="20" height="20" rx="4" fill="#ffd500"/><path d="M13.5 3.5 7 13h4.5l-1.5 7.5L17 10.5h-4.6z" fill="#e30613"/>'),
@@ -34,19 +38,27 @@
     '.kxf-ph .kxf-a{display:flex!important;flex-direction:column;align-items:stretch;height:100%;box-sizing:border-box;border:1px solid #e2e2e2!important;border-radius:6px;padding:4px 4px 5px!important;background:#fff;text-decoration:none;transition:border-color .15s,box-shadow .15s}' +
     '.kxf-ph .kxf-a:hover{border-color:#bbb!important;box-shadow:0 1px 4px rgba(0,0,0,.08)}' +
     '.kxf-ph .kxf-a.kxf-on{border-color:#e30613!important;box-shadow:0 0 0 1px #e30613 inset}' +
-    '.kxf-ph .kxf-a .checkbox,.kxf-ph .filter-item__checkbox,.kxf-chip .kxf-a .checkbox,.kxf-chip .filter-item__checkbox{display:none!important}' +
+    '.kxf-ph .kxf-a .checkbox,.kxf-ph .filter-item__checkbox,.kxf-chip .kxf-a .checkbox,.kxf-chip .filter-item__checkbox,.kxf-ic .kxf-a .checkbox,.kxf-ic .filter-item__checkbox{display:none!important}' +
     '.kxf-ph .kxf-img{display:block;height:52px;border-radius:4px;background-color:#fff;background-repeat:no-repeat;margin-bottom:4px}' +
-    '.kxf-ph .kxf-a .label,.kxf-ph .filter-item__text{display:block!important;padding:0!important;margin:0!important;font-size:12px;line-height:1.2;text-align:center;color:#222;word-break:normal!important;overflow-wrap:normal!important;hyphens:manual!important}' +
-    '.kxf-ph .filter-title,.kxf-ph .filter-item__title{word-break:normal!important;overflow-wrap:normal!important;font-size:12px!important}' +
+    '.kxf-ph .kxf-a .label,.kxf-ph .filter-item__text{display:block!important;padding:0!important;margin:0!important;font-size:12px;line-height:1.2;text-align:center;color:#222;word-break:normal!important;overflow-wrap:break-word!important;hyphens:manual!important;min-width:0;max-width:100%}' +
+    '.kxf-ph .filter-title,.kxf-ph .filter-item__title{display:inline;word-break:normal!important;overflow-wrap:break-word!important;hyphens:manual!important;font-size:12px!important}' +
+    '.kxf-ph .kxf-a{min-width:0;overflow:hidden}' +
     '.kxf-ph .filter-count,.kxf-ph .filter-item__quantity{display:block;margin:1px 0 0!important;top:0!important;font-size:11px!important;line-height:1.1;color:#999}' +
     '.kxf-ph .kxf-a.kxf-on .label,.kxf-ph .kxf-a.kxf-on .filter-item__text,.kxf-ph .kxf-a.kxf-on .filter-item__title{color:#e30613}' +
-    '.kxf-chip .kxf-l{display:flex!important;flex-wrap:wrap;gap:5px}' +
+    '.kxf-chip .kxf-l,.kxf-ic .kxf-l{display:flex!important;flex-wrap:wrap;gap:5px}' +
     '.kxf-chip .kxf-a{display:inline-flex!important;align-items:center;border:1px solid #d6d6d6!important;border-radius:15px;padding:3px 9px!important;background:#fff;text-decoration:none;white-space:nowrap;transition:border-color .15s,background .15s}' +
     '.kxf-chip .kxf-a:hover{border-color:#e30613!important}' +
     '.kxf-chip .kxf-a .label,.kxf-chip .filter-item__text{padding:0!important;margin:0!important;font-size:13.5px;color:#222}' +
     '.kxf-chip .kxf-a.kxf-on{background:#e30613;border-color:#e30613!important}' +
     '.kxf-chip .kxf-a.kxf-on *{color:#fff!important}' +
-    '.kxf-ic .kxf-i{display:inline-flex;vertical-align:middle;margin:-3px 6px 0 0}' +
+    '.kxf-ic .kxf-a{display:inline-flex!important;align-items:center;gap:6px;max-width:100%;box-sizing:border-box;border:1px solid #d6d6d6!important;border-radius:8px;padding:4px 10px 4px 5px!important;background:#fff;text-decoration:none;transition:border-color .15s,background .15s}' +
+    '.kxf-ic .kxf-a:hover{border-color:#e30613!important}' +
+    '.kxf-ic .kxf-a.kxf-on{border-color:#e30613!important;box-shadow:0 0 0 1px #e30613 inset}' +
+    '.kxf-ic .kxf-a.kxf-on .filter-title,.kxf-ic .kxf-a.kxf-on .filter-item__title{color:#e30613}' +
+    '.kxf-ic .kxf-a .label,.kxf-ic .filter-item__text{display:inline-flex!important;align-items:center;gap:6px;padding:0!important;margin:0!important;font-size:13.5px;line-height:1.2;color:#222}' +
+    '.kxf-ic .kxf-a .label:before,.kxf-ic .kxf-a .label:after{display:none!important}' +
+    '.kxf-ic .kxf-i{display:inline-flex;flex:0 0 22px;width:22px;height:22px;margin:0}' +
+    '.kxf-ic .filter-count,.kxf-ic .filter-item__quantity{top:0!important;margin-left:-3px}' +
     '.kxf .kxf-a.kxf-off{opacity:.4}' +
     '.kxf .kxf-a.kxf-off .kxf-img{filter:grayscale(1)}';
   function key(t) { t = String(t || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’ʼ`]/g, "'"); return RU2UA[t] || t; }
@@ -74,6 +86,8 @@
         a.classList.add('kxf-a'); state(a);
         var t = a.querySelector('.filter-title, .filter-item__title'); if (!t) return;
         var v = key(t.textContent);
+        // м'який перенос у довгих словах (Багато-компонентні, Много-компонентные)
+        if (k === 'ph' && t.firstChild && t.firstChild.nodeType === 3) t.firstChild.nodeValue = t.firstChild.nodeValue.replace(/([А-Яа-яІіЇїЄє]{3,})(компонентн)/g, '$1\u00AD$2').replace(/([А-Яа-яІіЇїЄє]{3,})(фосфат)/g, '$1\u00AD$2');
         if (k === 'ph') {
           var ph = PH[v];
           var im = document.createElement('span'); im.className = 'kxf-img';
