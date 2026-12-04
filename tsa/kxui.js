@@ -148,7 +148,7 @@
     if (oldT) {
       var hd = [].slice.call(oldT.querySelectorAll('thead th')).map(function (x) { return x.textContent.trim(); }), iF = hd.findIndex(function (x) { return /Особлив|Особенн/.test(x); }), iW = hd.findIndex(function (x) { return /Вага|Вес/.test(x); });
       [].slice.call(oldT.querySelectorAll('tbody tr')).forEach(function (tr) {
-        var a0 = tr.cells[0].textContent.trim(); if (!a0 || have[a0] || !/^77 /.test(a0) === !/^77 /.test(art)) return;
+        var a0 = tr.cells[0].textContent.trim(); if (!a0 || have[a0] || a0.slice(0, 2) !== art.slice(0, 2)) return;
         var lk = tr.cells[0].querySelector('a'), al = lk ? decodeURIComponent(lk.getAttribute('href').replace(/^https?:\/\/[^/]+/, '').replace(/^\/ru\//, '/').replace(/^\/|\/$/g, '')) : alias;
         var f = iF >= 0 ? tr.cells[iF].textContent.trim() : '', ln = (f.match(/(\d+)\s*мм/) || [])[1] || '';
         var row = [a0, al]; cols.forEach(function (c, ci) { row.push(ci === 0 ? ln : ci === 1 ? f.replace(/^(ESD\s*)?\d+\s*мм,?\s*/, '') : (/Вага|Вес/.test(c[0][0]) && iW >= 0 ? (tr.cells[iW].textContent.match(/\d+/) || [''])[0] : '')); });
