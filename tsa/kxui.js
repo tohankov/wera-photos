@@ -47,13 +47,16 @@
     '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function link(a) { return (RU ? '/ru/' : '/') + a + '/'; }
+  // ціна і актуальне головне фото — зі сторінки товару (фото після заміни галерей змінюються)
   function price(a, el) {
-    var k = 'kxp_' + a;
-    try { var c = sessionStorage.getItem(k); if (c) { el.textContent = c; return; } } catch (e) {}
+    var k = 'kxp2_' + a, im = el.closest('li') && el.closest('li').querySelector('img');
+    function put(v) { if (v.p) el.textContent = v.p; if (im && v.i) { im.style.visibility = ''; im.src = v.i; } }
+    try { var c = JSON.parse(sessionStorage.getItem(k) || 'null'); if (c) { put(c); return; } } catch (e) {}
     fetch(link(a), { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
       var m = t.match(/itemprop="price"[^>]*content="([\d.]+)"/) || t.match(/content="([\d.]+)"[^>]*itemprop="price"/);
-      if (!m) return; var v = Math.round(+m[1]).toLocaleString('uk-UA') + ' грн'; el.textContent = v;
-      try { sessionStorage.setItem(k, v); } catch (e) {}
+      var g = t.match(/property="og:image"[^>]*content="([^"]+)"/) || t.match(/content="([^"]+)"[^>]*property="og:image"/);
+      var v = { p: m ? Math.round(+m[1]).toLocaleString('uk-UA') + ' грн' : '', i: g ? g[1].replace(/^https?:\/\/[^/]+/, '').replace(/\/\d+x\d+[a-z0-9]*\//, '/240x240l80nn0/') : '' };
+      put(v); try { sessionStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
     }).catch(function () {});
   }
   function run() {
@@ -73,7 +76,7 @@
     if (sp.length) {
       var lab = (RU ? 'Запчасти' : 'Запчастини'), list = '<ul>' + sp.map(function (x) {
         var a = x[0];
-        return '<li>' + (x[3] ? '<img src="' + x[3] + '" alt="" loading="lazy">' : '') + '<div><a href="' + link(a) + '">' + esc(RU ? x[2] : x[1]) + '</a><b data-kxp="' + esc(a) + '"></b></div></li>';
+        return '<li><img src="' + (x[3] || '') + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' + '<div><a href="' + link(a) + '">' + esc(RU ? x[2] : x[1]) + '</a><b data-kxp="' + esc(a) + '"></b></div></li>';
       }).join('') + '</ul>';
       var nav = document.querySelector('nav.product-heading__nav'), g = nav && nav.closest('.product__group--tabs'), b;
       if (g && g.querySelector(':scope > .j-product-block__tab')) {
@@ -104,7 +107,7 @@
       function inR(lab) { var m = String(lab).split('мм²')[0]; if (m === String(lab)) return true; var n = nums(m); if (!n.length) return true; return Math.max.apply(0, n) >= lo - 1e-6 && Math.min.apply(0, n) <= hi + 1e-6; }
       c.innerHTML = '<h3>' + (RU ? 'Что обжимает этот инструмент' : 'Що обтискає цей інструмент') + (cr[1] ? '<small>' + esc(cr[1]) + ' мм²</small>' : '') + '</h3>' + cr[0].map(function (k) {
         var t = T[k]; if (!t) return '';
-        return '<div class="kxc-r">' + (t[3] ? '<img src="' + t[3] + '" alt="" loading="lazy">' : '<span class="kxc-ph">🔌</span>') + '<div><div class="kxc-n">' + esc(RU ? t[1] : t[0]) + '</div>' +
+        return '<div class="kxc-r">' + (t[3] ? '<img src="' + t[3] + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<span class="kxc-ph">🔌</span>') + '<div><div class="kxc-n">' + esc(RU ? t[1] : t[0]) + '</div>' +
           (t[2].filter(function (x) { return inR(x[1]); }).length ? '<div class="kxc-ch">' + t[2].filter(function (x) { return inR(x[1]); }).map(function (x) { return '<a href="' + (/^https?:/.test(x[0]) ? x[0] + '" target="_blank" rel="noopener' : link(x[0])) + '">' + esc(x[1]) + '</a>'; }).join('') + '</div>' : '') + '</div></div>';
       }).join('');
       var dsc = document.querySelector('.j-product-description, .product-description');

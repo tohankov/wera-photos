@@ -160,6 +160,15 @@
     return out;
   }
   function listing(u) { var c = cacheGet('L' + u); if (c) return Promise.resolve(c); return html(u).then(function (d) { var r = parseCards(d); cacheSet('L' + u, r); return r; }).catch(function () { return []; }); }
+  // справжні «Хіти продажу» + «Новинки» з вітрини головної (віджет special_offers), через один
+  function hitsNew() {
+    var c = cacheGet('HN'); if (c) return Promise.resolve(c);
+    function blk(r) { return new Promise(function (res) { try { sendAjax((window.GLOBAL && GLOBAL.URI_PREFIX || (RU ? '/ru/' : '/')) + '_widget/special_offers/block/' + r + '/', { token: 'homepage-showcase-default-1', settingsStorage: { type: 'cache', keyPrefix: 'pages/1' } }, function (st, n) { res(st === 'OK' && n && n.html ? parseCards(new DOMParser().parseFromString('<div>' + n.html + '</div>', 'text/html')) : []); }); } catch (e) { res([]); } }); }
+    return Promise.all([blk('hits'), blk('novelties')]).then(function (l) {
+      var out = [], i; for (i = 0; i < Math.max(l[0].length, l[1].length); i++) { if (l[0][i]) out.push(l[0][i]); if (l[1][i]) out.push(l[1][i]); }
+      cacheSet('HN', out); return out;
+    });
+  }
   function leafOf(u) {
     var c = cacheGet('B' + u); if (c) return Promise.resolve(c);
     return html(link(u)).then(function (d) {
@@ -262,7 +271,7 @@
       DIR.forEach(function (r) { if (r[0].test(key)) hitR.push(r[1].filter(function (u) { return leaves.indexOf(u) < 0; })); });
       for (j = 0; j < 5; j++) hitR.forEach(function (l) { if (l[j] && dirs.indexOf(l[j]) < 0) dirs.push(l[j]); });
       if (!dirs.length) dirs = DEF_DIR.filter(function (u) { return leaves.indexOf(u) < 0; });
-      return Promise.all([Promise.all(dirs.slice(0, 6).map(function (u) { return listing(link(u)); })), listing(RU ? '/ru/' : '/'), cons ? Promise.all(leaves.slice(0, 3).map(listing)) : []]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1], ls[2]]; });
+      return Promise.all([Promise.all(dirs.slice(0, 6).map(function (u) { return listing(link(u)); })), hitsNew(), cons ? Promise.all(leaves.slice(0, 3).map(listing)) : []]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1], ls[2]]; });
     }).then(function (g) {
       var out = [], used = {};
       function ok(x) { return x && !ex[x.d] && !used[x.d]; }
@@ -345,7 +354,7 @@
       par ? subcats(par).then(function (l) { return Promise.all(l.filter(function (h) { return h !== leaf; }).slice(0, 4).map(listing)); }) : [],
       Promise.all(bestSets(art ? [art] : [], ex).map(setCard)).then(function (l) { return l.filter(Boolean); }),
       Promise.all(dirs.slice(0, 4).map(function (u) { return listing(link(u)); })),
-      listing(RU ? '/ru/' : '/')
+      hitsNew()
     ]).then(function (g) {
       var out = [], used = {};
       function take(x) { if (x && !ex[x.d] && !used[x.d] && !SPARE.test(x.t) && norm(x.u) !== here) { used[x.d] = 1; out.push(x); return 1; } return 0; }
