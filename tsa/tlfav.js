@@ -385,7 +385,7 @@
     var list = document.querySelector('.phones--header .phones__dropdown .phones__list'); if (!list || list.querySelector('.tlp-add')) return;
     var VB = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#7360f2"/><path d="M8.3 6.6c.3-.2.8-.2 1 .1l1.2 1.7c.2.3.2.8-.1 1l-.6.5c.4 1.3 1.6 2.6 2.9 3.1l.5-.6c.3-.3.7-.3 1-.1l1.7 1.2c.3.2.4.7.1 1l-.6.8c-.4.5-1.1.7-1.7.5-2.7-1-4.8-3.1-5.8-5.8-.2-.6 0-1.3.5-1.7z" fill="#fff"/></svg>';
     var TG = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#29a9eb"/><path d="M5.6 11.7l10.9-4.2c.5-.2 1 .1.8.9l-1.9 8.8c-.1.6-.5.8-1 .5l-2.8-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.5 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg>';
-    var ks = list.querySelector('use[href="#icon-ks"], use[*|href="#icon-ks"]'), vf = list.querySelector('use[href="#icon-vodafone"], use[*|href="#icon-vodafone"]');
+    var us = [].slice.call(list.querySelectorAll('use')), uf = function (n) { return us.filter(function (u) { return (u.getAttribute('xlink:href') || u.getAttribute('href')) === n; })[0]; }, ks = uf('#icon-ks'), vf = uf('#icon-vodafone');
     function icon(u) { return u ? u.closest('.phones__item-icon').outerHTML : '<div class="phones__item-icon"></div>'; }
     var em = list.querySelector('.phones__item--email');
     var add = [['+380986273673', '098 627-36-73', icon(ks), 1], ['+380503042533', '050 304-25-33', icon(vf), 0]];
