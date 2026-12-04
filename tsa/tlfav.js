@@ -339,7 +339,7 @@
   var setsDone = 0, xN = 0;
   function setsBlock() {
     if (setsDone || document.querySelector('.tls-sets')) return;
-    var h1 = document.querySelector('h1'), ds = document.querySelector('.j-product-description');
+    var h1 = document.querySelector('h1'), ds = document.querySelector('.j-product-description') || document.querySelector('[itemprop="description"]') || document.querySelector('.product-description');
     if (!h1 || !ds || !document.querySelector('[id^="j-buy-button-widget-"]')) return;
     var am = h1.textContent.match(/KNIPEX\s+(\d{2}(?:\s+[0-9A-Z-]+)+)\s*$/i), art = am ? am[1].replace(/\s+/g, ' ').trim() : '';
     if (!art) { var ak = (document.body.innerText.match(/Артикул:\s*([0-9]{2}(?: [0-9A-Z]+)+)/) || [])[1]; art = ak || ''; }
