@@ -32,7 +32,7 @@
     '.kxf-ph .kxf-img{display:block;height:52px;border-radius:4px;background-color:#fff;background-repeat:no-repeat;margin-bottom:4px}' +
     '.kxf-ph .label,.kxf-ph .filter-title{word-break:normal!important;overflow-wrap:normal!important;hyphens:manual!important}' +
     '.kxf-ph .label{display:block!important;padding:0!important;font-size:12px;letter-spacing:-.1px;line-height:1.2;text-align:center;color:#222}' +
-    '.kxf-ph .filter-count{margin-left:2px}' +
+    '.kxf-ph .filter-count{display:block;margin:1px 0 0!important;top:0!important;font-size:11px;line-height:1.1;color:#999}' +
     '.kxf-ph .filter-check.__active .label{color:#e30613}' +
     '.kxf-chip .filter-lv1{display:flex!important;flex-wrap:wrap;gap:5px;max-height:none!important;overflow:visible!important}' +
     '.kxf-chip .filter-lv1-i{margin:0!important;padding:0!important;list-style:none}' +
