@@ -58,6 +58,7 @@
     '.tls-sets{margin:22px 0!important;border:1px solid #e3e7ea;border-left:4px solid #1f5fa8;border-radius:10px;padding:14px 16px;background:#f7f9fa;clear:both}.tls-sets .tls-sets-h{font:700 17px/1.3 "Roboto Condensed",Arial,sans-serif;color:#1a1a1a;margin:0 0 12px;display:flex;align-items:center;gap:8px}.tls-sets .tls-sc{display:inline-block!important;width:auto!important;min-width:22px;height:22px;line-height:22px;border-radius:11px;background:#1f5fa8;color:#fff;font:700 12px/22px Arial,sans-serif;text-align:center;padding:0 7px;font-style:normal}' +
     '.tls-sets .tls-sets-g{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:0;padding:0}.tls-sets a.tls-set{display:flex!important;gap:12px;align-items:center;background:#fff;border:1px solid #e3e7ea;border-radius:8px;padding:8px 10px;text-decoration:none!important;color:#1a1a1a!important;transition:border-color .15s,box-shadow .15s;min-width:0}.tls-sets a.tls-set:hover{border-color:#e30613;box-shadow:0 2px 8px rgba(0,0,0,.06)}' +
     '.tls-sets .tls-si{width:72px;height:72px;flex:0 0 72px;display:flex;align-items:center;justify-content:center;background:#fff}.tls-sets .tls-si img{max-width:72px!important;max-height:72px!important;width:auto!important;height:auto!important;margin:0!important;display:block}.tls-sets .tls-sd{display:block;min-width:0;flex:1}.tls-sets .tls-sn{font:500 14px/1.3 Arial,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0}.tls-sets a.tls-set:hover .tls-sn{color:#e30613}.tls-sets .tls-sa{font-size:12px;color:#6b7780;margin:3px 0 0}.tls-sets .tls-sp{font:700 15px/1.2 "Roboto Condensed",Arial,sans-serif;color:#e30613;margin:4px 0 0}.tls-sets a.tls-set.tls-hid{display:none!important}.tls-sets .tls-more{display:block;margin:12px auto 0;background:#fff;border:1px solid #1f5fa8;color:#1f5fa8;border-radius:6px;padding:8px 16px;font:600 14px/1 Arial,sans-serif;cursor:pointer}.tls-sets .tls-more:hover{background:#1f5fa8;color:#fff}@media (max-width:767px){.tls-sets{padding:12px}.tls-sets .tls-sets-g{grid-template-columns:1fr}}' +
+    '.tls-qk{margin:0 0 14px!important}.tls-qkb{display:block;width:100%;margin:-4px 0 16px;padding:10px 12px;border:1px dashed #1f5fa8;border-radius:8px;background:#f4f8fc;color:#1f5fa8;font:600 14px/1.3 inherit;cursor:pointer}.tls-qkb:hover{border-color:#e30613;color:#e30613}' +
     '.tls-also{margin:0 0 30px}.tls-also .tls-sg{margin:12px 0 0}.tls-also .tls-c{flex-basis:178px;padding:10px}.tls-also .tls-c img{height:140px}.tls-also .tls-l span{font-size:13.5px;min-height:53px}.tls-also .tls-c b{font-size:16px}@media (max-width:767px){.tls-also .tls-c{flex-basis:150px}.tls-also .tls-c img{height:115px}}' +
     '.tls-hf{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#2bbf3c;color:#fff;margin-left:6px;vertical-align:middle;flex:0 0 24px}.tls-hf svg{width:15px;height:15px}.header__button--cart .tls-hf{position:absolute;left:4px;bottom:14px;width:18px;height:18px;margin:0;pointer-events:none}.header__button--cart .tls-hf svg{width:12px;height:12px}@media (max-width:767px){.tlf-head .tlf-n{top:14px}}' +
     '.j-site-menu>.site-menu__item+.site-menu__item{margin-left:14px!important}.tls-hasrec > .j-cart-additional{display:none!important}.tls-rec{margin-top:6px}.tls-clr{display:block;margin:-4px 0 10px auto;background:none;border:0;color:#7a868c;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:2px 0}.tls-clr:hover{color:#e30613}section.order .tls-rec.tls-co2{padding:12px 16px 4px;border-top:1px solid #eee;box-sizing:border-box}.tls-rec.tls-co2{width:0;min-width:100%;max-width:100%}' +
@@ -267,6 +268,7 @@
     var arts = cp.map(function (e) { return String(e.article || '').trim(); }).filter(Boolean);
     var fitMode = sum >= FIT_FROM && sum < FREE, gap = FREE - sum, leaves = [], parents = [];
     var cons = cp.some(function (e) { return CONS.test(e.title || ''); });
+    var crimp = cp.some(function (e) { return /обпрес|опрес|обтиск|обжим|плашк|crimp/i.test(e.title || ''); });
     Promise.all([
       Promise.all(ids.slice(0, 5).map(accOf)),
       Promise.all(seeds.slice(0, 5).map(leafOf)),
@@ -288,9 +290,12 @@
       var cnt = {}, first = {}, accAll = [], k = 0;
       g[0].forEach(function (l) { l.forEach(function (x) { if (!cnt[x.d]) { cnt[x.d] = 0; first[x.d] = k++; accAll.push(x); } cnt[x.d]++; }); });
       accAll.sort(function (a, b) { return cnt[b.d] - cnt[a.d] || first[a.d] - first[b.d]; });
-      var accN = 0; accAll.forEach(function (x) { if (accN < 5 && !SPARE.test(x.t) && take(x)) accN++; });
+      // аксесуари того ж виду, що вже в кошику (плашка → інші плашки) — не більше 1, щоб ряд не складався з одного виду
+      var accN = 0, accSame = 0; accAll.forEach(function (x) { if (accN >= 5 || SPARE.test(x.t)) return; var same = !!fams[fam(x.t)]; if (same && accSame >= 1) return; if (take(x)) { accN++; if (same) accSame++; } });
       // 2. витратні матеріали (наконечники, гільзи…) — інші розміри / види з того ж розділу
       var cs = []; (g[4] || []).forEach(function (l) { l.forEach(function (x) { if (CONS.test(x.t) && cs.indexOf(x) < 0) cs.push(x); }); });
+      // кліщі / плашка для обпресування в кошику → наконечники й гільзи, які ними обтискають (з розділів «інший напрям»)
+      if (crimp) { var cm; for (cm = 0; cm < 8; cm++) (g[2] || []).forEach(function (l) { var x = l[cm]; if (x && CONS.test(x.t) && cs.indexOf(x) < 0) cs.push(x); }); }
       var csN = 0; cs.forEach(function (x) { if (csN < 4 && take(x)) csN++; });
       var pop = [], pk = {}, m;
       for (m = 0; m < 6; m++) g[2].forEach(function (l) { var x = l[m]; if (x && !pk[x.d] && !fams[fam(x.t)] && !SPARE.test(x.t)) { pk[x.d] = 1; pop.push(x); } });
@@ -513,6 +518,26 @@
       if (sg) sg.remove();
     });
   }
+  // «Замовити швидко»: та сама смуга безкоштовної доставки по ціні товару + кнопка «у кошик і підібрати ще»
+  function quickBar() {
+    var p = document.querySelector('#checkout-quick'); if (!p || p.offsetHeight < 50) return 0;
+    var body = p.querySelector('.popup-body'); if (!body || body.querySelector('.tls-bar')) return 1;
+    var pm = document.querySelector('meta[itemprop=price]'), pr = pm ? Math.round(+pm.content) : 0; if (!pr) return 1;
+    var w = document.createElement('div'); w.innerHTML = shipBar(pr); var nb = w.firstChild; nb.classList.add('tls-qk');
+    body.insertBefore(nb, body.firstChild);
+    var buy = document.querySelector('.product__section--order .j-buy-button-add, .product-card--main .j-buy-button-add');
+    if (pr < FREE && buy) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tls-qkb';
+      b.textContent = RU ? 'Добавить в корзину и подобрать товары до бесплатной доставки' : 'Додати в кошик і підібрати товари до безкоштовної доставки';
+      b.onclick = function () { try { Modal.close(); } catch (e) {} setTimeout(function () { buy.click(); }, 150); };
+      nb.after(b);
+    }
+    return 1;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a, button'); if (!a || !/Замовити швидко|Заказать быстро|Купить в 1 клик|Купити в 1 клік/i.test(a.textContent)) return;
+    var n = 0, t = setInterval(function () { if (quickBar() || ++n > 20) clearInterval(t); }, 150);
+  }, true);
   // оформлення замовлення: смуга під «Доставка» і замість «уточнюється»
   function checkoutSuggest(sum) {
     if (!/\/checkout\//.test(location.pathname)) return;
