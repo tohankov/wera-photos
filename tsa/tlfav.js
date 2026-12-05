@@ -260,6 +260,31 @@
   var CONS = /наконечн|гільз|гильз|з'єднувач|соединит|клем|ізолятор|изолятор/i;
   var SPARE = /запасн|змінн|сменн|ремкомплект|лезо|лезв/i;
   function fam(t) { return (t || '').toLowerCase().replace(/[^a-zа-яіїєґё\s-]/g, ' ').trim().split(/\s+/)[0] || ''; }
+  // дані «що обтискає» (ті самі, що в блоці на сторінці товару): інструмент → типи наконечників/гільз → товари
+  function tlkx() {
+    try { var c = JSON.parse(sessionStorage.getItem('tlkx_v4') || 'null'); if (c && c.d && c.d.cr) return Promise.resolve(c.d); } catch (e) {}
+    return fetch('/znachky-knipex/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/<script type="application\/json" id="tlkx-data">([\s\S]*?)<\/script>/); return m ? JSON.parse(m[1]) : null;
+    }).catch(function () { return null; });
+  }
+  function prodCard(slug) {
+    var c = cacheGet('P' + slug + (RU ? 'r' : '')); if (c) return Promise.resolve(c.d ? c : null);
+    return html(link('/' + slug + '/')).then(function (d) {
+      var b = d.querySelector('[id^="j-buy-button-widget-"]'), h = d.querySelector('h1'), pm = d.querySelector('meta[itemprop=price]'), im = d.querySelector('meta[property="og:image"]');
+      var r = b && h && pm && +pm.content ? { d: b.id.slice(20), u: '/' + slug + '/', t: h.textContent.replace(/\s+/g, ' ').trim(), i: im ? im.content.replace(/^https?:\/\/[^/]+/, '').replace(/\/\d+x\d+l\d+(mc|nn)\d\//, '/480x480l85nn0/') : '', n: Math.round(+pm.content) } : {};
+      cacheSet('P' + slug + (RU ? 'r' : ''), r); return r.d ? r : null;
+    }).catch(function () { return null; });
+  }
+  function crimpPicks(seeds) {
+    return tlkx().then(function (D) {
+      if (!D || !D.cr) return [];
+      var lists = [];
+      seeds.forEach(function (u) { var r = D.cr.m[String(u).replace(/^\/(ru\/)?|\/$/g, '')]; if (r) r[0].forEach(function (c) { var t = D.cr.t[c]; if (t && t[2] && t[2].length) lists.push(t[2].filter(function (x) { return !/^https?:/.test(x[0]); })); }); });
+      var pick = [], i, j;
+      for (i = 0; i < 4; i++) for (j = 0; j < lists.length; j++) { var l = lists[j], x = l[Math.min(l.length - 1, Math.floor(l.length / 2) + (i % 2 ? -1 : 1) * Math.ceil(i / 2))]; if (x && pick.indexOf(x[0]) < 0) pick.push(x[0]); }
+      return Promise.all(pick.slice(0, 8).map(prodCard)).then(function (l) { return l.filter(Boolean); });
+    });
+  }
   // один розумний ряд: аксесуари (спільні першими) → набір → під суму до безкоштовної → популярне з інших груп → хіти
   function recommend(seeds, cp, box, sum) {
     var ids = cp.map(function (e) { return String(e.id); }), ex = {}, fams = {};
@@ -272,14 +297,15 @@
     Promise.all([
       Promise.all(ids.slice(0, 5).map(accOf)),
       Promise.all(seeds.slice(0, 5).map(leafOf)),
-      Promise.all(bestSets(arts, ex).map(setCard)).then(function (l) { return l.filter(Boolean).sort(function (a, b) { return a.n - b.n; }); })
+      Promise.all(bestSets(arts, ex).map(setCard)).then(function (l) { return l.filter(Boolean).sort(function (a, b) { return a.n - b.n; }); }),
+      crimp ? crimpPicks(seeds) : []
     ]).then(function (rs) {
       rs[1].forEach(function (l) { if (l[0] && leaves.indexOf(l[0]) < 0) leaves.push(l[0]); if (l[1] && parents.indexOf(l[1]) < 0) parents.push(l[1]); });
       var key = leaves.concat(parents).join(' ') + ' ' + seeds.join(' '), dirs = [], hitR = [], j;
       DIR.forEach(function (r) { if (r[0].test(key)) hitR.push(r[1].filter(function (u) { return leaves.indexOf(u) < 0; })); });
       for (j = 0; j < 5; j++) hitR.forEach(function (l) { if (l[j] && dirs.indexOf(l[j]) < 0) dirs.push(l[j]); });
       if (!dirs.length) dirs = DEF_DIR.filter(function (u) { return leaves.indexOf(u) < 0; });
-      return Promise.all([Promise.all(dirs.slice(0, 6).map(function (u) { return listing(link(u)); })), hitsNew(), cons ? Promise.all(leaves.slice(0, 3).map(listing)) : []]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1], ls[2]]; });
+      return Promise.all([Promise.all(dirs.slice(0, 6).map(function (u) { return listing(link(u)); })), hitsNew(), cons ? Promise.all(leaves.slice(0, 3).map(listing)) : []]).then(function (ls) { return [rs[0], rs[2], ls[0], ls[1], ls[2], rs[3]]; });
     }).then(function (g) {
       var out = [], used = {};
       function ok(x) { return x && !ex[x.d] && !used[x.d]; }
@@ -293,10 +319,11 @@
       // аксесуари того ж виду, що вже в кошику (плашка → інші плашки) — не більше 1, щоб ряд не складався з одного виду
       var accN = 0, accSame = 0; accAll.forEach(function (x) { if (accN >= 5 || SPARE.test(x.t)) return; var same = !!fams[fam(x.t)]; if (same && accSame >= 1) return; if (take(x)) { accN++; if (same) accSame++; } });
       // 2. витратні матеріали (наконечники, гільзи…) — інші розміри / види з того ж розділу
-      var cs = []; (g[4] || []).forEach(function (l) { l.forEach(function (x) { if (CONS.test(x.t) && cs.indexOf(x) < 0) cs.push(x); }); });
+      // наконечники/гільзи саме тих типів, які обтискає інструмент із кошика — першими
+      var cs = (g[5] || []).slice(); (g[4] || []).forEach(function (l) { l.forEach(function (x) { if (CONS.test(x.t) && cs.indexOf(x) < 0) cs.push(x); }); });
       // кліщі / плашка для обпресування в кошику → наконечники й гільзи, які ними обтискають (з розділів «інший напрям»)
       if (crimp) { var cm; for (cm = 0; cm < 8; cm++) (g[2] || []).forEach(function (l) { var x = l[cm]; if (x && CONS.test(x.t) && cs.indexOf(x) < 0) cs.push(x); }); }
-      var csN = 0; cs.forEach(function (x) { if (csN < 4 && take(x)) csN++; });
+      var csN = 0, csMax = g[5] && g[5].length ? 6 : 4; cs.forEach(function (x) { if (csN < csMax && take(x)) csN++; });
       var pop = [], pk = {}, m;
       for (m = 0; m < 6; m++) g[2].forEach(function (l) { var x = l[m]; if (x && !pk[x.d] && !fams[fam(x.t)] && !SPARE.test(x.t)) { pk[x.d] = 1; pop.push(x); } });
       var hits = g[3].filter(function (x) { return !fams[fam(x.t)] && !SPARE.test(x.t); });
