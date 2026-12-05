@@ -113,7 +113,11 @@
     var si = -1; D.sp.forEach(function (x, i) { if (si < 0 && String(x[0]).replace(/^\/|\/$/g, '') === alias) si = i; });
     if (si < 0) return;
     var list = Object.keys(VT.a).filter(function (a) { var r = D.m[hh(VT.a[a][1])]; return r && sp2(r[1]).indexOf(String(si)) >= 0; })
-      .sort(function (a, b) { return a.localeCompare(b, 'uk', { numeric: true }); });
+      ;
+    // «86/87 … 180 мм» у назві запчастини: KNIPEX — для кліщів-ключів 86 і Cobra® 87 цієї довжини (крім 87 2X)
+    var ml = String(D.sp[si][1]).match(/86\/87[^0-9]*(\d{3})/);
+    if (ml) Object.keys(VT.a).forEach(function (a) { var m = a.match(/^(86|87) (\d\d) (\d{3})( |$)/); if (m && m[3] === ml[1] && m[2] !== '09' && !(m[1] === '87' && m[2][0] === '2') && list.indexOf(a) < 0) list.push(a); });
+    list.sort(function (a, b) { return a.localeCompare(b, 'uk', { numeric: true }); });
     if (!list.length) return;
     HD.ft = RU ? 'Подходит к инструментам' : 'Підходить до інструментів';
     addItems('ft', list.map(function (a) { return { u: link(VT.a[a][1]), t: 'KNIPEX ' + a, i: '', kxp: VT.a[a][1], kt: 1 }; }));
