@@ -5,7 +5,7 @@
   function boot() {
     if (window.TLKX) return main();
     if (!isProduct()) return;
-    var K = 'tlkx_v3', c = null;
+    var K = 'tlkx_v4', c = null;
     try { c = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {}
     if (c && Date.now() - c.t < 6 * 3600e3) { window.TLKX = c.d; return main(); }
     fetch('/znachky-knipex/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
