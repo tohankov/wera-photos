@@ -2,8 +2,8 @@
 (function () {
   var IM = '/content/images/';
   // параметр -> вигляд
-  var KIND = { rukojatki: 'ph', poverkhnia: 'ph', dovzhyna: 'chip', rizhe_drit: 'chip', osoblyvosti: 'ic', zakhvat_trub: 'chip', obtyskaie: 'ph', pereriz: 'chip', rizhe_kabel: 'chip', profil: 'chip', rozmir_kliucha: 'chip', kvadrat: 'chip', typ_kilets: 'ic', d_kiltsia: 'chip', kinchyky_kilets: 'chip', forma_pintseta: 'chip', kinchyky_pintseta: 'chip', material: 'chip' };
-  var FID = { 6598: 'rukojatki', 6599: 'dovzhyna', 6600: 'poverkhnia', 6601: 'rizhe_drit', 6602: 'osoblyvosti', 6603: 'zakhvat_trub', 6604: 'obtyskaie', 6605: 'pereriz', 6606: 'rizhe_kabel', 6607: 'profil', 6608: 'rozmir_kliucha', 6609: 'kvadrat', 6610: 'typ_kilets', 6611: 'd_kiltsia', 6612: 'kinchyky_kilets', 6613: 'forma_pintseta', 6614: 'kinchyky_pintseta', 6615: 'material' };
+  var KIND = { rukojatki: 'ph', poverkhnia: 'ph', dovzhyna: 'chip', rizhe_drit: 'chip', osoblyvosti: 'ic', zakhvat_trub: 'chip', obtyskaie: 'ph', pereriz: 'chip', rizhe_kabel: 'chip', profil: 'chip', rozmir_kliucha: 'chip', kvadrat: 'chip', typ_kilets: 'ic', d_kiltsia: 'chip', kinchyky_kilets: 'chip', forma_pintseta: 'chip', kinchyky_pintseta: 'chip', material: 'chip', zakhvat_haiok: 'chip', rizhe_kabel_d: 'chip', rizhe_miakyi: 'chip', zachyst_d: 'chip' };
+  var FID = { 6598: 'rukojatki', 6599: 'dovzhyna', 6600: 'poverkhnia', 6601: 'rizhe_drit', 6602: 'osoblyvosti', 6603: 'zakhvat_trub', 6604: 'obtyskaie', 6605: 'pereriz', 6606: 'rizhe_kabel', 6607: 'profil', 6608: 'rozmir_kliucha', 6609: 'kvadrat', 6610: 'typ_kilets', 6611: 'd_kiltsia', 6612: 'kinchyky_kilets', 6613: 'forma_pintseta', 6614: 'kinchyky_pintseta', 6615: 'material', 6616: 'zakhvat_haiok', 6617: 'rizhe_kabel_d', 6618: 'rizhe_miakyi', 6619: 'zachyst_d' };
   // фото: [файл 240×240, background-size, background-position]
   var H = '240x240l80nn0/', HS = '165%', HP = '100% 52%', SS = '280%', SP = '0% 48%';
   var PH = {
@@ -129,7 +129,7 @@
     useless();
   }
   // сторінка товару: накопичувальні значення («від 0,5, від 1,0 … від 3,0») показуємо стисло — «до 3,0 мм»
-  var CUM = /^(Ріже дріт|Режет проволоку|Захват труб|Ріже мідний кабель|Режет медный кабель)/, RNG = /^(Діаметр кільця|Диаметр кольца|Переріз проводу|Сечение провода)/;
+  var CUM = /^(Ріже|Режет|Захват)/, RNG = /^(Діаметр кільця|Диаметр кольца|Переріз проводу|Сечение провода|Зачищення кабелю|Зачистка кабеля)/;
   function feats() {
     [].forEach.call(document.querySelectorAll('.product-features__row:not(.kxf-done), .product-feature:not(.kxf-done), tr:not(.kxf-done)'), function (r) {
       var c = r.children; if (c.length < 2) return;
