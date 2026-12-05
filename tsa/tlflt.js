@@ -159,10 +159,31 @@
       r.classList.add('kxf-done');
     });
   }
+  // ПК: бічна панель фільтрів прокручується разом зі сторінкою і зупиняється, коли видно її низ (замість стрибків Хорошопу)
+  function side() {
+    var col = document.querySelector('.catalog__middle-col--left');
+    if (!col || innerWidth < 768) return;
+    if (!document.getElementById('kxf-side')) {
+      var st = document.createElement('style'); st.id = 'kxf-side';
+      st.textContent = '@media (min-width:768px){.j-catalog-sidebar{transform:none!important}.catalog__middle-col--left{position:sticky!important;align-self:flex-start!important}}';
+      document.head.appendChild(st);
+    }
+    col.style.top = Math.min(16, innerHeight - col.offsetHeight - 16) + 'px';
+    if (!col.__kxro && window.ResizeObserver) { col.__kxro = new ResizeObserver(side); col.__kxro.observe(col); }
+  }
+  // телефон: групи фільтрів одразу розгорнуті (кожну — один раз, далі клієнт згортає сам)
+  function openAll() {
+    if (innerWidth >= 768) return;
+    [].forEach.call(document.querySelectorAll('.filter-group.slide-toggle:not(.is-opened):not([data-kxo])'), function (g) {
+      g.setAttribute('data-kxo', '1');
+      var t = g.querySelector('.slide-toggle__trigger'); if (t) t.click();
+    });
+  }
   function go() {
-    feats(); apply();
+    feats(); apply(); side(); openAll();
+    addEventListener('resize', side);
     if (!window.MutationObserver) return;
-    var tm; new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { clearTimeout(tm); tm = setTimeout(function () { apply(); feats(); }, 60); return; } }).observe(document.body, { childList: true, subtree: true });
+    var tm; new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { clearTimeout(tm); tm = setTimeout(function () { apply(); feats(); side(); openAll(); }, 60); return; } }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
