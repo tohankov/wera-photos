@@ -74,6 +74,19 @@
     a.classList.toggle('kxf-on', a.classList.contains('__active') || (li && li.classList.contains('is-active')) || !!a.querySelector('.checkbox.__checked, .checkbox.is-checked'));
     a.classList.toggle('kxf-off', a.classList.contains('__disabled') || (li && /is-disabled|__disabled/.test(li.className)) || (cnt && cnt.textContent.trim() === '0'));
   }
+  // фільтр з одним значенням, яке є у всіх товарів розділу, нічого не відбирає — ховаємо
+  function total() {
+    var m = (document.body.innerText.match(/(?:\s[зи]з?|из)\s+(\d+)\s+товар/) || [])[1];
+    return m ? +m : 0;
+  }
+  function useless() {
+    var N = total(); if (!N) return;
+    [].forEach.call(document.querySelectorAll('.kxf'), function (sec) {
+      var a = sec.querySelectorAll('.kxf-a'); if (a.length !== 1 || a[0].classList.contains('kxf-on')) { sec.style.display = ''; return; }
+      var c = a[0].querySelector('.filter-count, .filter-item__quantity');
+      sec.style.display = c && +c.textContent.trim() >= N ? 'none' : '';
+    });
+  }
   function apply() {
     var secs = document.querySelectorAll('.filter-section.j-filter-section, .filter-group[data-filter-id]');
     [].forEach.call(secs, function (sec) {
@@ -100,6 +113,7 @@
         if (!a.title) a.title = t.textContent.trim();
       });
     });
+    useless();
   }
   // сторінка товару: накопичувальні значення («від 0,5, від 1,0 … від 3,0») показуємо стисло — «до 3,0 мм»
   var CUM = /^(Ріже дріт|Режет проволоку|Захват труб|Ріже мідний кабель|Режет медный кабель)/, RNG = /^(Діаметр кільця|Диаметр кольца|Переріз проводу|Сечение провода)/;
