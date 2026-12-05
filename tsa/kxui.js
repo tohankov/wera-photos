@@ -48,7 +48,8 @@
     '@media (max-width:767px){.kx .kx-row{display:flex!important;flex-wrap:nowrap!important;align-items:baseline;justify-content:space-between;gap:12px}.kx .kx-row dt{flex:0 1 auto!important;max-width:48%}.kx .kx-row dd{text-align:right!important;flex:1 1 auto!important;width:auto!important;min-width:0;margin-left:0!important;overflow-wrap:anywhere}.kx .kx-row>dl>dd{flex:1 1 auto!important;width:auto!important;text-align:right!important}}' +
     '.kxv .kxv-i{white-space:nowrap}.kxv .kxv-i a{border:0!important;display:inline-block;margin:0 2px}.kxv .kxv-i img{height:15px!important;width:auto!important;max-width:none!important;vertical-align:middle;display:inline-block}.kxv th.kxv-h a{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none;border:0!important}.kxv th.kxv-h svg{width:13px;height:13px}.kxv .kxv-p b{color:#e30613;font-weight:700;white-space:nowrap}.kxv-n{font-size:12.5px;color:#6b7780;margin:8px 2px 0}.kxv-n a{color:#1f5fa8}.kxv a.kxv-app{color:#1f5fa8;text-decoration:none;border-bottom:1px dashed #9db8d8!important;line-height:1.35}.kxv a.kxv-app:hover{color:#e30613}' +
     '.kxs h4{margin:4px 0 6px;font:700 13px/1.2 Arial,sans-serif;color:#6b7780;text-transform:uppercase;letter-spacing:.03em;display:none}.kxs.kxs-two h4{display:block}.kxs .kxs-g+.kxs-g h4{margin-top:12px}' +
-    '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}';
+    '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}' +
+    '.kxs-cut li:nth-child(n+6){display:none!important}.kxs-more{display:block;width:100%;margin:6px 0 10px;padding:9px 12px;border:1px solid #d5dde2;border-radius:8px;background:#f6f8f9;color:#1f5fa8;font:600 14px/1.2 inherit;cursor:pointer;text-align:center}.kxs-more:hover{border-color:#e30613;color:#e30613}';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function link(a) { return (RU ? '/ru/' : '/') + a + '/'; }
   // ціна і актуальне головне фото — зі сторінки товару (фото після заміни галерей змінюються)
@@ -65,7 +66,7 @@
     }).catch(function () {});
   }
   // вкладка «Запчастини та аксесуари»: запчастини KNIPEX + товари рідного блоку «Аксесуари» (сам блок ховаємо)
-  var PAN = null, LST = { ft: [], mx: [], cp: [], sp: [], ac: [] }, HD = {}, SEEN = {};
+  var PAN = null, MAXV = 5, OPEN = {}, LST = { ft: [], mx: [], cp: [], sp: [], ac: [] }, HD = {}, SEEN = {};
   function nu(u) { u = String(u || '').replace(/^https?:\/\/[^/]+/, '').replace(/^\/ru\//, '/').replace(/[?#].*$/, ''); try { u = decodeURIComponent(u); } catch (e) {} return u; }
   function label() { var ks = Object.keys(LST).filter(function (k) { return LST[k].length; }); if (ks.length > 1) return RU ? 'Запчасти и аксессуары' : 'Запчастини та аксесуари'; var k = ks[0]; return k === 'sp' ? (RU ? 'Запчасти' : 'Запчастини') : k === 'ac' ? (RU ? 'Аксессуары' : 'Аксесуари') : HD[k] || ''; }
   function panel() {
@@ -100,7 +101,10 @@
     var box = b.querySelector('.kxs-g[data-k="' + k + '"]');
     box.innerHTML = '<h4>' + (k === 'sp' ? (RU ? 'Запасные части' : 'Запасні частини') : k === 'ac' ? (RU ? 'Аксессуары' : 'Аксесуари') : HD[k]) + '</h4><ul>' + LST[k].map(function (x) {
       return '<li><img src="' + esc(x.i) + '" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><a href="' + esc(x.u) + '">' + esc(x.t) + '</a><b' + (x.kxp ? ' data-kxp="' + esc(x.kxp) + '"' : '') + (x.kt ? ' data-kxt="1"' : '') + '>' + esc(x.p || '') + '</b></div></li>';
-    }).join('') + '</ul>';
+    }).join('') + '</ul>' + (LST[k].length > MAXV ? '<button type="button" class="kxs-more">' + (RU ? 'Показать все' : 'Показати всі') + ' (' + LST[k].length + ')</button>' : '');
+    box.classList.toggle('kxs-cut', LST[k].length > MAXV && !OPEN[k]);
+    var mb = box.querySelector('.kxs-more');
+    if (mb) { if (OPEN[k]) mb.textContent = RU ? 'Свернуть' : 'Згорнути'; mb.onclick = function () { OPEN[k] = !OPEN[k]; box.classList.toggle('kxs-cut', !OPEN[k]); mb.textContent = OPEN[k] ? (RU ? 'Свернуть' : 'Згорнути') : (RU ? 'Показать все' : 'Показати всі') + ' (' + LST[k].length + ')'; if (!OPEN[k]) box.scrollIntoView({ block: 'nearest' }); }; }
     b.classList.toggle('kxs-two', Object.keys(LST).filter(function (q) { return LST[q].length; }).length > 1);
     [].slice.call(b.querySelectorAll('.kxs-l')).forEach(function (e) { e.textContent = label(); });
     [].slice.call(document.querySelectorAll('.kxs-n')).forEach(function (e) { e.textContent = LST.ft.length + LST.mx.length + LST.cp.length + LST.sp.length + LST.ac.length; });
