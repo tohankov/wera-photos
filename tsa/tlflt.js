@@ -173,7 +173,6 @@
   }
   // телефон: групи фільтрів одразу розгорнуті (кожну — один раз, далі клієнт згортає сам)
   function openAll() {
-    if (innerWidth >= 768) return;
     [].forEach.call(document.querySelectorAll('.filter-group.slide-toggle:not(.is-opened):not([data-kxo])'), function (g) {
       g.setAttribute('data-kxo', '1');
       var t = g.querySelector('.slide-toggle__trigger'); if (t) t.click();
