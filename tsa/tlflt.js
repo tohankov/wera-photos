@@ -73,7 +73,21 @@
     '.kxf-ic .kxf-i{display:inline-flex;flex:0 0 22px;width:22px;height:22px;margin:0}' +
     '.kxf-ic .filter-count,.kxf-ic .filter-item__quantity{top:0!important;margin-left:-3px}' +
     '.kxf .kxf-a.kxf-off{opacity:.4}' +
+    '.kxf-hint{font-size:12.5px;line-height:1.35;color:#8a8a8a;margin:-2px 0 8px;width:100%;flex:1 0 100%;grid-column:1/-1}' +
     '.kxf .kxf-a.kxf-off .kxf-img{filter:grayscale(1)}';
+  // пояснення під назвою фільтра: як він працює
+  var HINT = {
+    pereriz: ['Оберіть переріз вашого проводу — покажемо інструмент, який з ним працює', 'Выберите сечение вашего провода — покажем инструмент, который с ним работает'],
+    zachyst_d: ['Оберіть діаметр вашого кабелю — покажемо, що його зачистить', 'Выберите диаметр вашего кабеля — покажем, что его зачистит'],
+    rizhe_drit: ['Оберіть товщину вашого дроту — покажемо все, що його переріже', 'Выберите толщину вашей проволоки — покажем всё, что её перережет'],
+    rizhe_miakyi: ['Оберіть товщину вашого дроту — покажемо все, що його переріже', 'Выберите толщину вашей проволоки — покажем всё, что её перережет'],
+    rizhe_kabel: ['Оберіть переріз вашого кабелю — покажемо все, що його переріже', 'Выберите сечение вашего кабеля — покажем всё, что его перережет'],
+    rizhe_kabel_d: ['Оберіть діаметр вашого кабелю — покажемо все, що його переріже', 'Выберите диаметр вашего кабеля — покажем всё, что его перережет'],
+    zakhvat_trub: ['Оберіть діаметр вашої труби — покажемо все, що її захопить', 'Выберите диаметр вашей трубы — покажем всё, что её захватит'],
+    zakhvat_haiok: ['Оберіть розмір вашої гайки — покажемо все, що її захопить', 'Выберите размер вашей гайки — покажем всё, что её захватит'],
+    d_kiltsia: ['Оберіть діаметр вашого кільця — покажемо щипці, що на нього розраховані', 'Выберите диаметр вашего кольца — покажем щипцы, рассчитанные на него']
+  };
+  var RUL = /^\/ru(\/|$)/.test(location.pathname);
   function key(t) { t = String(t || '').trim().toLowerCase().replace(/\s+/g, ' ').replace(/[’ʼ`]/g, "'"); return RU2UA[t] || t; }
   function param(sec) {
     var id = sec.getAttribute('data-filter-id'); if (FID[id]) return FID[id];
@@ -107,6 +121,11 @@
       var p = param(sec); if (!p) return;
       if (!document.getElementById('kxf-css')) { var st = document.createElement('style'); st.id = 'kxf-css'; st.textContent = css; document.head.appendChild(st); }
       var k = KIND[p]; sec.classList.add('kxf', 'kxf-' + k);
+      if (HINT[p] && !sec.querySelector('.kxf-hint')) {
+        var hd = sec.querySelector('.filter-section-h, .filter-group__header'), hn = document.createElement('div');
+        hn.className = 'kxf-hint'; hn.textContent = HINT[p][RUL ? 1 : 0];
+        if (hd) { if (hd.classList.contains('filter-group__header')) { var bd = sec.querySelector('.filter-group__content'); if (bd) bd.insertBefore(hn, bd.firstChild); } else hd.parentNode.insertBefore(hn, hd.nextSibling); }
+      }
       var ul = sec.querySelector('.filter-lv1, .filter-group__content'); if (ul) ul.classList.add('kxf-l');
       [].forEach.call(sec.querySelectorAll('a.filter-check, a.filter-item__link'), function (a) {
         a.classList.add('kxf-a'); state(a);
@@ -134,8 +153,7 @@
     [].forEach.call(document.querySelectorAll('.product-features__row:not(.kxf-done), .product-feature:not(.kxf-done), tr:not(.kxf-done)'), function (r) {
       var c = r.children; if (c.length < 2) return;
       var k = c[0].textContent.trim(), vc = c[c.length - 1], v = vc.textContent.trim(), parts = v.split(/,\s+/);
-      if (CUM.test(k) && parts.length > 1) { var last = parts[parts.length - 1].replace(/^(від|от)\s*/, ''); vc.textContent = 'до ' + last; }
-      else if (CUM.test(k) && parts.length == 1) vc.textContent = v.replace(/^(від|от)\s*/, 'до ');
+      if (CUM.test(k)) { vc.textContent = 'до ' + parts[parts.length - 1].replace(/^(від|от|до)\s*/, ''); }
       else if (RNG.test(k) && parts.length > 2) { var a = parts[0].replace(/\s*мм²?$/, ''), b = parts[parts.length - 1]; vc.textContent = a + '–' + b.replace(/^Ø\s*/, ''); }
       else return;
       r.classList.add('kxf-done');
