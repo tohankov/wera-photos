@@ -120,7 +120,7 @@
   function feats() {
     [].forEach.call(document.querySelectorAll('.product-features__row:not(.kxf-done), .product-feature:not(.kxf-done), tr:not(.kxf-done)'), function (r) {
       var c = r.children; if (c.length < 2) return;
-      var k = c[0].textContent.trim(), vc = c[c.length - 1], v = vc.textContent.trim(), parts = v.split(/\s*,\s*(?=(?:від|от|Ø|\d))/);
+      var k = c[0].textContent.trim(), vc = c[c.length - 1], v = vc.textContent.trim(), parts = v.split(/,\s+/);
       if (CUM.test(k) && parts.length > 1) { var last = parts[parts.length - 1].replace(/^(від|от)\s*/, ''); vc.textContent = 'до ' + last; }
       else if (CUM.test(k) && parts.length == 1) vc.textContent = v.replace(/^(від|от)\s*/, 'до ');
       else if (RNG.test(k) && parts.length > 2) { var a = parts[0].replace(/\s*мм²?$/, ''), b = parts[parts.length - 1]; vc.textContent = a + '–' + b.replace(/^Ø\s*/, ''); }
