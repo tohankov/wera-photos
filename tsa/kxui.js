@@ -50,7 +50,7 @@
     '.kxs h4{margin:4px 0 6px;font:700 13px/1.2 Arial,sans-serif;color:#6b7780;text-transform:uppercase;letter-spacing:.03em;display:none}.kxs.kxs-two h4{display:block}.kxs .kxs-g+.kxs-g h4{margin-top:12px}' +
     '.kxs li b{display:block;font-size:14px;color:#e30613;margin-top:3px;white-space:nowrap}' +
     '.kxs-fold>h3{cursor:pointer;margin:0!important;display:flex;align-items:center;gap:6px}.kxs-fold>h3:after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid #555;border-bottom:2px solid #555;transform:rotate(45deg) translateY(-3px);transition:transform .2s}.kxs-fold.kxs-open>h3:after{transform:rotate(-135deg) translateY(-2px)}.kxs-fold{padding-bottom:14px!important}.kxs-fold:not(.kxs-open)>.kxs-g{display:none}.kxs-fold.kxs-open>h3{margin-bottom:10px!important}' +
-    '.kxs-cut li:nth-child(n+6){display:none!important}.kxs-more{display:block;width:100%;margin:6px 0 10px;padding:9px 12px;border:1px solid #d5dde2;border-radius:8px;background:#f6f8f9;color:#1f5fa8;font:600 14px/1.2 inherit;cursor:pointer;text-align:center}.kxs-more:hover{border-color:#e30613;color:#e30613}';
+    '.kxs-cut li:nth-child(n+' + (innerWidth < 768 ? 4 : 6) + '){display:none!important}.kxs-more{display:block;width:100%;margin:6px 0 10px;padding:9px 12px;border:1px solid #d5dde2;border-radius:8px;background:#f6f8f9;color:#1f5fa8;font:600 14px/1.2 inherit;cursor:pointer;text-align:center}.kxs-more:hover{border-color:#e30613;color:#e30613}';
   function esc(s) { return String(s || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function link(a) { return (RU ? '/ru/' : '/') + a + '/'; }
   // ціна і актуальне головне фото — зі сторінки товару (фото після заміни галерей змінюються)
