@@ -2,8 +2,8 @@
 (function () {
   var IM = '/content/images/';
   // параметр -> вигляд
-  var KIND = { rukojatki: 'ph', poverkhnia: 'ph', dovzhyna: 'chip', rizhe_drit: 'chip', osoblyvosti: 'ic' };
-  var FID = { 6598: 'rukojatki', 6600: 'poverkhnia', 6599: 'dovzhyna', 6601: 'rizhe_drit', 6602: 'osoblyvosti' };
+  var KIND = { rukojatki: 'ph', poverkhnia: 'ph', dovzhyna: 'chip', rizhe_drit: 'chip', osoblyvosti: 'ic', zakhvat_trub: 'chip', obtyskaie: 'ic', pereriz: 'chip', rizhe_kabel: 'chip', profil: 'chip', rozmir_kliucha: 'chip', kvadrat: 'chip', typ_kilets: 'ic', d_kiltsia: 'chip', kinchyky_kilets: 'chip', forma_pintseta: 'chip', kinchyky_pintseta: 'chip', material: 'chip' };
+  var FID = { 6598: 'rukojatki', 6599: 'dovzhyna', 6600: 'poverkhnia', 6601: 'rizhe_drit', 6602: 'osoblyvosti', 6603: 'zakhvat_trub', 6604: 'obtyskaie', 6605: 'pereriz', 6606: 'rizhe_kabel', 6607: 'profil', 6608: 'rozmir_kliucha', 6609: 'kvadrat', 6610: 'typ_kilets', 6611: 'd_kiltsia', 6612: 'kinchyky_kilets', 6613: 'forma_pintseta', 6614: 'kinchyky_pintseta', 6615: 'material' };
   // фото: [файл 240×240, background-size, background-position]
   var H = '240x240l80nn0/', HS = '165%', HP = '100% 52%', SS = '280%', SP = '0% 48%';
   var PH = {
@@ -101,10 +101,23 @@
       });
     });
   }
+  // сторінка товару: накопичувальні значення («від 0,5, від 1,0 … від 3,0») показуємо стисло — «до 3,0 мм»
+  var CUM = /^(Ріже дріт|Режет проволоку|Захват труб|Ріже мідний кабель|Режет медный кабель)/, RNG = /^(Діаметр кільця|Диаметр кольца|Переріз проводу|Сечение провода)/;
+  function feats() {
+    [].forEach.call(document.querySelectorAll('.product-features__row:not(.kxf-done), .product-feature:not(.kxf-done), tr:not(.kxf-done)'), function (r) {
+      var c = r.children; if (c.length < 2) return;
+      var k = c[0].textContent.trim(), vc = c[c.length - 1], v = vc.textContent.trim(), parts = v.split(/\s*,\s*(?=(?:від|от|Ø|\d))/);
+      if (CUM.test(k) && parts.length > 1) { var last = parts[parts.length - 1].replace(/^(від|от)\s*/, ''); vc.textContent = 'до ' + last; }
+      else if (CUM.test(k) && parts.length == 1) vc.textContent = v.replace(/^(від|от)\s*/, 'до ');
+      else if (RNG.test(k) && parts.length > 2) { var a = parts[0].replace(/\s*мм²?$/, ''), b = parts[parts.length - 1]; vc.textContent = a + '–' + b.replace(/^Ø\s*/, ''); }
+      else return;
+      r.classList.add('kxf-done');
+    });
+  }
   function go() {
-    apply();
+    feats(); apply();
     if (!window.MutationObserver) return;
-    var tm; new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { clearTimeout(tm); tm = setTimeout(apply, 60); return; } }).observe(document.body, { childList: true, subtree: true });
+    var tm; new MutationObserver(function (ms) { for (var i = 0; i < ms.length; i++) if (ms[i].addedNodes.length) { clearTimeout(tm); tm = setTimeout(function () { apply(); feats(); }, 60); return; } }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
