@@ -166,7 +166,7 @@
     if (!col || innerWidth < 768) return;
     if (!document.getElementById('kxf-side')) {
       var st = document.createElement('style'); st.id = 'kxf-side';
-      st.textContent = '@media (min-width:768px){.j-catalog-sidebar{transform:none!important}.catalog__middle-col--left{position:sticky!important;align-self:flex-start!important}}';
+      st.textContent = '@media (min-width:768px){.j-catalog-sidebar{transform:none!important;position:static!important;top:auto!important;bottom:auto!important;left:auto!important;width:auto!important}.catalog__middle-col--left{position:sticky!important;align-self:flex-start!important}}';
       document.head.appendChild(st);
     }
     col.style.top = Math.min(16, innerHeight - col.offsetHeight - 16) + 'px';
