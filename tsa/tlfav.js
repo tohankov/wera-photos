@@ -520,12 +520,12 @@
   }
   // «Замовити швидко»: та сама смуга безкоштовної доставки по ціні товару + кнопка «у кошик і підібрати ще»
   function quickBar() {
-    var p = document.querySelector('#checkout-quick'); if (!p || p.offsetHeight < 50) return 0;
-    var body = p.querySelector('.popup-body'); if (!body || body.querySelector('.tls-bar')) return 1;
+    var f = document.querySelector('#quick-container'); if (!f || f.offsetHeight < 50) return 0;
+    var body = f.parentNode; if (!body || body.querySelector('.tls-qk')) return 1;
     var pm = document.querySelector('meta[itemprop=price]'), pr = pm ? Math.round(+pm.content) : 0; if (!pr) return 1;
     var w = document.createElement('div'); w.innerHTML = shipBar(pr); var nb = w.firstChild; nb.classList.add('tls-qk');
-    body.insertBefore(nb, body.firstChild);
-    var buy = document.querySelector('.product__section--order .j-buy-button-add, .product-card--main .j-buy-button-add');
+    body.insertBefore(nb, f);
+    var buy = document.querySelector('.product__section--order .j-buy-button-add, .product-card--main .j-buy-button-add, .product-card__buy-button .j-buy-button-add') || document.querySelector('.j-buy-button-add');
     if (pr < FREE && buy) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'tls-qkb';
       b.textContent = RU ? 'Добавить в корзину и подобрать товары до бесплатной доставки' : 'Додати в кошик і підібрати товари до безкоштовної доставки';
