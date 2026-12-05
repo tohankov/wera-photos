@@ -576,7 +576,7 @@
   function shipLine() {
     if (document.querySelector('.tls-when')) return;
     var b = document.querySelector('.product__section--order .j-buy-button-add, .product-card__buy-button .j-buy-button-add'); if (!b) return;
-    var host = b.closest('.product__section--order') || b.closest('.product-card__buy-button'); if (!host) return;
+    var mb = b.closest('.product-card__buy-button'), host = b.closest('.product__section--order') || (mb && mb.parentElement); if (!host) return;
     var w = shipWhen(); if (!w) return;
     var el = document.createElement('div'); el.className = 'tls-when';
     el.innerHTML = '<span>📦 ' + (RU ? 'Отправим <b>' + w + '</b>' : 'Відправимо <b>' + w + '</b>') + '</span><span class="tls-wr">↩ <a href="' + (RU ? '/ru' : '') + '/obmin-ta-povernennya/">' + (RU ? 'Возврат 14 дней' : 'Повернення 14 днів') + '</a> · ' + (RU ? 'гарантия 12 мес.' : 'гарантія 12 міс.') + '</span>';

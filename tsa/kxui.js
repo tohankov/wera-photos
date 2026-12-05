@@ -55,7 +55,7 @@
   function link(a) { return (RU ? '/ru/' : '/') + a + '/'; }
   // ціна і актуальне головне фото — зі сторінки товару (фото після заміни галерей змінюються)
   function price(a, el) {
-    var k = 'kxp3_' + a, im = el.closest('li, tr') && el.closest('li, tr').querySelector('li > img, img[data-kxi]');
+    var k = 'kxp4_' + (RU ? 'r_' : '') + a, im = el.closest('li, tr') && el.closest('li, tr').querySelector('li > img, img[data-kxi]');
     var ta = el.hasAttribute('data-kxt') && el.closest('li') && el.closest('li').querySelector('a');
     function put(v) { if (v.p) el.textContent = v.p; if (im && v.i) { im.style.visibility = ''; im.src = v.i; } if (ta && v.t) ta.textContent = v.t; }
     try { var c = JSON.parse(sessionStorage.getItem(k) || 'null'); if (c) { put(c); return; } } catch (e) {}
