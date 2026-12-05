@@ -238,10 +238,11 @@
       h1.parentNode.insertBefore(row, h1.nextSibling);
     }
     try { variants(); } catch (e) {}
-    var sp = rec[1];
-    if (sp.length) addItems('sp', sp.map(function (x) { return { u: link(x[0]), t: RU ? x[2] : x[1], i: x[3] || '', kxp: x[0] }; }));
+    // спершу змінні плашки / сумісні (щоб плашки не потрапили в «Запасні частини»), потім запчастини
     try { fits(); } catch (e) {}
     try { compat(); } catch (e) {}
+    var sp = rec[1];
+    if (sp.length) addItems('sp', sp.map(function (x) { return { u: link(x[0]), t: RU ? x[2] : x[1], i: x[3] || '', kxp: x[0] }; }));
     accMerge();
     if (!window.MutationObserver) return true;
     var mo = new MutationObserver(function () { accMerge(); }); mo.observe(document.body, { childList: true, subtree: true });
